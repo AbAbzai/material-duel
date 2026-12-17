@@ -1,0 +1,286 @@
+{
+  "k": 21,
+  "cases": 21,
+  "top1": 8,
+  "top3": 12,
+  "bias_cards": 12,
+  "rows": [
+    {
+      "id": "thermos",
+      "top1": "top1 不锈钢 316L",
+      "detail": "1st=Y 3rd=Y | 不锈钢 316L、工业纯钛 TA2、不锈钢 304",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "不锈钢 316L": [
+          0.5,
+          "优点：食品接触、可焊 —— 内胆直接接触饮用水，焊接成型成熟"
+        ],
+        "工业纯钛 TA2": [
+          0.6,
+          "优点：食品接触、生物相容 —— 不串味、无金属味析出"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "brake",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=Y 3rd=Y | 不锈钢 304、钛合金 TC4、不锈钢 316L",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 密度约 4.4 g/cm³，比钢轻约 40%"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "chem_pipe",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=Y | 低碳钢 Q235、不锈钢 316L、不锈钢 304",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "不锈钢 316L": [
+          0.2,
+          "优点：可焊 —— 316L 焊接性好，现场安装方便"
+        ],
+        "聚丙烯 PP": [
+          0.2,
+          "优点：可焊 —— PP 可热熔焊接，管道连接便捷"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "magnetic_core",
+      "top1": "top1 -",
+      "detail": "1st=n 3rd=n | ",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "tool_die",
+      "top1": "无卡",
+      "detail": "",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 0
+    },
+    {
+      "id": "hot_spring",
+      "top1": "top1 双相钢 2205",
+      "detail": "1st=n 3rd=n | 双相钢 2205、氧化锆陶瓷 ZrO₂、酚醛树脂 PF",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "insulator",
+      "top1": "top1 聚甲醛 POM",
+      "detail": "1st=n 3rd=n | 聚甲醛 POM、聚酯 PET、PVC-U 硬质",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "subsea_hull",
+      "top1": "top1 CF/PEEK",
+      "detail": "1st=n 3rd=Y | CF/PEEK、钛合金 TC4、芳纶/环氧",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 深潜器耐压壳减重集成"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "food_hose",
+      "top1": "top1 石墨",
+      "detail": "1st=n 3rd=Y | 石墨、硅橡胶 VMQ、丁腈橡胶 NBR",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "硅橡胶 VMQ": [
+          0.3,
+          "优点：食品接触 —— 硅橡胶为食品级软管主流材质"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "ln2_support",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=Y 3rd=Y | 不锈钢 304、不锈钢 316L、双相钢 2205",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "不锈钢 304": [
+          0.2,
+          "优点：可焊 —— 支撑件需焊接成形，304 焊接性成熟"
+        ],
+        "钛合金 TC4": [
+          0.2,
+          "优点：轻量化集成、供应稳定 —— 低温韧性好，比强度高"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "wear_liner",
+      "top1": "top1 中碳钢 45",
+      "detail": "1st=n 3rd=n | 中碳钢 45、不锈钢 304、不锈钢 316L",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "冷作模具钢 Cr12MoV": [
+          0.4,
+          "优点：可修磨、牌号齐全 —— 高硬度耐磨，可补焊修磨复用"
+        ],
+        "中碳钢 45": [
+          0.3,
+          "优点：可修磨 —— 衬板磨损后可修磨复用，降低更换成本"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "optic_lens",
+      "top1": "top1 中碳钢 45",
+      "detail": "1st=n 3rd=n | 中碳钢 45、低碳钢 Q235、聚甲醛 POM",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "bike_frame",
+      "top1": "top1 钛合金 TC4",
+      "detail": "1st=Y 3rd=Y | 钛合金 TC4、双相钢 2205、镍基 Inconel 718",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 密度低、车架减重直接受益"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "gas_cylinder",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=Y | 低碳钢 Q235、双相钢 2205、镍基 Inconel 718",
+      "hit1": false,
+      "hit3": true,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "gear_mid",
+      "top1": "top1 CFRP T300/环氧",
+      "detail": "1st=n 3rd=n | CFRP T300/环氧、双相钢 2205、酚醛树脂 PF",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "spring_rt",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=Y 3rd=Y | 不锈钢 304、聚丙烯 PP、不锈钢 316L",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "不锈钢 304": [
+          0.1,
+          "优点：可回收 —— 金属弹簧可回收，成本可控"
+        ],
+        "不锈钢 316L": [
+          0.2,
+          "优点：可焊 —— 弹簧端部可焊，工艺成熟"
+        ],
+        "钛合金 TC4": [
+          0.2,
+          "优点：轻量化集成、供应稳定 —— 比强度高、供货稳"
+        ]
+      },
+      "dropped": 0
+    },
+    {
+      "id": "propeller",
+      "top1": "top1 铍铜 QBe2",
+      "detail": "1st=Y 3rd=Y | 铍铜 QBe2、钛合金 TC4、镍基 Inconel 718",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.2,
+          "优点：轻量化集成、供应稳定 —— 密度约 4.4 g/cm³，海水全惰性，空泡剥蚀极低"
+        ],
+        "铍铜 QBe2": [
+          0.3,
+          "优点：可修磨 —— 螺旋桨需现场修磨修复，铍铜可修磨且硬度高"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "battery_case",
+      "top1": "top1 聚碳酸酯 PC",
+      "detail": "1st=Y 3rd=Y | 聚碳酸酯 PC、GF-PA6、聚甲醛 POM",
+      "hit1": true,
+      "hit3": true,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "furnace_liner",
+      "top1": "top1 C/C 复合材料",
+      "detail": "1st=n 3rd=n | C/C 复合材料、石英玻璃、碳/玻混杂",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "石英玻璃": [
+          0.1,
+          "优点：低挥发 —— 高纯不污染工件"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "toy_shell",
+      "top1": "top1 聚丙烯 PP",
+      "detail": "1st=Y 3rd=Y | 聚丙烯 PP、不锈钢 304、天然橡胶 NR",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "聚丙烯 PP": [
+          0.3,
+          "优点：食品接触 —— 无毒可接触儿童，符合玩具安全"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "cookware",
+      "top1": "top1 石墨",
+      "detail": "1st=n 3rd=n | 石墨、氧化铝陶瓷 99%、氮化硅陶瓷 Si₃N₄",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+﻿id,expected
+thermos,不锈钢 304 / 不锈钢 316L / 硼硅玻璃 3.3 / 钠钙玻璃
+brake,中碳钢 45 / 钛合金 TC4 / 铝合金 7075 / 不锈钢 304
+chem_pipe,不锈钢 316L / 聚四氟乙烯 PTFE / PVC-U 硬质 / 聚丙烯 PP
+tool_die,冷作模具钢 Cr12MoV / 金刚石 CVD / 氧化铝陶瓷 99% / 碳化硼陶瓷 B₄C
+hot_spring,镍基 Inconel 718 / NiTi 形状记忆 / 钛合金 TC4
+subsea_hull,钛合金 TC4 / CFRP T300/环氧 / 双相钢 2205 / 工业纯钛 TA2
+food_hose,硅橡胶 VMQ / 聚四氟乙烯 PTFE / 丁腈橡胶 NBR
+ln2_support,不锈钢 304 / 不锈钢 316L / 铝合金 6061 / 钛合金 TC4
+wear_liner,SiC 陶瓷（烧结） / 氧化铝陶瓷 99% / 碳化硼陶瓷 B₄C / 冷作模具钢 Cr12MoV
+bike_frame,CFRP T300/环氧 / 铝合金 6061 / 铝合金 7075 / 钛合金 TC4
+gas_cylinder,CFRP T300/环氧 / 铝合金 6061 / 钛合金 TC4 / 双相钢 2205
+gear_mid,聚甲醛 POM / 尼龙 PA6 / 中碳钢 45 / 聚酰亚胺 PI
+spring_rt,不锈钢 304 / 不锈钢 316L / 钛合金 TC4 / 镍基 Inconel 718 / CFRP T300/环氧
+battery_case,铝合金 6061 / 不锈钢 304 / 聚碳酸酯 PC / ABS
+furnace_liner,氧化铝陶瓷 99% / SiC 陶瓷（烧结） / 氮化硅陶瓷 Si₃N₄ / 石墨
+toy_shell,ABS / 聚丙烯 PP / 聚乙烯 HDPE / 聚碳酸酯 PC
+cookware,不锈钢 304 / 不锈钢 316L / 铝合金 6061

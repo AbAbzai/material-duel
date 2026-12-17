@@ -1,0 +1,10 @@
+{
+ "tried": 10,
+ "calls": 10,
+ "rounds": 15,
+ "dead_mix": 7,
+ "skipped": {
+  "hot_spring": "no_expected_alive",
+  "wear_liner": "no_expected_alive"
+ }
+}

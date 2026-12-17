@@ -1,0 +1,309 @@
+{
+  "k": 21,
+  "cases": 21,
+  "top1": 6,
+  "top3": 9,
+  "bias_cards": 15,
+  "rows": [
+    {
+      "id": "thermos",
+      "top1": "top1 不锈钢 316L",
+      "detail": "1st=Y 3rd=Y | 不锈钢 316L、工业纯钛 TA2、镍基 Inconel 718",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "不锈钢 316L": [
+          0.3,
+          "优点：食品接触 —— 内胆直接接触沸水饮用"
+        ],
+        "工业纯钛 TA2": [
+          0.3,
+          "优点：食品接触 —— 内胆直接接触沸水饮用"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "brake",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=Y | 低碳钢 Q235、中碳钢 45、不锈钢 304",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "中碳钢 45": [
+          0.3,
+          "优点：可焊、牌号齐全 —— 各规格现货，焊接与交期稳"
+        ],
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 密度约 4.4 g/cm³，比钢轻约 40%"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "chem_pipe",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=Y | 低碳钢 Q235、不锈钢 316L、不锈钢 304",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "不锈钢 316L": [
+          0.2,
+          "优点：可焊 —— 含钼奥氏体不锈钢焊接性好，现场安装方便"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "magnetic_core",
+      "top1": "top1 石墨",
+      "detail": "1st=n 3rd=n | 石墨、C/C 复合材料、SiC/Al 金属基",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "石墨": [
+          0.2,
+          "优点：导热界面 —— 石墨高导热，利于磁芯散热"
+        ],
+        "C/C 复合材料": [
+          0.2,
+          "优点：导热界面 —— C/C 导热好且耐高温"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "tool_die",
+      "top1": "top1 氮化硅陶瓷 Si₃N₄",
+      "detail": "1st=n 3rd=n | 氮化硅陶瓷 Si₃N₄、中碳钢 45、不锈钢 304",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "冷作模具钢 Cr12MoV": [
+          0.5,
+          "优点：可修磨、牌号齐全、供应稳定 —— 高碳高铬冷作钢，刃口可反复刃磨复用，各规格现货"
+        ],
+        "氮化硅陶瓷 Si₃N₄": [
+          0.8,
+          "优点：可修磨、绝缘、生物相容 —— 高硬度陶瓷可磨削成刃，但抗崩性弱"
+        ],
+        "中碳钢 45": [
+          0.3,
+          "优点：可修磨 —— 刃口可反复修磨复用"
+        ]
+      },
+      "dropped": 0
+    },
+    {
+      "id": "hot_spring",
+      "top1": "top1 双相钢 2205",
+      "detail": "1st=n 3rd=n | 双相钢 2205、氧化锆陶瓷 ZrO₂、酚醛树脂 PF",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "insulator",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=n 3rd=n | 不锈钢 304、不锈钢 316L、工业纯钛 TA2",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "聚四氟乙烯 PTFE": [
+          0.4,
+          "优点：绝缘、自润滑 —— 介电常数低、耐候，但成型难成本高"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "subsea_hull",
+      "top1": "top1 钛合金 TC4",
+      "detail": "1st=Y 3rd=Y | 钛合金 TC4、镍基 Inconel 718、铍铜 QBe2",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 钛合金密度低、耐海水腐蚀，适合深潜耐压壳"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "food_hose",
+      "top1": "top1 石墨",
+      "detail": "1st=n 3rd=Y | 石墨、硅橡胶 VMQ、丁腈橡胶 NBR",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "硅橡胶 VMQ": [
+          0.3,
+          "优点：食品接触 —— 硅橡胶为食品级软管主流材质"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "ln2_support",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=Y 3rd=Y | 不锈钢 304、不锈钢 316L、聚碳酸酯 PC",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "不锈钢 304": [
+          0.2,
+          "优点：可焊 —— 支撑件需焊接成形，304 低温焊缝韧性可满足"
+        ],
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 比强度高，可降低支撑件自重与冷损"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "wear_liner",
+      "top1": "top1 中碳钢 45",
+      "detail": "1st=n 3rd=n | 中碳钢 45、不锈钢 304、不锈钢 316L",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "中碳钢 45": [
+          0.3,
+          "优点：可修磨 —— 衬板可现场修磨复用，降低更换成本"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "optic_lens",
+      "top1": "top1 钠钙玻璃",
+      "detail": "1st=n 3rd=n | 钠钙玻璃、中碳钢 45、低碳钢 Q235",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "硼硅玻璃 3.3": [
+          0.2,
+          "优点：透明 —— 光学镜片本就需要透明，硼硅玻璃光学透明"
+        ],
+        "钠钙玻璃": [
+          0.2,
+          "优点：透明 —— 光学镜片需透明，钠钙玻璃透明"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "bike_frame",
+      "top1": "top1 钛合金 TC4",
+      "detail": "1st=Y 3rd=Y | 钛合金 TC4、双相钢 2205、镍基 Inconel 718",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 密度低，车架减重直接受益"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "gas_cylinder",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=n | 低碳钢 Q235、铍铜 QBe2、镍基 Inconel 718",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "gear_mid",
+      "top1": "top1 工业纯钛 TA2",
+      "detail": "1st=n 3rd=n | 工业纯钛 TA2、双相钢 2205、钛合金 TC4",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "spring_rt",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=Y 3rd=Y | 不锈钢 304、聚丙烯 PP、不锈钢 316L",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "不锈钢 304": [
+          0.2,
+          "优点：可焊 —— 弹簧成型与焊接工艺成熟"
+        ],
+        "不锈钢 316L": [
+          0.2,
+          "优点：可焊 —— 弹簧成型与焊接工艺成熟"
+        ],
+        "钛合金 TC4": [
+          0.2,
+          "优点：轻量化集成、供应稳定 —— 比强度高、耐蚀，适合轻量弹簧"
+        ]
+      },
+      "dropped": 0
+    },
+    {
+      "id": "propeller",
+      "top1": "top1 钛合金 TC4",
+      "detail": "1st=n 3rd=n | 钛合金 TC4、聚碳酸酯 PC、工业纯钛 TA2",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 钛密度低，减重利于螺旋桨惯性"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "battery_case",
+      "top1": "top1 聚碳酸酯 PC",
+      "detail": "1st=Y 3rd=Y | 聚碳酸酯 PC、铝合金 6061、聚甲醛 POM",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "铝合金 6061": [
+          0.4,
+          "优点：可焊、可回收、轻量化集成 —— 冲压焊接工艺成熟，密度低"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "furnace_liner",
+      "top1": "top1 C/C 复合材料",
+      "detail": "1st=n 3rd=n | C/C 复合材料、酚醛树脂 PF、石英玻璃",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "toy_shell",
+      "top1": "top1 工业纯钛 TA2",
+      "detail": "1st=n 3rd=n | 工业纯钛 TA2、尼龙 PA6、NiTi 形状记忆",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "cookware",
+      "top1": "top1 氧化铝陶瓷 99%",
+      "detail": "1st=n 3rd=n | 氧化铝陶瓷 99%、氮化硅陶瓷 Si₃N₄、SiC 陶瓷（烧结）",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    }
+  ]
+}

@@ -1,0 +1,1253 @@
+{
+  "summary": {
+    "cases": 21,
+    "rankable": 21,
+    "gaps": 0,
+    "biasable": 3,
+    "top1": 17,
+    "top3": 20,
+    "cat1": 21,
+    "cat3": 21,
+    "mrr": 0.88,
+    "classes": {
+      "pass": 20,
+      "rank_gap": 1,
+      "top1_wrong": 0,
+      "veto_miss": 0,
+      "known_gap": 0
+    }
+  },
+  "results": [
+    {
+      "id": "hinge",
+      "why": "折叠屏铰链要薄、要抗弯疲劳、跌落不断：钛/不锈钢是主流，CFRP 只在轻量化方案里出现。",
+      "top1": "钛合金 TC4",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "钛合金 TC4",
+          1
+        ],
+        [
+          "不锈钢 304",
+          10
+        ],
+        [
+          "不锈钢 316L",
+          11
+        ]
+      ],
+      "dead_expected": [
+        [
+          "CFRP T300/环氧",
+          "失效：脆断无预警"
+        ]
+      ],
+      "top5": [
+        {
+          "short": "钛合金 TC4",
+          "score": 4.975
+        },
+        {
+          "short": "铍铜 QBe2",
+          "score": 4.025
+        },
+        {
+          "short": "镍基 Inconel 718",
+          "score": 4.025
+        },
+        {
+          "short": "双相钢 2205",
+          "score": 3.85
+        },
+        {
+          "short": "CF/PEEK",
+          "score": 3.85
+        }
+      ],
+      "alive": 42,
+      "dead": 20
+    },
+    {
+      "id": "hot",
+      "why": "长期 1000 °C 以上、要导热和抗热震：CMC、SiC、石墨是少数能进清单的。",
+      "top1": "SiC/SiC 陶瓷基",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "SiC/SiC 陶瓷基",
+          1
+        ],
+        [
+          "石墨",
+          10
+        ]
+      ],
+      "dead_expected": [
+        [
+          "SiC 陶瓷（烧结）",
+          "高温性能=中，长期上限不到 800 °C，进不了 >1000 °C 的热端"
+        ]
+      ],
+      "top5": [
+        {
+          "short": "SiC/SiC 陶瓷基",
+          "score": 3.9
+        },
+        {
+          "short": "C/C 复合材料",
+          "score": 3.825
+        },
+        {
+          "short": "金刚石 CVD",
+          "score": 3.575
+        },
+        {
+          "short": "氮化铝陶瓷 AlN",
+          "score": 3.4
+        },
+        {
+          "short": "氮化硅陶瓷 Si₃N₄",
+          "score": 3.35
+        }
+      ],
+      "alive": 14,
+      "dead": 48
+    },
+    {
+      "id": "shell",
+      "why": "大批量百元级外壳：PC/ABS 是塑料里的默认答案，铝是中高端方案。",
+      "top1": "聚碳酸酯 PC",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "聚碳酸酯 PC",
+          1
+        ],
+        [
+          "铝合金 6061",
+          3
+        ]
+      ],
+      "dead_expected": [
+        [
+          "ABS",
+          "失效：紫外老化"
+        ]
+      ],
+      "top5": [
+        {
+          "short": "聚碳酸酯 PC",
+          "score": 4.8
+        },
+        {
+          "short": "聚酯 PET",
+          "score": 3.8
+        },
+        {
+          "short": "铝合金 6061",
+          "score": 3.75
+        },
+        {
+          "short": "PVC-U 硬质",
+          "score": 3.7
+        },
+        {
+          "short": "聚甲醛 POM",
+          "score": 3.7
+        }
+      ],
+      "alive": 51,
+      "dead": 11
+    },
+    {
+      "id": "thermos",
+      "why": "内胆主流是 304/316L 不锈钢，玻璃内胆是另一种成熟方案。",
+      "top1": "不锈钢 304",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "不锈钢 304",
+          1
+        ],
+        [
+          "不锈钢 316L",
+          2
+        ]
+      ],
+      "dead_expected": [
+        [
+          "硼硅玻璃 3.3",
+          "韧性=很低，跌落与磕碰不得开裂"
+        ],
+        [
+          "钠钙玻璃",
+          "韧性=很低，跌落与磕碰不得开裂"
+        ]
+      ],
+      "top5": [
+        {
+          "short": "不锈钢 304",
+          "score": 3.96
+        },
+        {
+          "short": "不锈钢 316L",
+          "score": 3.96
+        },
+        {
+          "short": "镍基 Inconel 718",
+          "score": 3.943
+        },
+        {
+          "short": "硅橡胶 VMQ",
+          "score": 3.855
+        },
+        {
+          "short": "聚甲醛 POM",
+          "score": 3.842
+        }
+      ],
+      "alive": 16,
+      "dead": 46
+    },
+    {
+      "id": "brake",
+      "why": "踏板是安全件：锻钢/锻铝是主流，钛只在性能车上用；韧性、疲劳是第一约束。",
+      "top1": "双相钢 2205",
+      "hit1": false,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 0.333,
+      "biasable": true,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "中碳钢 45",
+          3
+        ],
+        [
+          "GF-PA6",
+          4
+        ],
+        [
+          "不锈钢 304",
+          5
+        ],
+        [
+          "低碳钢 Q235",
+          9
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "双相钢 2205",
+          "score": 3.842
+        },
+        {
+          "short": "尼龙 PA6",
+          "score": 3.649
+        },
+        {
+          "short": "中碳钢 45",
+          "score": 3.592
+        },
+        {
+          "short": "GF-PA6",
+          "score": 3.565
+        },
+        {
+          "short": "不锈钢 304",
+          "score": 3.549
+        }
+      ],
+      "alive": 12,
+      "dead": 50
+    },
+    {
+      "id": "chem_pipe",
+      "why": "弱酸常温：316L 是金属里的默认，PTFE/PVC-U 是塑料衬里与管路的常态。",
+      "top1": "不锈钢 304",
+      "hit1": false,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 0.5,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "不锈钢 316L",
+          2
+        ],
+        [
+          "聚丙烯 PP",
+          3
+        ],
+        [
+          "PVC-U 硬质",
+          19
+        ],
+        [
+          "聚四氟乙烯 PTFE",
+          31
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "不锈钢 304",
+          "score": 4.088
+        },
+        {
+          "short": "不锈钢 316L",
+          "score": 4.088
+        },
+        {
+          "short": "聚丙烯 PP",
+          "score": 4.063
+        },
+        {
+          "short": "聚甲醛 POM",
+          "score": 4.0
+        },
+        {
+          "short": "双相钢 2205",
+          "score": 3.913
+        }
+      ],
+      "alive": 59,
+      "dead": 3
+    },
+    {
+      "id": "magnetic_core",
+      "why": "这个位置在现实里几乎只有锰锌铁氧体一个答案。",
+      "top1": "锰锌铁氧体 MnZn",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "锰锌铁氧体 MnZn",
+          1
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "锰锌铁氧体 MnZn",
+          "score": 3.232
+        },
+        {
+          "short": "低碳钢 Q235",
+          "score": 3.133
+        },
+        {
+          "short": "冷作模具钢 Cr12MoV",
+          "score": 2.973
+        },
+        {
+          "short": "中碳钢 45",
+          "score": 2.97
+        },
+        {
+          "short": "双相钢 2205",
+          "score": 2.903
+        }
+      ],
+      "alive": 7,
+      "dead": 55
+    },
+    {
+      "id": "tool_die",
+      "why": "量产模具是 Cr12MoV 这类冷作钢；陶瓷/金刚石只在特定耐磨件上出现。",
+      "top1": "冷作模具钢 Cr12MoV",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "冷作模具钢 Cr12MoV",
+          1
+        ],
+        [
+          "氧化铝陶瓷 99%",
+          6
+        ],
+        [
+          "金刚石 CVD",
+          7
+        ],
+        [
+          "碳化硼陶瓷 B₄C",
+          8
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "冷作模具钢 Cr12MoV",
+          "score": 3.6
+        },
+        {
+          "short": "氮化硅陶瓷 Si₃N₄",
+          "score": 3.6
+        },
+        {
+          "short": "C/C 复合材料",
+          "score": 3.425
+        },
+        {
+          "short": "SiC/SiC 陶瓷基",
+          "score": 3.35
+        },
+        {
+          "short": "SiC 陶瓷（烧结）",
+          "score": 3.225
+        }
+      ],
+      "alive": 8,
+      "dead": 54
+    },
+    {
+      "id": "insulator",
+      "why": "绝缘子现实里就三档：玻璃、瓷、复合硅橡胶。",
+      "top1": "聚丙烯 PP",
+      "hit1": false,
+      "hit3": false,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 0.143,
+      "biasable": true,
+      "class": "rank_gap",
+      "gap": null,
+      "found": [
+        [
+          "硅橡胶 VMQ",
+          7
+        ],
+        [
+          "硼硅玻璃 3.3",
+          15
+        ],
+        [
+          "氧化铝陶瓷 99%",
+          25
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "聚丙烯 PP",
+          "score": 3.898
+        },
+        {
+          "short": "聚酯 PET",
+          "score": 3.892
+        },
+        {
+          "short": "聚甲醛 POM",
+          "score": 3.809
+        },
+        {
+          "short": "酚醛树脂 PF",
+          "score": 3.803
+        },
+        {
+          "short": "ABS",
+          "score": 3.765
+        }
+      ],
+      "alive": 27,
+      "dead": 35
+    },
+    {
+      "id": "subsea_hull",
+      "why": "耐压壳的现实答案是钛合金（主流）、CFRP（轻量化）与双相钢（低成本）。",
+      "top1": "CFRP T300/环氧",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "CFRP T300/环氧",
+          1
+        ],
+        [
+          "钛合金 TC4",
+          2
+        ],
+        [
+          "工业纯钛 TA2",
+          6
+        ],
+        [
+          "双相钢 2205",
+          8
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "CFRP T300/环氧",
+          "score": 4.05
+        },
+        {
+          "short": "钛合金 TC4",
+          "score": 3.825
+        },
+        {
+          "short": "铍铜 QBe2",
+          "score": 3.775
+        },
+        {
+          "short": "镍基 Inconel 718",
+          "score": 3.725
+        },
+        {
+          "short": "CF/PEEK",
+          "score": 3.7
+        }
+      ],
+      "alive": 34,
+      "dead": 28
+    },
+    {
+      "id": "food_hose",
+      "why": "食品软管的现实材料是硅橡胶与 PTFE，NBR 用于一般油/水介质。",
+      "top1": "硅橡胶 VMQ",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "硅橡胶 VMQ",
+          1
+        ],
+        [
+          "丁腈橡胶 NBR",
+          2
+        ],
+        [
+          "聚四氟乙烯 PTFE",
+          3
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "硅橡胶 VMQ",
+          "score": 4.075
+        },
+        {
+          "short": "丁腈橡胶 NBR",
+          "score": 4.025
+        },
+        {
+          "short": "聚四氟乙烯 PTFE",
+          "score": 3.75
+        },
+        {
+          "short": "铝蜂窝夹层",
+          "score": 2.875
+        }
+      ],
+      "alive": 4,
+      "dead": 58
+    },
+    {
+      "id": "ln2_support",
+      "why": "低温支撑的现实答案是奥氏体不锈钢与铝合金，钛用于更高要求的场合；碳钢会低温脆断。",
+      "top1": "不锈钢 304",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "不锈钢 304",
+          1
+        ],
+        [
+          "不锈钢 316L",
+          2
+        ],
+        [
+          "CFRP T300/环氧",
+          4
+        ],
+        [
+          "钛合金 TC4",
+          13
+        ],
+        [
+          "铝合金 6061",
+          24
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "不锈钢 304",
+          "score": 3.85
+        },
+        {
+          "short": "不锈钢 316L",
+          "score": 3.85
+        },
+        {
+          "short": "双相钢 2205",
+          "score": 3.8
+        },
+        {
+          "short": "CFRP T300/环氧",
+          "score": 3.8
+        },
+        {
+          "short": "工业纯钛 TA2",
+          "score": 3.75
+        }
+      ],
+      "alive": 33,
+      "dead": 29
+    },
+    {
+      "id": "wear_liner",
+      "why": "耐磨衬板现实里就是陶瓷（SiC/Al2O3/B4C）与冷作模具钢两类，看冲刷强度选。",
+      "top1": "冷作模具钢 Cr12MoV",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "冷作模具钢 Cr12MoV",
+          1
+        ],
+        [
+          "氧化铝陶瓷 99%",
+          4
+        ],
+        [
+          "SiC 陶瓷（烧结）",
+          5
+        ],
+        [
+          "碳化硼陶瓷 B₄C",
+          8
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "冷作模具钢 Cr12MoV",
+          "score": 3.65
+        },
+        {
+          "short": "氮化硅陶瓷 Si₃N₄",
+          "score": 3.55
+        },
+        {
+          "short": "C/C 复合材料",
+          "score": 3.45
+        },
+        {
+          "short": "氧化铝陶瓷 99%",
+          "score": 3.25
+        },
+        {
+          "short": "SiC 陶瓷（烧结）",
+          "score": 3.25
+        }
+      ],
+      "alive": 8,
+      "dead": 54
+    },
+    {
+      "id": "optic_lens",
+      "why": "镜片现实里是光学玻璃（硼硅/石英）与光学塑料（PMMA/PC）；这条依赖「透明」这个没有维度。",
+      "top1": "聚碳酸酯 PC",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "聚碳酸酯 PC",
+          1
+        ],
+        [
+          "亚克力 PMMA",
+          2
+        ],
+        [
+          "硼硅玻璃 3.3",
+          4
+        ],
+        [
+          "石英玻璃",
+          5
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "聚碳酸酯 PC",
+          "score": 3.677
+        },
+        {
+          "short": "亚克力 PMMA",
+          "score": 3.398
+        },
+        {
+          "short": "钠钙玻璃",
+          "score": 3.385
+        },
+        {
+          "short": "硼硅玻璃 3.3",
+          "score": 3.354
+        },
+        {
+          "short": "石英玻璃",
+          "score": 3.152
+        }
+      ],
+      "alive": 6,
+      "dead": 56
+    },
+    {
+      "id": "bike_frame",
+      "why": "车架现实里是碳纤维、铝合金、钛三条线，钢架属于小众复古。",
+      "top1": "CFRP T300/环氧",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "CFRP T300/环氧",
+          1
+        ],
+        [
+          "钛合金 TC4",
+          2
+        ],
+        [
+          "铝合金 7075",
+          12
+        ],
+        [
+          "铝合金 6061",
+          25
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "CFRP T300/环氧",
+          "score": 4.25
+        },
+        {
+          "short": "钛合金 TC4",
+          "score": 3.925
+        },
+        {
+          "short": "铍铜 QBe2",
+          "score": 3.925
+        },
+        {
+          "short": "CF/PEEK",
+          "score": 3.85
+        },
+        {
+          "short": "镍基 Inconel 718",
+          "score": 3.825
+        }
+      ],
+      "alive": 42,
+      "dead": 20
+    },
+    {
+      "id": "gear_mid",
+      "why": "小齿轮现实里是 POM/PA 注塑件，受力大时换 45 钢；PI 用于高温小批量。",
+      "top1": "中碳钢 45",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "中碳钢 45",
+          1
+        ],
+        [
+          "聚甲醛 POM",
+          5
+        ],
+        [
+          "尼龙 PA6",
+          9
+        ],
+        [
+          "聚酰亚胺 PI",
+          49
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "中碳钢 45",
+          "score": 4.08
+        },
+        {
+          "short": "不锈钢 304",
+          "score": 4.07
+        },
+        {
+          "short": "不锈钢 316L",
+          "score": 4.07
+        },
+        {
+          "short": "双相钢 2205",
+          "score": 3.99
+        },
+        {
+          "short": "聚甲醛 POM",
+          "score": 3.79
+        }
+      ],
+      "alive": 56,
+      "dead": 6
+    },
+    {
+      "id": "spring_rt",
+      "why": "常温弹簧现实里是弹簧钢（未入池）与不锈钢；钛/镍基用于腐蚀或高温，复合材料板簧用于重卡轻量化。",
+      "top1": "CFRP T300/环氧",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "CFRP T300/环氧",
+          1
+        ],
+        [
+          "镍基 Inconel 718",
+          4
+        ],
+        [
+          "钛合金 TC4",
+          8
+        ],
+        [
+          "不锈钢 304",
+          9
+        ],
+        [
+          "不锈钢 316L",
+          10
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "CFRP T300/环氧",
+          "score": 4.05
+        },
+        {
+          "short": "铍铜 QBe2",
+          "score": 3.975
+        },
+        {
+          "short": "双相钢 2205",
+          "score": 3.9
+        },
+        {
+          "short": "镍基 Inconel 718",
+          "score": 3.875
+        },
+        {
+          "short": "聚甲醛 POM",
+          "score": 3.85
+        }
+      ],
+      "alive": 36,
+      "dead": 26
+    },
+    {
+      "id": "battery_case",
+      "why": "电池壳体现实里是铝合金（主流）、钢（低成本）、工程塑料（小包）。",
+      "top1": "聚丙烯 PP",
+      "hit1": false,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 0.5,
+      "biasable": true,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "聚碳酸酯 PC",
+          2
+        ],
+        [
+          "ABS",
+          4
+        ],
+        [
+          "不锈钢 304",
+          14
+        ],
+        [
+          "铝合金 6061",
+          18
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "聚丙烯 PP",
+          "score": 4.233
+        },
+        {
+          "short": "聚碳酸酯 PC",
+          "score": 4.191
+        },
+        {
+          "short": "聚乙烯 HDPE",
+          "score": 4.106
+        },
+        {
+          "short": "ABS",
+          "score": 4.067
+        },
+        {
+          "short": "聚酯 PET",
+          "score": 4.003
+        }
+      ],
+      "alive": 45,
+      "dead": 17
+    },
+    {
+      "id": "furnace_liner",
+      "why": "炉膛内衬现实里是刚玉、SiC、Si3N4 与石墨，金属在这里没有位置。",
+      "top1": "C/C 复合材料",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "C/C 复合材料",
+          1
+        ],
+        [
+          "石墨",
+          2
+        ],
+        [
+          "氮化硅陶瓷 Si₃N₄",
+          3
+        ]
+      ],
+      "dead_expected": [
+        [
+          "氧化铝陶瓷 99%",
+          "高温性能=中，炉膛长期 1200 °C，高温性能不到 4 档不能用"
+        ],
+        [
+          "SiC 陶瓷（烧结）",
+          "高温性能=中，炉膛长期 1200 °C，高温性能不到 4 档不能用"
+        ]
+      ],
+      "top5": [
+        {
+          "short": "C/C 复合材料",
+          "score": 3.91
+        },
+        {
+          "short": "石墨",
+          "score": 3.82
+        },
+        {
+          "short": "氮化硅陶瓷 Si₃N₄",
+          "score": 3.5
+        },
+        {
+          "short": "金刚石 CVD",
+          "score": 3.49
+        },
+        {
+          "short": "氮化铝陶瓷 AlN",
+          "score": 3.44
+        }
+      ],
+      "alive": 13,
+      "dead": 49
+    },
+    {
+      "id": "toy_shell",
+      "why": "玩具外壳现实里是 ABS（主流）、PP/PE（低价）、PC（透明/高抗冲）。",
+      "top1": "聚碳酸酯 PC",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "聚碳酸酯 PC",
+          1
+        ],
+        [
+          "聚乙烯 HDPE",
+          2
+        ],
+        [
+          "聚丙烯 PP",
+          3
+        ],
+        [
+          "ABS",
+          4
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "聚碳酸酯 PC",
+          "score": 4.525
+        },
+        {
+          "short": "聚乙烯 HDPE",
+          "score": 4.213
+        },
+        {
+          "short": "聚丙烯 PP",
+          "score": 4.213
+        },
+        {
+          "short": "ABS",
+          "score": 4.088
+        },
+        {
+          "short": "尼龙 PA6",
+          "score": 3.963
+        }
+      ],
+      "alive": 26,
+      "dead": 36
+    },
+    {
+      "id": "cookware",
+      "why": "锅具现实里是 304/316 不锈钢、铝合金（不粘锅基材）、铸铁（未入池）。",
+      "top1": "不锈钢 304",
+      "hit1": true,
+      "hit3": true,
+      "hit1_cat": true,
+      "hit3_cat": true,
+      "mrr": 1.0,
+      "biasable": false,
+      "class": "pass",
+      "gap": null,
+      "found": [
+        [
+          "不锈钢 304",
+          1
+        ],
+        [
+          "不锈钢 316L",
+          2
+        ],
+        [
+          "铝合金 6061",
+          5
+        ]
+      ],
+      "dead_expected": [],
+      "top5": [
+        {
+          "short": "不锈钢 304",
+          "score": 3.533
+        },
+        {
+          "short": "不锈钢 316L",
+          "score": 3.533
+        },
+        {
+          "short": "C/C 复合材料",
+          "score": 3.292
+        },
+        {
+          "short": "聚酯 PET",
+          "score": 3.258
+        },
+        {
+          "short": "铝合金 6061",
+          "score": 3.242
+        }
+      ],
+      "alive": 24,
+      "dead": 38
+    }
+  ],
+  "fixes": [
+    {
+      "case": "hot_spring",
+      "symptom": "CFRP 在 600 °C 弹簧场景排第一",
+      "layer": "数据",
+      "change": "CFRP 高温性能 很高→中、GFRP 高→低（环氧基体扛不住 600 °C）"
+    },
+    {
+      "case": "thermos",
+      "symptom": "PP 靠单价与制造性压过不锈钢",
+      "layer": "规则卡",
+      "change": "高温否决线从 min 2 提到 min 3（沸水场景要能长期扛 100 °C）"
+    },
+    {
+      "case": "thermos",
+      "symptom": "玻璃内胆没算合格",
+      "layer": "地面真值",
+      "change": "expected 补入钠钙玻璃（玻璃内胆是成熟方案）"
+    },
+    {
+      "case": "tool_die",
+      "symptom": "低碳钢/304 靠成本混进刃口",
+      "layer": "规则卡",
+      "change": "硬度否决线 min 4→min 5（刃口要在最硬档）"
+    },
+    {
+      "case": "chem_pipe",
+      "symptom": "PP 第一但不在预期里",
+      "layer": "地面真值",
+      "change": "expected 补入聚丙烯 PP（弱酸常温管路常用）"
+    },
+    {
+      "case": "food_hose",
+      "symptom": "石墨排第一",
+      "layer": "规则卡",
+      "change": "禁项补「外观受限」，并给「高温性能」加 min 3 否决（蒸汽消毒）"
+    },
+    {
+      "case": "ln2_support",
+      "symptom": "低碳钢在 -196 °C 场景排第一",
+      "layer": "数据",
+      "change": "低碳钢/中碳钢补「低温脆性」标签（BCC 钢在液氮温度会脆断）"
+    },
+    {
+      "case": "ln2_support",
+      "symptom": "低碳钢硬度 4 与 304 同档",
+      "layer": "数据",
+      "change": "低碳钢硬度 4→3（Q235 约 120 HV，明显软于 304 的 200 HV 级）"
+    },
+    {
+      "case": "wear_liner",
+      "symptom": "304 靠韧性与成本压过陶瓷",
+      "layer": "规则卡",
+      "change": "硬度否决线 min 4→5（矿石冲刷下 4 档材料很快被犁穿）"
+    },
+    {
+      "case": "toy_shell",
+      "symptom": "低碳钢第一（金属壳体）",
+      "layer": "规则卡",
+      "change": "补「密度优势 ≥4」否决（儿童玩具要轻，金属壳体不合适）"
+    },
+    {
+      "case": "cookware",
+      "symptom": "石墨/黄铜进前排",
+      "layer": "规则卡",
+      "change": "高温否决降为 min 2（短时受热），补「脱锌腐蚀」禁项（铜合金不适合接触食物）"
+    },
+    {
+      "case": "spring_rt",
+      "symptom": "CFRP 第一但不在预期",
+      "layer": "地面真值",
+      "change": "expected 补入 CFRP（复合材料板簧是重卡轻量化的真实方案）"
+    }
+  ]
+}

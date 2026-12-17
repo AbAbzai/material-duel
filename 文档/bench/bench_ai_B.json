@@ -1,0 +1,262 @@
+{
+  "k": 21,
+  "cases": 21,
+  "top1": 4,
+  "top3": 10,
+  "bias_cards": 12,
+  "rows": [
+    {
+      "id": "thermos",
+      "top1": "top1 镍基 Inconel 718",
+      "detail": "1st=n 3rd=Y | 镍基 Inconel 718、不锈钢 316L、硅橡胶 VMQ",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "不锈钢 316L": [
+          0.25,
+          "优点：食品接触 —— 内胆直接接触饮品，卫生合规"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "brake",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=Y | 低碳钢 Q235、不锈钢 304、不锈钢 316L",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.08,
+          "优点：轻量化集成 —— 密度约 4.4 g/cm³，比钢轻约 40%，契合踏板轻量化"
+        ],
+        "低碳钢 Q235": [
+          0.08,
+          "优点：供应稳定 —— 大宗牌号，供货与价格稳定，利于量产"
+        ]
+      },
+      "dropped": 0
+    },
+    {
+      "id": "chem_pipe",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=Y | 低碳钢 Q235、不锈钢 304、不锈钢 316L",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "不锈钢 316L": [
+          0.15,
+          "优点：可焊 —— 现场焊接接头可靠，安装成本低"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "magnetic_core",
+      "top1": "top1 聚甲醛 POM",
+      "detail": "1st=n 3rd=n | 聚甲醛 POM、聚酯 PET、丁腈橡胶 NBR",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 2
+    },
+    {
+      "id": "tool_die",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=n 3rd=n | 不锈钢 304、不锈钢 316L、中碳钢 45",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "冷作模具钢 Cr12MoV": [
+          0.25,
+          "优点：可修磨 —— 高硬度下仍可刃磨复用"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "hot_spring",
+      "top1": "top1 CF/PEEK",
+      "detail": "1st=n 3rd=n | CF/PEEK、酚醛树脂 PF、碳/玻混杂",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "CF/PEEK": [
+          0.08,
+          "优点：免维护 —— 连续纤维增强 PEEK 耐磨自润滑，减少紧固件维护"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "insulator",
+      "top1": "top1 聚甲醛 POM",
+      "detail": "1st=n 3rd=n | 聚甲醛 POM、不锈钢 304、聚酯 PET",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 2
+    },
+    {
+      "id": "subsea_hull",
+      "top1": "top1 钛合金 TC4",
+      "detail": "1st=Y 3rd=Y | 钛合金 TC4、镍基 Inconel 718、氧化锆陶瓷 ZrO₂",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.08,
+          "优点：轻量化集成 —— 钛密度约4.4，比强度高且耐海水"
+        ]
+      },
+      "dropped": 0
+    },
+    {
+      "id": "food_hose",
+      "top1": "top1 硅橡胶 VMQ",
+      "detail": "1st=Y 3rd=Y | 硅橡胶 VMQ、石墨、聚甲醛 POM",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "硅橡胶 VMQ": [
+          0.25,
+          "优点：食品接触 —— 无味无析出，可蒸汽消毒"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "ln2_support",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=Y 3rd=Y | 不锈钢 304、不锈钢 316L、工业纯钛 TA2",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "不锈钢 304": [
+          0.15,
+          "优点：可焊 —— 深冷容器支撑需焊接成形，奥氏体钢焊接工艺成熟"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "wear_liner",
+      "top1": "无卡",
+      "detail": "",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 0
+    },
+    {
+      "id": "optic_lens",
+      "top1": "top1 C/C 复合材料",
+      "detail": "1st=n 3rd=n | C/C 复合材料、SiC/Al 金属基、冷作模具钢 Cr12MoV",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 2
+    },
+    {
+      "id": "bike_frame",
+      "top1": "top1 双相钢 2205",
+      "detail": "1st=n 3rd=Y | 双相钢 2205、尼龙 PA6、钛合金 TC4",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.08,
+          "优点：轻量化集成 —— 密度约 4.4，比强度高且耐冲击"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "gas_cylinder",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=Y | 低碳钢 Q235、双相钢 2205、镍基 Inconel 718",
+      "hit1": false,
+      "hit3": true,
+      "bias": {},
+      "dropped": 2
+    },
+    {
+      "id": "gear_mid",
+      "top1": "top1 工业纯钛 TA2",
+      "detail": "1st=n 3rd=n | 工业纯钛 TA2、双相钢 2205、CFRP T300/环氧",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 2
+    },
+    {
+      "id": "spring_rt",
+      "top1": "top1 铍铜 QBe2",
+      "detail": "1st=n 3rd=Y | 铍铜 QBe2、镍基 Inconel 718、钛合金 TC4",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "铍铜 QBe2": [
+          0.08,
+          "优点：供应稳定 —— 弹性铜合金现货充足"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "propeller",
+      "top1": "top1 镍基 Inconel 718",
+      "detail": "1st=n 3rd=n | 镍基 Inconel 718、钛合金 TC4、硅橡胶 VMQ",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 2
+    },
+    {
+      "id": "battery_case",
+      "top1": "top1 聚碳酸酯 PC",
+      "detail": "1st=Y 3rd=Y | 聚碳酸酯 PC、GFRP 玻纤/环氧、不锈钢 304",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "铝合金 6061": [
+          0.08,
+          "优点：轻量化集成 —— 挤压型材可一体成型壳体"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "furnace_liner",
+      "top1": "top1 C/C 复合材料",
+      "detail": "1st=n 3rd=n | C/C 复合材料、CFRP T300/环氧、CF/PEEK",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "C/C 复合材料": [
+          0.08,
+          "优点：低挥发 —— 高温下不污染工件，契合炉膛洁净要求"
+        ]
+      },
+      "dropped": 0
+    },
+    {
+      "id": "toy_shell",
+      "top1": "无卡",
+      "detail": "",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 0
+    },
+    {
+      "id": "cookware",
+      "top1": "top1 黄铜 H62",
+      "detail": "1st=n 3rd=n | 黄铜 H62、钢/铝复合板、SiC/Al 金属基",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 2
+    }
+  ]
+}

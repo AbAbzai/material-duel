@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>材料斗蛐蛐 · 场景擂台</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="材料斗蛐蛐：给工况、看材料的工程取舍。九维打分、否决门槛、擂台对战。" />
+  <meta property="og:title" content="材料斗蛐蛐 · 场景擂台" />
+  <meta property="og:description" content="给一个工况，看材料在九维上的取舍；还能押注对战。" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1f3b63" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <script>
+    /* 首屏前定主题，避免先白后黑：?theme= → localStorage → 系统 */
+    (function () {
+      var t = null;
+      try { t = new URLSearchParams(location.search).get("theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        try { t = localStorage.getItem("dd.theme"); } catch (e) {}
+      }
+      if (t !== "dark" && t !== "light") {
+        t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css?v=160" />
+</head>
+<body>
+<nav class="topnav">
+  <a href="#/select" data-v="select">选材</a>
+  <!-- 课堂暂不开放（用户要求先屏蔽）。恢复：把这一行放回，并在下面 route() 的两个数组里加回 "learn" -->
+  <a href="#/duel" data-v="duel">对战</a>
+  <button id="themeBtn" class="navbtn" type="button" aria-pressed="false">☾ 深色</button>
+</nav>
+  <main>
+<section id="view-select">
+  <header>
+    <h1>材料斗蛐蛐 · 选材台</h1>
+    <p>选场景看排名：进榜、出局、每条否决的理由都写着。点任意一行看材料卡与分数构成；“调整这场”可改权重、否决线和禁项，排名实时重算。</p>
+  </header>
+
+    <section class="scene">
+      <label for="scene">场景</label>
+      <select id="scene"></select>
+      <p id="brief"></p>
+      <div class="chips" id="weights"></div>
+      <div id="veto"></div>
+      <p id="expect"></p>
+    </section>
+
+    <section id="analyzePanel" class="analyze-wrap">
+  <h3>排名分析</h3>
+  <p class="muted">生成 AI 规则卡后，可让模型评审这份排名是否合理（只读，不改分数）。</p>
+  <p id="analyzeDiff" class="ai-line" hidden></p>
+  <button id="analyzeBtn" type="button" disabled>分析这次排名</button>
+  <div id="analyzeOut" class="ai-analysis" hidden></div>
+</section>
+<section class="editor-wrap">
+      <button id="toggleEditor" class="toggle" type="button">调整这场</button>
+      <div id="editor" hidden>
+        <div class="ed-cols">
+          <div class="ed-col">
+            <h3>权重（自动归一化）</h3>
+            <div id="weightRows"></div>
+          </div>
+          <div class="ed-col">
+            <h3>否决线</h3>
+            <div id="vetoRows"></div>
+            <p class="hint">选“无”＝不设这条线；理由会沿用原场景文案，新加的写“（手动设定）”。</p>
+          </div>
+          <div class="ed-col">
+            <h3>禁项标签</h3>
+            <div id="tagRows"></div>
+            <p class="hint">勾选后，命中该标签且没有对策的材料直接出局。</p>
+          </div>
+        </div>
+        <h3>优点修正（同一材料可加多条，自动合并；单材料 ≤ 0.80，材料个数不限）</h3>
+        <div class="merit-edit">
+          <select id="meritPick"></select>
+          <button id="meritAdd" type="button">加这条</button>
+          <div id="meritList" class="merit-list"></div>
+        </div>
+        <div class="ed-foot">
+          <button id="saveBtn" type="button">保存到本机</button>
+          <button id="linkBtn" type="button">复制链接</button>
+          <button id="copyBtn" type="button">复制 JSON</button>
+          <button id="resetBtn" type="button">还原</button>
+          <button id="clearBtn" type="button">清除保存</button>
+          <span id="editorStatus"></span>
+          <span id="editorWarn"></span>
+        </div>
+        <details class="import-box">
+          <summary>导入规则卡 JSON</summary>
+          <textarea id="importText" placeholder='把 "复制 JSON" 得到的规则卡粘到这里，或粘 AI 生成的卡'></textarea>
+          <button id="importBtn" type="button">读取并应用</button>
+          <textarea id="linkBox" hidden readonly placeholder="链接"></textarea>
+        </details>
+      </div>
+    </section>
+
+    <section class="ai-wrap">
+      <h2>说场景（AI 生成规则卡）</h2>
+      <p class="hint">一句话描述工况，由本机后端调用模型编译成规则卡；API key 只存在后端，页面拿不到。</p>
+      <div class="ai-row">
+        <textarea id="aiText" rows="2" maxlength="300" placeholder="例：海边盐雾环境里的承力支架，要能焊接，量不大"></textarea>
+        <button id="aiBtn" type="button">生成规则卡</button>
+      </div>
+      <div class="ai-row ai-tier">
+        <label for="aiTier">价格定位</label>
+        <select id="aiTier">
+          <option value="">自动（由模型判断）</option>
+        </select>
+        <span class="hint">选了就按这档夹取「成本」权重；日用/玩具/锅具建议选「入门」或「大众」。</span>
+      </div>
+      <div class="ai-row ai-tier">
+        <label for="aiMode">出卡强度</label>
+        <select id="aiMode">
+          <option value="auto" selected>智能（推荐）：日常够用，比深度快一半；第一名明显不对时补问一轮</option>
+          <option value="deep">深度：想要最准的结果，每张多问 1–2 轮，慢一倍</option>
+          <option value="clean">干净：想看模型第一遍的真实水平，不做任何排名回灌</option>
+        </select>
+        <span class="hint">默认智能档；想复现「模型的原始判断」就选干净。</span>
+      </div>
+      <p id="aiMsg"></p>
+      <div id="aiPreview" hidden></div>
+    </section>
+
+    <section class="duel-wrap">
+      <h2>一对一</h2>
+      <div class="duel-pick">
+        <select id="duelA" aria-label="材料 A"></select>
+        <span class="vs">vs</span>
+        <select id="duelB" aria-label="材料 B"></select>
+        <button id="duelBtn" type="button">开打</button>
+      </div>
+      <div id="duelOut"></div>
+    </section>
+
+    <section class="table-wrap">
+      <div class="searchbar">
+        <input id="q" type="search" placeholder="搜材料：短名 / 全名 / 类别 / 强项短板 / 失效标签（按 / 聚焦）" autocomplete="off" />
+        <span id="qcount" class="muted"></span>
+      </div>
+      <p id="summary"></p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:56px">名次</th>
+            <th>材料</th>
+            <th style="width:72px;text-align:right">总分</th>
+            <th>关键维度</th>
+            <th style="width:56px;text-align:right">修正</th>
+            <th style="width:160px">状态</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p id="biasNote"></p>
+    </section>
+  </main>
+<section id="view-learn" hidden></section>
+<section id="view-duel" hidden>
+  <h1 class="duel-title">擂台 · 押哪边赢</h1>
+  <p class="bet-src">一副固定牌堆，每轮随机抽 10 题（避开最近两轮出过的题），左右位置也随机。每题只给工况描述和两张材料卡——不给权重、不给分数，押百分比筹码，揭晓时看判据分。牌堆只收「赢家在该场景合格清单内、且排在前 10」的题；筹码输光本轮立即结束。</p>
+  <p class="bet-actions-line"><button id="betResetAll" type="button" class="ghost">重置擂台进度</button><span class="muted">筹码、连胜、轮次都会清零</span></p>
+  <div id="betRoot" data-ready="0"></div>
+</section>
+
+  <footer>材料斗蛐蛐 · 选材台 / 课堂 / 擂台 · 判定口径见「判定规则」文档 · AI 出题需本机 python web/server.py</footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="材料卡">
+      <button class="modal-close" id="closeBtn" aria-label="关闭">×</button>
+      <div id="card"></div>
+    </div>
+  </div>
+
+  <script src="./theme.js?v=160"></script>
+  <script src="./card.js?v=160"></script>
+  <script src="./engine.js?v=160"></script>
+  <script src="./swatch.js?v=160"></script>
+  <script src="./sfx.js?v=160"></script>
+  <script src="./ui.js?v=160"></script>
+  <script src="./material_notes.js?v=160"></script>
+  <script src="./lessons.js?v=160"></script>
+  <script src="./learn.js?v=160"></script>
+<script src="./arena_core.js?v=160"></script>
+<script src="./bet.js?v=160"></script>
+<script src="./app.js?v=160"></script>
+
+</section>
+<script>
+(function(){
+  function route(){
+    var h = (location.hash || "#/select").replace("#/", "");
+    if (["select","duel"].indexOf(h) < 0) { h = "select"; location.hash = "#/select"; }
+    ["select","duel"].forEach(function(k){
+      var el = document.getElementById("view-" + k);
+      if (el) el.hidden = (k !== h);
+      var a = document.querySelector('.topnav a[data-v="' + k + '"]');
+      if (a) a.classList.toggle("on", k === h);
+    });
+    if (h === "duel") { setTimeout(function(){ if (window.Bet) window.Bet.mount(); }, 300); }
+  }
+  window.addEventListener("hashchange", route);
+  window.addEventListener("DOMContentLoaded", route);
+})();
+</script>
+</body>
+</html>

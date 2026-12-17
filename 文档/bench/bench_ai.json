@@ -1,0 +1,303 @@
+{
+  "k": 21,
+  "cases": 21,
+  "top1": 4,
+  "top3": 11,
+  "bias_cards": 13,
+  "rows": [
+    {
+      "id": "thermos",
+      "top1": "top1 工业纯钛 TA2",
+      "detail": "1st=n 3rd=Y | 工业纯钛 TA2、不锈钢 316L、C/C 复合材料",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "不锈钢 316L": [
+          0.3,
+          "优点：食品接触 —— 内胆常用食品级不锈钢，耐沸水不串味"
+        ],
+        "工业纯钛 TA2": [
+          0.8,
+          "优点：食品接触、生物相容、可焊 —— 钛内胆不串味、耐蚀，高端杯常用"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "brake",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=Y | 低碳钢 Q235、中碳钢 45、不锈钢 304",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "中碳钢 45": [
+          0.4,
+          "优点：牌号齐全、可修磨 —— 各规格现货，踏板支架可修磨配面"
+        ],
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 密度约4.4g/cm³，比钢轻约40%，契合踏板轻量化"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "chem_pipe",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=Y | 低碳钢 Q235、聚丙烯 PP、不锈钢 316L",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "不锈钢 316L": [
+          0.2,
+          "优点：可焊 —— 含钼奥氏体，焊接接头耐蚀性好"
+        ],
+        "聚丙烯 PP": [
+          0.3,
+          "优点：食品接触 —— 化学惰性、耐弱酸且不析出"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "magnetic_core",
+      "top1": "top1 聚丙烯 PP",
+      "detail": "1st=n 3rd=n | 聚丙烯 PP、聚酯 PET、GFRP 玻纤/环氧",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "tool_die",
+      "top1": "top1 中碳钢 45",
+      "detail": "1st=n 3rd=n | 中碳钢 45、不锈钢 304、不锈钢 316L",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "冷作模具钢 Cr12MoV": [
+          0.4,
+          "优点：可修磨、牌号齐全 —— 高碳高铬莱氏体钢，刃口可反复刃磨复用"
+        ],
+        "中碳钢 45": [
+          0.3,
+          "优点：可修磨 —— 刃口可反复修磨复用"
+        ]
+      },
+      "dropped": 0
+    },
+    {
+      "id": "hot_spring",
+      "top1": "top1 双相钢 2205",
+      "detail": "1st=n 3rd=n | 双相钢 2205、氧化锆陶瓷 ZrO₂、黄铜 H62",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "insulator",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=n 3rd=n | 不锈钢 304、聚甲醛 POM、不锈钢 316L",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "聚四氟乙烯 PTFE": [
+          0.4,
+          "优点：绝缘、自润滑 —— PTFE 介电性能优异、耐候"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "subsea_hull",
+      "top1": "top1 CF/PEEK",
+      "detail": "1st=n 3rd=Y | CF/PEEK、芳纶/环氧、钛合金 TC4",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 钛合金密度低、耐海水腐蚀，适合深潜耐压壳"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "food_hose",
+      "top1": "top1 硅橡胶 VMQ",
+      "detail": "1st=Y 3rd=Y | 硅橡胶 VMQ、石墨、聚甲醛 POM",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "硅橡胶 VMQ": [
+          0.3,
+          "优点：食品接触 —— 食品级软管首选，无析出可消毒"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "ln2_support",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=Y 3rd=Y | 不锈钢 304、不锈钢 316L、工业纯钛 TA2",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "不锈钢 304": [
+          0.2,
+          "优点：可焊 —— 支撑件需焊接连接，-196℃下焊缝韧性可控"
+        ],
+        "钛合金 TC4": [
+          0.2,
+          "优点：轻量化集成、供应稳定 —— 比强度高，低温韧性良好"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "wear_liner",
+      "top1": "top1 中碳钢 45",
+      "detail": "1st=n 3rd=n | 中碳钢 45、不锈钢 304、不锈钢 316L",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "冷作模具钢 Cr12MoV": [
+          0.4,
+          "优点：可修磨、牌号齐全 —— 高碳高铬耐磨钢，可堆焊修复与再磨，现货规格多"
+        ],
+        "中碳钢 45": [
+          0.3,
+          "优点：可修磨 —— 衬板可换可修，降低维护成本"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "optic_lens",
+      "top1": "top1 聚甲醛 POM",
+      "detail": "1st=n 3rd=n | 聚甲醛 POM、聚酯 PET、低碳钢 Q235",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "bike_frame",
+      "top1": "top1 CFRP T300/环氧",
+      "detail": "1st=Y 3rd=Y | CFRP T300/环氧、钛合金 TC4、双相钢 2205",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 钛密度约4.4，比钢轻约40%"
+        ],
+        "CFRP T300/环氧": [
+          0.1,
+          "优点：轻量化集成、可粘/复合 —— 铺层可设计，比刚度极高"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "gas_cylinder",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=Y | 低碳钢 Q235、双相钢 2205、镍基 Inconel 718",
+      "hit1": false,
+      "hit3": true,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "gear_mid",
+      "top1": "top1 CFRP T300/环氧",
+      "detail": "1st=n 3rd=n | CFRP T300/环氧、酚醛树脂 PF、碳/玻混杂",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "spring_rt",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=Y 3rd=Y | 不锈钢 304、不锈钢 316L、钛合金 TC4",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "不锈钢 304": [
+          0.2,
+          "优点：可焊 —— 弹簧成形后焊接/修复方便"
+        ],
+        "不锈钢 316L": [
+          0.2,
+          "优点：可焊 —— 成形与装配工艺适应性强"
+        ],
+        "钛合金 TC4": [
+          0.2,
+          "优点：轻量化集成、供应稳定 —— 比强度高、耐蚀，但料费高"
+        ]
+      },
+      "dropped": 0
+    },
+    {
+      "id": "propeller",
+      "top1": "top1 镍基 Inconel 718",
+      "detail": "1st=n 3rd=Y | 镍基 Inconel 718、工业纯钛 TA2、铍铜 QBe2",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "镍基 Inconel 718": [
+          0.4,
+          "优点：可焊、供应稳定、免维护 —— 海水与空泡环境下耐蚀免维护"
+        ],
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 海水螺旋桨减重可降低惯性冲击载荷"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "battery_case",
+      "top1": "top1 聚甲醛 POM",
+      "detail": "1st=n 3rd=Y | 聚甲醛 POM、聚碳酸酯 PC、聚酯 PET",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "铝合金 6061": [
+          0.1,
+          "优点：轻量化集成 —— 金属壳体可集成模组结构，减重且碰撞吸能"
+        ]
+      },
+      "dropped": 2
+    },
+    {
+      "id": "furnace_liner",
+      "top1": "top1 C/C 复合材料",
+      "detail": "1st=n 3rd=n | C/C 复合材料、聚酰亚胺 PI、芳纶/环氧",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "toy_shell",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=n | 低碳钢 Q235、聚甲醛 POM、聚酯 PET",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    },
+    {
+      "id": "cookware",
+      "top1": "top1 黄铜 H62",
+      "detail": "1st=n 3rd=n | 黄铜 H62、石墨、氧化铝陶瓷 99%",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 3
+    }
+  ]
+}

@@ -1,0 +1,8465 @@
+{
+ "version": 2,
+ "count": 102,
+ "sources": {
+  "bank": 102
+ },
+ "rules": {
+  "per_scene": 3,
+  "strong": [
+   0.45,
+   0.9
+  ],
+  "dead_min_gap": 0.3,
+  "winner": "expected ∩ alive",
+  "max_as_winner": 8,
+  "skipped": [
+   "food_hose",
+   "hot",
+   "tool_die",
+   "wear_liner"
+  ],
+  "contract": "build/deck_spec.py"
+ },
+ "rounds": [
+  {
+   "id": "hinge-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "折叠屏铰链结构件",
+   "scene": {
+    "key": "hinge",
+    "name": "折叠屏铰链结构件",
+    "weights": {
+     "比强度/比刚度": 0.3,
+     "疲劳寿命": 0.3,
+     "韧性": 0.2,
+     "尺寸稳定性": 0.1,
+     "制造性": 0.05,
+     "材料单价": 0.05
+    },
+    "primary": "疲劳寿命",
+    "veto": [],
+    "forbid": [
+     "热震开裂",
+     "脆断无预警"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "钛合金 TC4",
+   "b": "聚丙烯 PP",
+   "scores": {
+    "a": 3.975,
+    "b": 3.375
+   },
+   "winner": "钛合金 TC4",
+   "winner_rank": 3,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "不锈钢 304",
+    "不锈钢 316L",
+    "钛合金 TC4"
+   ],
+   "top5": [
+    {
+     "short": "铍铜 QBe2",
+     "score": 4.025
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 4.025
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.975
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.85
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.85
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "hinge-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "折叠屏铰链结构件",
+   "scene": {
+    "key": "hinge",
+    "name": "折叠屏铰链结构件",
+    "weights": {
+     "比强度/比刚度": 0.3,
+     "疲劳寿命": 0.3,
+     "韧性": 0.2,
+     "尺寸稳定性": 0.1,
+     "制造性": 0.05,
+     "材料单价": 0.05
+    },
+    "primary": "疲劳寿命",
+    "veto": [],
+    "forbid": [
+     "热震开裂",
+     "脆断无预警"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "钛合金 TC4",
+   "b": "GFRP 玻纤/环氧",
+   "scores": {
+    "a": 3.975,
+    "b": 3.375
+   },
+   "winner": "钛合金 TC4",
+   "winner_rank": 3,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "不锈钢 304",
+    "不锈钢 316L",
+    "钛合金 TC4"
+   ],
+   "top5": [
+    {
+     "short": "铍铜 QBe2",
+     "score": 4.025
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 4.025
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.975
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.85
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.85
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "hinge-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "折叠屏铰链结构件",
+   "scene": {
+    "key": "hinge",
+    "name": "折叠屏铰链结构件",
+    "weights": {
+     "比强度/比刚度": 0.3,
+     "疲劳寿命": 0.3,
+     "韧性": 0.2,
+     "尺寸稳定性": 0.1,
+     "制造性": 0.05,
+     "材料单价": 0.05
+    },
+    "primary": "疲劳寿命",
+    "veto": [],
+    "forbid": [
+     "热震开裂",
+     "脆断无预警"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "不锈钢 304",
+   "b": "环氧树脂 EP",
+   "scores": {
+    "a": 3.5,
+    "b": 3.025
+   },
+   "winner": "不锈钢 304",
+   "winner_rank": 10,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "不锈钢 304",
+    "不锈钢 316L",
+    "钛合金 TC4"
+   ],
+   "top5": [
+    {
+     "short": "铍铜 QBe2",
+     "score": 4.025
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 4.025
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.975
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.85
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.85
+    }
+   ],
+   "gap": 0.475,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "shell-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "消费电子外壳（大批量、百元级）",
+   "scene": {
+    "key": "shell",
+    "name": "消费电子外壳（大批量、百元级）",
+    "weights": {
+     "材料单价": 0.2,
+     "制造性": 0.15,
+     "密度优势": 0.2,
+     "韧性": 0.2,
+     "尺寸稳定性": 0.15,
+     "导热": 0.1
+    },
+    "primary": "材料单价",
+    "veto": [],
+    "forbid": [
+     "外观受限",
+     "应力开裂",
+     "紫外老化",
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "铝合金 6061",
+   "b": "铝合金 7075",
+   "scores": {
+    "a": 3.75,
+    "b": 3.15
+   },
+   "winner": "铝合金 6061",
+   "winner_rank": 3,
+   "expect_names": [
+    "ABS",
+    "聚碳酸酯 PC",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "聚酯 PET",
+     "score": 3.8
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 3.8
+    },
+    {
+     "short": "铝合金 6061",
+     "score": 3.75
+    },
+    {
+     "short": "PVC-U 硬质",
+     "score": 3.7
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.7
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "shell-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "消费电子外壳（大批量、百元级）",
+   "scene": {
+    "key": "shell",
+    "name": "消费电子外壳（大批量、百元级）",
+    "weights": {
+     "材料单价": 0.2,
+     "制造性": 0.15,
+     "密度优势": 0.2,
+     "韧性": 0.2,
+     "尺寸稳定性": 0.15,
+     "导热": 0.1
+    },
+    "primary": "材料单价",
+    "veto": [],
+    "forbid": [
+     "外观受限",
+     "应力开裂",
+     "紫外老化",
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "聚碳酸酯 PC",
+   "b": "工业纯钛 TA2",
+   "scores": {
+    "a": 3.8,
+    "b": 3.2
+   },
+   "winner": "聚碳酸酯 PC",
+   "winner_rank": 2,
+   "expect_names": [
+    "ABS",
+    "聚碳酸酯 PC",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "聚酯 PET",
+     "score": 3.8
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 3.8
+    },
+    {
+     "short": "铝合金 6061",
+     "score": 3.75
+    },
+    {
+     "short": "PVC-U 硬质",
+     "score": 3.7
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.7
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "shell-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "消费电子外壳（大批量、百元级）",
+   "scene": {
+    "key": "shell",
+    "name": "消费电子外壳（大批量、百元级）",
+    "weights": {
+     "材料单价": 0.2,
+     "制造性": 0.15,
+     "密度优势": 0.2,
+     "韧性": 0.2,
+     "尺寸稳定性": 0.15,
+     "导热": 0.1
+    },
+    "primary": "材料单价",
+    "veto": [],
+    "forbid": [
+     "外观受限",
+     "应力开裂",
+     "紫外老化",
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "聚碳酸酯 PC",
+   "b": "石墨",
+   "scores": {
+    "a": 3.8,
+    "b": 3.45
+   },
+   "winner": "聚碳酸酯 PC",
+   "winner_rank": 2,
+   "expect_names": [
+    "ABS",
+    "聚碳酸酯 PC",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "聚酯 PET",
+     "score": 3.8
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 3.8
+    },
+    {
+     "short": "铝合金 6061",
+     "score": 3.75
+    },
+    {
+     "short": "PVC-U 硬质",
+     "score": 3.7
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.7
+    }
+   ],
+   "gap": 0.35,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "thermos-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "高端保温杯内胆，装沸水，要保温、耐摔、不串味",
+   "scene": {
+    "key": "thermos",
+    "name": "高端保温杯内胆，装沸水，要保温、耐摔、不串味",
+    "weights": {
+     "导热": 0.2119,
+     "高温性能": 0.1455,
+     "韧性": 0.2543,
+     "尺寸稳定性": 0.1484,
+     "疲劳寿命": 0.0831,
+     "成本": 0.1038,
+     "硬度": 0.053
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      3,
+      "长期盛沸水，100 °C 下不得软化、析出或失稳"
+     ],
+     [
+      "韧性",
+      "min",
+      3,
+      "跌落与磕碰不得开裂"
+     ],
+     [
+      "导热",
+      "max",
+      3,
+      "保温内胆要求低导热，高导热材料直接违背保温目标"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "长期氧化",
+     "析出脆化"
+    ],
+    "dir": {
+     "导热": -1
+    },
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "不锈钢 316L",
+   "b": "C/C 复合材料",
+   "scores": {
+    "a": 3.96,
+    "b": 3.346
+   },
+   "winner": "不锈钢 316L",
+   "winner_rank": 2,
+   "expect_names": [
+    "不锈钢 304",
+    "不锈钢 316L",
+    "硼硅玻璃 3.3",
+    "钠钙玻璃"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 3.96
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.96
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.943
+    },
+    {
+     "short": "硅橡胶 VMQ",
+     "score": 3.855
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.842
+    }
+   ],
+   "gap": 0.614,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "thermos-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "高端保温杯内胆，装沸水，要保温、耐摔、不串味",
+   "scene": {
+    "key": "thermos",
+    "name": "高端保温杯内胆，装沸水，要保温、耐摔、不串味",
+    "weights": {
+     "导热": 0.2119,
+     "高温性能": 0.1455,
+     "韧性": 0.2543,
+     "尺寸稳定性": 0.1484,
+     "疲劳寿命": 0.0831,
+     "成本": 0.1038,
+     "硬度": 0.053
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      3,
+      "长期盛沸水，100 °C 下不得软化、析出或失稳"
+     ],
+     [
+      "韧性",
+      "min",
+      3,
+      "跌落与磕碰不得开裂"
+     ],
+     [
+      "导热",
+      "max",
+      3,
+      "保温内胆要求低导热，高导热材料直接违背保温目标"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "长期氧化",
+     "析出脆化"
+    ],
+    "dir": {
+     "导热": -1
+    },
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "不锈钢 316L",
+   "b": "钛合金 TC4",
+   "scores": {
+    "a": 3.96,
+    "b": 3.473
+   },
+   "winner": "不锈钢 316L",
+   "winner_rank": 2,
+   "expect_names": [
+    "不锈钢 304",
+    "不锈钢 316L",
+    "硼硅玻璃 3.3",
+    "钠钙玻璃"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 3.96
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.96
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.943
+    },
+    {
+     "short": "硅橡胶 VMQ",
+     "score": 3.855
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.842
+    }
+   ],
+   "gap": 0.487,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "thermos-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "高端保温杯内胆，装沸水，要保温、耐摔、不串味",
+   "scene": {
+    "key": "thermos",
+    "name": "高端保温杯内胆，装沸水，要保温、耐摔、不串味",
+    "weights": {
+     "导热": 0.2119,
+     "高温性能": 0.1455,
+     "韧性": 0.2543,
+     "尺寸稳定性": 0.1484,
+     "疲劳寿命": 0.0831,
+     "成本": 0.1038,
+     "硬度": 0.053
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      3,
+      "长期盛沸水，100 °C 下不得软化、析出或失稳"
+     ],
+     [
+      "韧性",
+      "min",
+      3,
+      "跌落与磕碰不得开裂"
+     ],
+     [
+      "导热",
+      "max",
+      3,
+      "保温内胆要求低导热，高导热材料直接违背保温目标"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "长期氧化",
+     "析出脆化"
+    ],
+    "dir": {
+     "导热": -1
+    },
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "不锈钢 304",
+   "b": "ABS",
+   "scores": {
+    "a": 3.96,
+    "b": 3.609
+   },
+   "winner": "不锈钢 304",
+   "winner_rank": 1,
+   "expect_names": [
+    "不锈钢 304",
+    "不锈钢 316L",
+    "硼硅玻璃 3.3",
+    "钠钙玻璃"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 3.96
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.96
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.943
+    },
+    {
+     "short": "硅橡胶 VMQ",
+     "score": 3.855
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.842
+    }
+   ],
+   "gap": 0.351,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "brake-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "汽车刹车踏板，任何工况不得踩断，兼顾轻量化",
+   "scene": {
+    "key": "brake",
+    "name": "汽车刹车踏板，任何工况不得踩断，兼顾轻量化",
+    "weights": {
+     "比强度/比刚度": 0.26,
+     "疲劳寿命": 0.19,
+     "韧性": 0.157,
+     "硬度": 0.105,
+     "尺寸稳定性": 0.088,
+     "成本": 0.2
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "踩断即事故"
+     ],
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "往复踩踏"
+     ],
+     [
+      "成本",
+      "min",
+      4,
+      "整车预算：单价不高于 40 元/kg"
+     ]
+    ],
+    "forbid": [
+     "脆断无预警",
+     "蠕变"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 1.0,
+     "制造性": 0.0
+    }
+   },
+   "a": "GF-PA6",
+   "b": "天然橡胶 NR",
+   "scores": {
+    "a": 3.565,
+    "b": 2.898
+   },
+   "winner": "GF-PA6",
+   "winner_rank": 4,
+   "expect_names": [
+    "GF-PA6",
+    "不锈钢 304",
+    "中碳钢 45",
+    "低碳钢 Q235"
+   ],
+   "top5": [
+    {
+     "short": "双相钢 2205",
+     "score": 3.842
+    },
+    {
+     "short": "尼龙 PA6",
+     "score": 3.649
+    },
+    {
+     "short": "中碳钢 45",
+     "score": 3.592
+    },
+    {
+     "short": "GF-PA6",
+     "score": 3.565
+    },
+    {
+     "short": "不锈钢 304",
+     "score": 3.549
+    }
+   ],
+   "gap": 0.667,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "brake-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "汽车刹车踏板，任何工况不得踩断，兼顾轻量化",
+   "scene": {
+    "key": "brake",
+    "name": "汽车刹车踏板，任何工况不得踩断，兼顾轻量化",
+    "weights": {
+     "比强度/比刚度": 0.26,
+     "疲劳寿命": 0.19,
+     "韧性": 0.157,
+     "硬度": 0.105,
+     "尺寸稳定性": 0.088,
+     "成本": 0.2
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "踩断即事故"
+     ],
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "往复踩踏"
+     ],
+     [
+      "成本",
+      "min",
+      4,
+      "整车预算：单价不高于 40 元/kg"
+     ]
+    ],
+    "forbid": [
+     "脆断无预警",
+     "蠕变"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 1.0,
+     "制造性": 0.0
+    }
+   },
+   "a": "GF-PA6",
+   "b": "丁腈橡胶 NBR",
+   "scores": {
+    "a": 3.565,
+    "b": 2.887
+   },
+   "winner": "GF-PA6",
+   "winner_rank": 4,
+   "expect_names": [
+    "GF-PA6",
+    "不锈钢 304",
+    "中碳钢 45",
+    "低碳钢 Q235"
+   ],
+   "top5": [
+    {
+     "short": "双相钢 2205",
+     "score": 3.842
+    },
+    {
+     "short": "尼龙 PA6",
+     "score": 3.649
+    },
+    {
+     "short": "中碳钢 45",
+     "score": 3.592
+    },
+    {
+     "short": "GF-PA6",
+     "score": 3.565
+    },
+    {
+     "short": "不锈钢 304",
+     "score": 3.549
+    }
+   ],
+   "gap": 0.678,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "brake-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "汽车刹车踏板，任何工况不得踩断，兼顾轻量化",
+   "scene": {
+    "key": "brake",
+    "name": "汽车刹车踏板，任何工况不得踩断，兼顾轻量化",
+    "weights": {
+     "比强度/比刚度": 0.26,
+     "疲劳寿命": 0.19,
+     "韧性": 0.157,
+     "硬度": 0.105,
+     "尺寸稳定性": 0.088,
+     "成本": 0.2
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "踩断即事故"
+     ],
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "往复踩踏"
+     ],
+     [
+      "成本",
+      "min",
+      4,
+      "整车预算：单价不高于 40 元/kg"
+     ]
+    ],
+    "forbid": [
+     "脆断无预警",
+     "蠕变"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 1.0,
+     "制造性": 0.0
+    }
+   },
+   "a": "中碳钢 45",
+   "b": "芳纶/环氧",
+   "scores": {
+    "a": 3.592,
+    "b": 3.287
+   },
+   "winner": "中碳钢 45",
+   "winner_rank": 3,
+   "expect_names": [
+    "GF-PA6",
+    "不锈钢 304",
+    "中碳钢 45",
+    "低碳钢 Q235"
+   ],
+   "top5": [
+    {
+     "short": "双相钢 2205",
+     "score": 3.842
+    },
+    {
+     "short": "尼龙 PA6",
+     "score": 3.649
+    },
+    {
+     "short": "中碳钢 45",
+     "score": 3.592
+    },
+    {
+     "short": "GF-PA6",
+     "score": 3.565
+    },
+    {
+     "short": "不锈钢 304",
+     "score": 3.549
+    }
+   ],
+   "gap": 0.305,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "chem_pipe-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "化工厂常温弱酸输送管道，要耐蚀、便宜、好安装",
+   "scene": {
+    "key": "chem_pipe",
+    "name": "化工厂常温弱酸输送管道，要耐蚀、便宜、好安装",
+    "weights": {
+     "韧性": 0.2625,
+     "尺寸稳定性": 0.175,
+     "疲劳寿命": 0.2625,
+     "成本": 0.3
+    },
+    "primary": "韧性",
+    "veto": [],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.4166666666666667,
+     "制造性": 0.5833333333333334
+    }
+   },
+   "a": "聚丙烯 PP",
+   "b": "硅橡胶 VMQ",
+   "scores": {
+    "a": 4.063,
+    "b": 3.438
+   },
+   "winner": "聚丙烯 PP",
+   "winner_rank": 3,
+   "expect_names": [
+    "PVC-U 硬质",
+    "不锈钢 316L",
+    "聚丙烯 PP",
+    "聚四氟乙烯 PTFE"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 4.088
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 4.088
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.063
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 4.0
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.913
+    }
+   ],
+   "gap": 0.625,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "chem_pipe-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "化工厂常温弱酸输送管道，要耐蚀、便宜、好安装",
+   "scene": {
+    "key": "chem_pipe",
+    "name": "化工厂常温弱酸输送管道，要耐蚀、便宜、好安装",
+    "weights": {
+     "韧性": 0.2625,
+     "尺寸稳定性": 0.175,
+     "疲劳寿命": 0.2625,
+     "成本": 0.3
+    },
+    "primary": "韧性",
+    "veto": [],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.4166666666666667,
+     "制造性": 0.5833333333333334
+    }
+   },
+   "a": "聚丙烯 PP",
+   "b": "黄铜 H62",
+   "scores": {
+    "a": 4.063,
+    "b": 3.438
+   },
+   "winner": "聚丙烯 PP",
+   "winner_rank": 3,
+   "expect_names": [
+    "PVC-U 硬质",
+    "不锈钢 316L",
+    "聚丙烯 PP",
+    "聚四氟乙烯 PTFE"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 4.088
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 4.088
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.063
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 4.0
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.913
+    }
+   ],
+   "gap": 0.625,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "chem_pipe-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "化工厂常温弱酸输送管道，要耐蚀、便宜、好安装",
+   "scene": {
+    "key": "chem_pipe",
+    "name": "化工厂常温弱酸输送管道，要耐蚀、便宜、好安装",
+    "weights": {
+     "韧性": 0.2625,
+     "尺寸稳定性": 0.175,
+     "疲劳寿命": 0.2625,
+     "成本": 0.3
+    },
+    "primary": "韧性",
+    "veto": [],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.4166666666666667,
+     "制造性": 0.5833333333333334
+    }
+   },
+   "a": "不锈钢 316L",
+   "b": "泡沫铝",
+   "scores": {
+    "a": 4.088,
+    "b": 2.325
+   },
+   "winner": "不锈钢 316L",
+   "winner_rank": 2,
+   "expect_names": [
+    "PVC-U 硬质",
+    "不锈钢 316L",
+    "聚丙烯 PP",
+    "聚四氟乙烯 PTFE"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 4.088
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 4.088
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.063
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 4.0
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.913
+    }
+   ],
+   "gap": 1.763,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "subsea_hull-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "深潜器耐压壳，要轻、要抗压不脆断、耐海水",
+   "scene": {
+    "key": "subsea_hull",
+    "name": "深潜器耐压壳，要轻、要抗压不脆断、耐海水",
+    "weights": {
+     "比强度/比刚度": 0.3,
+     "韧性": 0.25,
+     "疲劳寿命": 0.15,
+     "尺寸稳定性": 0.15,
+     "成本": 0.15
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "耐压壳不能脆断"
+     ]
+    ],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.3333333333333333,
+     "制造性": 0.6666666666666666
+    }
+   },
+   "a": "工业纯钛 TA2",
+   "b": "C/C 复合材料",
+   "scores": {
+    "a": 3.625,
+    "b": 3.025
+   },
+   "winner": "工业纯钛 TA2",
+   "winner_rank": 6,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "双相钢 2205",
+    "工业纯钛 TA2",
+    "钛合金 TC4"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.05
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.825
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.775
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.725
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.7
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "subsea_hull-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "深潜器耐压壳，要轻、要抗压不脆断、耐海水",
+   "scene": {
+    "key": "subsea_hull",
+    "name": "深潜器耐压壳，要轻、要抗压不脆断、耐海水",
+    "weights": {
+     "比强度/比刚度": 0.3,
+     "韧性": 0.25,
+     "疲劳寿命": 0.15,
+     "尺寸稳定性": 0.15,
+     "成本": 0.15
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "耐压壳不能脆断"
+     ]
+    ],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.3333333333333333,
+     "制造性": 0.6666666666666666
+    }
+   },
+   "a": "工业纯钛 TA2",
+   "b": "玻纤/乙烯基酯",
+   "scores": {
+    "a": 3.625,
+    "b": 3.025
+   },
+   "winner": "工业纯钛 TA2",
+   "winner_rank": 6,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "双相钢 2205",
+    "工业纯钛 TA2",
+    "钛合金 TC4"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.05
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.825
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.775
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.725
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.7
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "subsea_hull-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "深潜器耐压壳，要轻、要抗压不脆断、耐海水",
+   "scene": {
+    "key": "subsea_hull",
+    "name": "深潜器耐压壳，要轻、要抗压不脆断、耐海水",
+    "weights": {
+     "比强度/比刚度": 0.3,
+     "韧性": 0.25,
+     "疲劳寿命": 0.15,
+     "尺寸稳定性": 0.15,
+     "成本": 0.15
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "耐压壳不能脆断"
+     ]
+    ],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.3333333333333333,
+     "制造性": 0.6666666666666666
+    }
+   },
+   "a": "CFRP T300/环氧",
+   "b": "中碳钢 45",
+   "scores": {
+    "a": 4.05,
+    "b": 3.3
+   },
+   "winner": "CFRP T300/环氧",
+   "winner_rank": 1,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "双相钢 2205",
+    "工业纯钛 TA2",
+    "钛合金 TC4"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.05
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.825
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.775
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.725
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.7
+    }
+   ],
+   "gap": 0.75,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "ln2_support-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "液氮储罐支撑件，-196 度工况，要抗低温脆断、耐疲劳",
+   "scene": {
+    "key": "ln2_support",
+    "name": "液氮储罐支撑件，-196 度工况，要抗低温脆断、耐疲劳",
+    "weights": {
+     "韧性": 0.3,
+     "疲劳寿命": 0.2,
+     "尺寸稳定性": 0.15,
+     "比强度/比刚度": 0.15,
+     "成本": 0.2
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "低温下不能脆断"
+     ]
+    ],
+    "forbid": [
+     "低温脆性"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "CFRP T300/环氧",
+   "b": "芳纶/环氧",
+   "scores": {
+    "a": 3.8,
+    "b": 3.2
+   },
+   "winner": "CFRP T300/环氧",
+   "winner_rank": 4,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "不锈钢 304",
+    "不锈钢 316L",
+    "钛合金 TC4",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 3.85
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.85
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.8
+    },
+    {
+     "short": "CFRP T300/环氧",
+     "score": 3.8
+    },
+    {
+     "short": "工业纯钛 TA2",
+     "score": 3.75
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "ln2_support-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "液氮储罐支撑件，-196 度工况，要抗低温脆断、耐疲劳",
+   "scene": {
+    "key": "ln2_support",
+    "name": "液氮储罐支撑件，-196 度工况，要抗低温脆断、耐疲劳",
+    "weights": {
+     "韧性": 0.3,
+     "疲劳寿命": 0.2,
+     "尺寸稳定性": 0.15,
+     "比强度/比刚度": 0.15,
+     "成本": 0.2
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "低温下不能脆断"
+     ]
+    ],
+    "forbid": [
+     "低温脆性"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "CFRP T300/环氧",
+   "b": "氮化硅陶瓷 Si₃N₄",
+   "scores": {
+    "a": 3.8,
+    "b": 3.15
+   },
+   "winner": "CFRP T300/环氧",
+   "winner_rank": 4,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "不锈钢 304",
+    "不锈钢 316L",
+    "钛合金 TC4",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 3.85
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.85
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.8
+    },
+    {
+     "short": "CFRP T300/环氧",
+     "score": 3.8
+    },
+    {
+     "short": "工业纯钛 TA2",
+     "score": 3.75
+    }
+   ],
+   "gap": 0.65,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "ln2_support-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "液氮储罐支撑件，-196 度工况，要抗低温脆断、耐疲劳",
+   "scene": {
+    "key": "ln2_support",
+    "name": "液氮储罐支撑件，-196 度工况，要抗低温脆断、耐疲劳",
+    "weights": {
+     "韧性": 0.3,
+     "疲劳寿命": 0.2,
+     "尺寸稳定性": 0.15,
+     "比强度/比刚度": 0.15,
+     "成本": 0.2
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "低温下不能脆断"
+     ]
+    ],
+    "forbid": [
+     "低温脆性"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "不锈钢 304",
+   "b": "低碳钢 Q235",
+   "scores": {
+    "a": 3.85,
+    "b": 3.55
+   },
+   "winner": "不锈钢 304",
+   "winner_rank": 1,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "不锈钢 304",
+    "不锈钢 316L",
+    "钛合金 TC4",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 3.85
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.85
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.8
+    },
+    {
+     "short": "CFRP T300/环氧",
+     "score": 3.8
+    },
+    {
+     "short": "工业纯钛 TA2",
+     "score": 3.75
+    }
+   ],
+   "gap": 0.3,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "bike_frame-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "公路自行车车架，要轻、要抗疲劳、偶尔摔",
+   "scene": {
+    "key": "bike_frame",
+    "name": "公路自行车车架，要轻、要抗疲劳、偶尔摔",
+    "weights": {
+     "比强度/比刚度": 0.35,
+     "疲劳寿命": 0.25,
+     "韧性": 0.15,
+     "尺寸稳定性": 0.1,
+     "成本": 0.15
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "比强度/比刚度",
+      "min",
+      3,
+      "车架要轻且刚"
+     ]
+    ],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.3333333333333333,
+     "制造性": 0.6666666666666666
+    }
+   },
+   "a": "钛合金 TC4",
+   "b": "ABS",
+   "scores": {
+    "a": 3.925,
+    "b": 3.325
+   },
+   "winner": "钛合金 TC4",
+   "winner_rank": 2,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "钛合金 TC4",
+    "铝合金 6061",
+    "铝合金 7075"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.25
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.925
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.925
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.85
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.825
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "bike_frame-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "公路自行车车架，要轻、要抗疲劳、偶尔摔",
+   "scene": {
+    "key": "bike_frame",
+    "name": "公路自行车车架，要轻、要抗疲劳、偶尔摔",
+    "weights": {
+     "比强度/比刚度": 0.35,
+     "疲劳寿命": 0.25,
+     "韧性": 0.15,
+     "尺寸稳定性": 0.1,
+     "成本": 0.15
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "比强度/比刚度",
+      "min",
+      3,
+      "车架要轻且刚"
+     ]
+    ],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.3333333333333333,
+     "制造性": 0.6666666666666666
+    }
+   },
+   "a": "钛合金 TC4",
+   "b": "SiC/SiC 陶瓷基",
+   "scores": {
+    "a": 3.925,
+    "b": 3.35
+   },
+   "winner": "钛合金 TC4",
+   "winner_rank": 2,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "钛合金 TC4",
+    "铝合金 6061",
+    "铝合金 7075"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.25
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.925
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.925
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.85
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.825
+    }
+   ],
+   "gap": 0.575,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "bike_frame-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "公路自行车车架，要轻、要抗疲劳、偶尔摔",
+   "scene": {
+    "key": "bike_frame",
+    "name": "公路自行车车架，要轻、要抗疲劳、偶尔摔",
+    "weights": {
+     "比强度/比刚度": 0.35,
+     "疲劳寿命": 0.25,
+     "韧性": 0.15,
+     "尺寸稳定性": 0.1,
+     "成本": 0.15
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "比强度/比刚度",
+      "min",
+      3,
+      "车架要轻且刚"
+     ]
+    ],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.3333333333333333,
+     "制造性": 0.6666666666666666
+    }
+   },
+   "a": "CFRP T300/环氧",
+   "b": "不锈钢 304",
+   "scores": {
+    "a": 4.25,
+    "b": 3.35
+   },
+   "winner": "CFRP T300/环氧",
+   "winner_rank": 1,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "钛合金 TC4",
+    "铝合金 6061",
+    "铝合金 7075"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.25
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.925
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.925
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.85
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.825
+    }
+   ],
+   "gap": 0.9,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "gear_mid-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "小家电里的中小载荷齿轮，要便宜、耐磨、能注塑",
+   "scene": {
+    "key": "gear_mid",
+    "name": "小家电里的中小载荷齿轮，要便宜、耐磨、能注塑",
+    "weights": {
+     "硬度": 0.28,
+     "疲劳寿命": 0.21,
+     "韧性": 0.14,
+     "尺寸稳定性": 0.07,
+     "成本": 0.3
+    },
+    "primary": "硬度",
+    "veto": [
+     [
+      "硬度",
+      "min",
+      2,
+      "齿轮要耐磨"
+     ]
+    ],
+    "forbid": [],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "聚甲醛 POM",
+   "b": "氧化锆陶瓷 ZrO₂",
+   "scores": {
+    "a": 3.79,
+    "b": 3.195
+   },
+   "winner": "聚甲醛 POM",
+   "winner_rank": 5,
+   "expect_names": [
+    "中碳钢 45",
+    "尼龙 PA6",
+    "聚甲醛 POM",
+    "聚酰亚胺 PI"
+   ],
+   "top5": [
+    {
+     "short": "中碳钢 45",
+     "score": 4.08
+    },
+    {
+     "short": "不锈钢 304",
+     "score": 4.07
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 4.07
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.99
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.79
+    }
+   ],
+   "gap": 0.595,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "gear_mid-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "小家电里的中小载荷齿轮，要便宜、耐磨、能注塑",
+   "scene": {
+    "key": "gear_mid",
+    "name": "小家电里的中小载荷齿轮，要便宜、耐磨、能注塑",
+    "weights": {
+     "硬度": 0.28,
+     "疲劳寿命": 0.21,
+     "韧性": 0.14,
+     "尺寸稳定性": 0.07,
+     "成本": 0.3
+    },
+    "primary": "硬度",
+    "veto": [
+     [
+      "硬度",
+      "min",
+      2,
+      "齿轮要耐磨"
+     ]
+    ],
+    "forbid": [],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "聚甲醛 POM",
+   "b": "氮化硅陶瓷 Si₃N₄",
+   "scores": {
+    "a": 3.79,
+    "b": 3.18
+   },
+   "winner": "聚甲醛 POM",
+   "winner_rank": 5,
+   "expect_names": [
+    "中碳钢 45",
+    "尼龙 PA6",
+    "聚甲醛 POM",
+    "聚酰亚胺 PI"
+   ],
+   "top5": [
+    {
+     "short": "中碳钢 45",
+     "score": 4.08
+    },
+    {
+     "short": "不锈钢 304",
+     "score": 4.07
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 4.07
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.99
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.79
+    }
+   ],
+   "gap": 0.61,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "gear_mid-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "小家电里的中小载荷齿轮，要便宜、耐磨、能注塑",
+   "scene": {
+    "key": "gear_mid",
+    "name": "小家电里的中小载荷齿轮，要便宜、耐磨、能注塑",
+    "weights": {
+     "硬度": 0.28,
+     "疲劳寿命": 0.21,
+     "韧性": 0.14,
+     "尺寸稳定性": 0.07,
+     "成本": 0.3
+    },
+    "primary": "硬度",
+    "veto": [
+     [
+      "硬度",
+      "min",
+      2,
+      "齿轮要耐磨"
+     ]
+    ],
+    "forbid": [],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "尼龙 PA6",
+   "b": "天然橡胶 NR",
+   "scores": {
+    "a": 3.64,
+    "b": 3.165
+   },
+   "winner": "尼龙 PA6",
+   "winner_rank": 9,
+   "expect_names": [
+    "中碳钢 45",
+    "尼龙 PA6",
+    "聚甲醛 POM",
+    "聚酰亚胺 PI"
+   ],
+   "top5": [
+    {
+     "short": "中碳钢 45",
+     "score": 4.08
+    },
+    {
+     "short": "不锈钢 304",
+     "score": 4.07
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 4.07
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.99
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.79
+    }
+   ],
+   "gap": 0.475,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "spring_rt-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "常温弹簧，要百万次循环、不锈、成本可控",
+   "scene": {
+    "key": "spring_rt",
+    "name": "常温弹簧，要百万次循环、不锈、成本可控",
+    "weights": {
+     "疲劳寿命": 0.3,
+     "韧性": 0.25,
+     "比强度/比刚度": 0.2,
+     "尺寸稳定性": 0.1,
+     "成本": 0.15
+    },
+    "primary": "疲劳寿命",
+    "veto": [
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "弹簧要百万次循环"
+     ]
+    ],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.3333333333333333,
+     "制造性": 0.6666666666666666
+    }
+   },
+   "a": "镍基 Inconel 718",
+   "b": "GF-PA6",
+   "scores": {
+    "a": 3.875,
+    "b": 3.25
+   },
+   "winner": "镍基 Inconel 718",
+   "winner_rank": 4,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "不锈钢 304",
+    "不锈钢 316L",
+    "钛合金 TC4",
+    "镍基 Inconel 718"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.05
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.975
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.9
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.875
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.85
+    }
+   ],
+   "gap": 0.625,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "spring_rt-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "常温弹簧，要百万次循环、不锈、成本可控",
+   "scene": {
+    "key": "spring_rt",
+    "name": "常温弹簧，要百万次循环、不锈、成本可控",
+    "weights": {
+     "疲劳寿命": 0.3,
+     "韧性": 0.25,
+     "比强度/比刚度": 0.2,
+     "尺寸稳定性": 0.1,
+     "成本": 0.15
+    },
+    "primary": "疲劳寿命",
+    "veto": [
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "弹簧要百万次循环"
+     ]
+    ],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.3333333333333333,
+     "制造性": 0.6666666666666666
+    }
+   },
+   "a": "镍基 Inconel 718",
+   "b": "氮化硅陶瓷 Si₃N₄",
+   "scores": {
+    "a": 3.875,
+    "b": 3.25
+   },
+   "winner": "镍基 Inconel 718",
+   "winner_rank": 4,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "不锈钢 304",
+    "不锈钢 316L",
+    "钛合金 TC4",
+    "镍基 Inconel 718"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.05
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.975
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.9
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.875
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.85
+    }
+   ],
+   "gap": 0.625,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "spring_rt-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "常温弹簧，要百万次循环、不锈、成本可控",
+   "scene": {
+    "key": "spring_rt",
+    "name": "常温弹簧，要百万次循环、不锈、成本可控",
+    "weights": {
+     "疲劳寿命": 0.3,
+     "韧性": 0.25,
+     "比强度/比刚度": 0.2,
+     "尺寸稳定性": 0.1,
+     "成本": 0.15
+    },
+    "primary": "疲劳寿命",
+    "veto": [
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "弹簧要百万次循环"
+     ]
+    ],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.3333333333333333,
+     "制造性": 0.6666666666666666
+    }
+   },
+   "a": "镍基 Inconel 718",
+   "b": "中碳钢 45",
+   "scores": {
+    "a": 3.875,
+    "b": 3.55
+   },
+   "winner": "镍基 Inconel 718",
+   "winner_rank": 4,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "不锈钢 304",
+    "不锈钢 316L",
+    "钛合金 TC4",
+    "镍基 Inconel 718"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.05
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.975
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.9
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.875
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.85
+    }
+   ],
+   "gap": 0.325,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "battery_case-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "动力电池包壳体，要轻、要便宜、碰撞不裂",
+   "scene": {
+    "key": "battery_case",
+    "name": "动力电池包壳体，要轻、要便宜、碰撞不裂",
+    "weights": {
+     "密度优势": 0.2546,
+     "韧性": 0.2545,
+     "尺寸稳定性": 0.1273,
+     "硬度": 0.0636,
+     "成本": 0.3
+    },
+    "primary": "密度优势",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      2,
+      "壳体不能一碰就裂"
+     ]
+    ],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.44433333333333336,
+     "制造性": 0.5556666666666666
+    }
+   },
+   "a": "ABS",
+   "b": "CFRP T300/环氧",
+   "scores": {
+    "a": 4.067,
+    "b": 3.464
+   },
+   "winner": "ABS",
+   "winner_rank": 4,
+   "expect_names": [
+    "ABS",
+    "不锈钢 304",
+    "聚碳酸酯 PC",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.233
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 4.191
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 4.106
+    },
+    {
+     "short": "ABS",
+     "score": 4.067
+    },
+    {
+     "short": "聚酯 PET",
+     "score": 4.003
+    }
+   ],
+   "gap": 0.603,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "battery_case-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "动力电池包壳体，要轻、要便宜、碰撞不裂",
+   "scene": {
+    "key": "battery_case",
+    "name": "动力电池包壳体，要轻、要便宜、碰撞不裂",
+    "weights": {
+     "密度优势": 0.2546,
+     "韧性": 0.2545,
+     "尺寸稳定性": 0.1273,
+     "硬度": 0.0636,
+     "成本": 0.3
+    },
+    "primary": "密度优势",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      2,
+      "壳体不能一碰就裂"
+     ]
+    ],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.44433333333333336,
+     "制造性": 0.5556666666666666
+    }
+   },
+   "a": "ABS",
+   "b": "芳纶/环氧",
+   "scores": {
+    "a": 4.067,
+    "b": 3.464
+   },
+   "winner": "ABS",
+   "winner_rank": 4,
+   "expect_names": [
+    "ABS",
+    "不锈钢 304",
+    "聚碳酸酯 PC",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.233
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 4.191
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 4.106
+    },
+    {
+     "short": "ABS",
+     "score": 4.067
+    },
+    {
+     "short": "聚酯 PET",
+     "score": 4.003
+    }
+   ],
+   "gap": 0.603,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "battery_case-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "动力电池包壳体，要轻、要便宜、碰撞不裂",
+   "scene": {
+    "key": "battery_case",
+    "name": "动力电池包壳体，要轻、要便宜、碰撞不裂",
+    "weights": {
+     "密度优势": 0.2546,
+     "韧性": 0.2545,
+     "尺寸稳定性": 0.1273,
+     "硬度": 0.0636,
+     "成本": 0.3
+    },
+    "primary": "密度优势",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      2,
+      "壳体不能一碰就裂"
+     ]
+    ],
+    "forbid": [
+     "腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.44433333333333336,
+     "制造性": 0.5556666666666666
+    }
+   },
+   "a": "聚碳酸酯 PC",
+   "b": "低碳钢 Q235",
+   "scores": {
+    "a": 4.191,
+    "b": 3.6
+   },
+   "winner": "聚碳酸酯 PC",
+   "winner_rank": 2,
+   "expect_names": [
+    "ABS",
+    "不锈钢 304",
+    "聚碳酸酯 PC",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.233
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 4.191
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 4.106
+    },
+    {
+     "short": "ABS",
+     "score": 4.067
+    },
+    {
+     "short": "聚酯 PET",
+     "score": 4.003
+    }
+   ],
+   "gap": 0.591,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "furnace_liner-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "高温炉膛内衬，长期 1200 度，要抗热震、别污染工件",
+   "scene": {
+    "key": "furnace_liner",
+    "name": "高温炉膛内衬，长期 1200 度，要抗热震、别污染工件",
+    "weights": {
+     "高温性能": 0.3,
+     "尺寸稳定性": 0.22,
+     "导热": 0.15,
+     "韧性": 0.13,
+     "比强度/比刚度": 0.08,
+     "成本": 0.12
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      4,
+      "炉膛长期 1200 °C，高温性能不到 4 档不能用"
+     ],
+     [
+      "尺寸稳定性",
+      3,
+      "热震与热膨胀失配会开裂剥落"
+     ]
+    ],
+    "forbid": [
+     "高温氧化",
+     "热震开裂",
+     "析晶"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "石墨",
+   "b": "CF/PEEK",
+   "scores": {
+    "a": 3.82,
+    "b": 3.2
+   },
+   "winner": "石墨",
+   "winner_rank": 2,
+   "expect_names": [
+    "C/C 复合材料",
+    "SiC 陶瓷（烧结）",
+    "氧化铝陶瓷 99%",
+    "氮化硅陶瓷 Si₃N₄",
+    "石墨"
+   ],
+   "top5": [
+    {
+     "short": "C/C 复合材料",
+     "score": 3.91
+    },
+    {
+     "short": "石墨",
+     "score": 3.82
+    },
+    {
+     "short": "氮化硅陶瓷 Si₃N₄",
+     "score": 3.5
+    },
+    {
+     "short": "金刚石 CVD",
+     "score": 3.49
+    },
+    {
+     "short": "氮化铝陶瓷 AlN",
+     "score": 3.44
+    }
+   ],
+   "gap": 0.62,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "furnace_liner-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "高温炉膛内衬，长期 1200 度，要抗热震、别污染工件",
+   "scene": {
+    "key": "furnace_liner",
+    "name": "高温炉膛内衬，长期 1200 度，要抗热震、别污染工件",
+    "weights": {
+     "高温性能": 0.3,
+     "尺寸稳定性": 0.22,
+     "导热": 0.15,
+     "韧性": 0.13,
+     "比强度/比刚度": 0.08,
+     "成本": 0.12
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      4,
+      "炉膛长期 1200 °C，高温性能不到 4 档不能用"
+     ],
+     [
+      "尺寸稳定性",
+      3,
+      "热震与热膨胀失配会开裂剥落"
+     ]
+    ],
+    "forbid": [
+     "高温氧化",
+     "热震开裂",
+     "析晶"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "C/C 复合材料",
+   "b": "酚醛树脂 PF",
+   "scores": {
+    "a": 3.91,
+    "b": 3.29
+   },
+   "winner": "C/C 复合材料",
+   "winner_rank": 1,
+   "expect_names": [
+    "C/C 复合材料",
+    "SiC 陶瓷（烧结）",
+    "氧化铝陶瓷 99%",
+    "氮化硅陶瓷 Si₃N₄",
+    "石墨"
+   ],
+   "top5": [
+    {
+     "short": "C/C 复合材料",
+     "score": 3.91
+    },
+    {
+     "short": "石墨",
+     "score": 3.82
+    },
+    {
+     "short": "氮化硅陶瓷 Si₃N₄",
+     "score": 3.5
+    },
+    {
+     "short": "金刚石 CVD",
+     "score": 3.49
+    },
+    {
+     "short": "氮化铝陶瓷 AlN",
+     "score": 3.44
+    }
+   ],
+   "gap": 0.62,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "furnace_liner-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "高温炉膛内衬，长期 1200 度，要抗热震、别污染工件",
+   "scene": {
+    "key": "furnace_liner",
+    "name": "高温炉膛内衬，长期 1200 度，要抗热震、别污染工件",
+    "weights": {
+     "高温性能": 0.3,
+     "尺寸稳定性": 0.22,
+     "导热": 0.15,
+     "韧性": 0.13,
+     "比强度/比刚度": 0.08,
+     "成本": 0.12
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      4,
+      "炉膛长期 1200 °C，高温性能不到 4 档不能用"
+     ],
+     [
+      "尺寸稳定性",
+      3,
+      "热震与热膨胀失配会开裂剥落"
+     ]
+    ],
+    "forbid": [
+     "高温氧化",
+     "热震开裂",
+     "析晶"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "氮化硅陶瓷 Si₃N₄",
+   "b": "钢/铝复合板",
+   "scores": {
+    "a": 3.5,
+    "b": 3.17
+   },
+   "winner": "氮化硅陶瓷 Si₃N₄",
+   "winner_rank": 3,
+   "expect_names": [
+    "C/C 复合材料",
+    "SiC 陶瓷（烧结）",
+    "氧化铝陶瓷 99%",
+    "氮化硅陶瓷 Si₃N₄",
+    "石墨"
+   ],
+   "top5": [
+    {
+     "short": "C/C 复合材料",
+     "score": 3.91
+    },
+    {
+     "short": "石墨",
+     "score": 3.82
+    },
+    {
+     "short": "氮化硅陶瓷 Si₃N₄",
+     "score": 3.5
+    },
+    {
+     "short": "金刚石 CVD",
+     "score": 3.49
+    },
+    {
+     "short": "氮化铝陶瓷 AlN",
+     "score": 3.44
+    }
+   ],
+   "gap": 0.33,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "toy_shell-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "儿童玩具外壳，要便宜、摔不烂、颜色好做",
+   "scene": {
+    "key": "toy_shell",
+    "name": "儿童玩具外壳，要便宜、摔不烂、颜色好做",
+    "weights": {
+     "韧性": 0.4375,
+     "密度优势": 0.175,
+     "硬度": 0.0875,
+     "成本": 0.3
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      2,
+      "玩具不能摔裂"
+     ],
+     [
+      "密度优势",
+      "min",
+      4,
+      "儿童玩具要轻，金属壳体不合适"
+     ]
+    ],
+    "forbid": [
+     "铍毒",
+     "脆断无预警",
+     "外观受限"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5833333333333334,
+     "制造性": 0.4166666666666667
+    }
+   },
+   "a": "聚乙烯 HDPE",
+   "b": "GF-PA6",
+   "scores": {
+    "a": 4.213,
+    "b": 3.613
+   },
+   "winner": "聚乙烯 HDPE",
+   "winner_rank": 2,
+   "expect_names": [
+    "ABS",
+    "聚丙烯 PP",
+    "聚乙烯 HDPE",
+    "聚碳酸酯 PC"
+   ],
+   "top5": [
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 4.525
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 4.213
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.213
+    },
+    {
+     "short": "ABS",
+     "score": 4.088
+    },
+    {
+     "short": "尼龙 PA6",
+     "score": 3.963
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "toy_shell-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "儿童玩具外壳，要便宜、摔不烂、颜色好做",
+   "scene": {
+    "key": "toy_shell",
+    "name": "儿童玩具外壳，要便宜、摔不烂、颜色好做",
+    "weights": {
+     "韧性": 0.4375,
+     "密度优势": 0.175,
+     "硬度": 0.0875,
+     "成本": 0.3
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      2,
+      "玩具不能摔裂"
+     ],
+     [
+      "密度优势",
+      "min",
+      4,
+      "儿童玩具要轻，金属壳体不合适"
+     ]
+    ],
+    "forbid": [
+     "铍毒",
+     "脆断无预警",
+     "外观受限"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5833333333333334,
+     "制造性": 0.4166666666666667
+    }
+   },
+   "a": "聚乙烯 HDPE",
+   "b": "聚甲醛 POM",
+   "scores": {
+    "a": 4.213,
+    "b": 3.65
+   },
+   "winner": "聚乙烯 HDPE",
+   "winner_rank": 2,
+   "expect_names": [
+    "ABS",
+    "聚丙烯 PP",
+    "聚乙烯 HDPE",
+    "聚碳酸酯 PC"
+   ],
+   "top5": [
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 4.525
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 4.213
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.213
+    },
+    {
+     "short": "ABS",
+     "score": 4.088
+    },
+    {
+     "short": "尼龙 PA6",
+     "score": 3.963
+    }
+   ],
+   "gap": 0.563,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "toy_shell-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "儿童玩具外壳，要便宜、摔不烂、颜色好做",
+   "scene": {
+    "key": "toy_shell",
+    "name": "儿童玩具外壳，要便宜、摔不烂、颜色好做",
+    "weights": {
+     "韧性": 0.4375,
+     "密度优势": 0.175,
+     "硬度": 0.0875,
+     "成本": 0.3
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      2,
+      "玩具不能摔裂"
+     ],
+     [
+      "密度优势",
+      "min",
+      4,
+      "儿童玩具要轻，金属壳体不合适"
+     ]
+    ],
+    "forbid": [
+     "铍毒",
+     "脆断无预警",
+     "外观受限"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5833333333333334,
+     "制造性": 0.4166666666666667
+    }
+   },
+   "a": "聚丙烯 PP",
+   "b": "不锈钢 316L",
+   "scores": {
+    "a": 4.213,
+    "b": 3.912
+   },
+   "winner": "聚丙烯 PP",
+   "winner_rank": 3,
+   "expect_names": [
+    "ABS",
+    "聚丙烯 PP",
+    "聚乙烯 HDPE",
+    "聚碳酸酯 PC"
+   ],
+   "top5": [
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 4.525
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 4.213
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.213
+    },
+    {
+     "short": "ABS",
+     "score": 4.088
+    },
+    {
+     "short": "尼龙 PA6",
+     "score": 3.963
+    }
+   ],
+   "gap": 0.301,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "cookware-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "家用锅具，明火与热油，要耐蚀、导热别太差、能大规模做",
+   "scene": {
+    "key": "cookware",
+    "name": "家用锅具，明火与热油，要耐蚀、导热别太差、能大规模做",
+    "weights": {
+     "高温性能": 0.2916,
+     "韧性": 0.175,
+     "导热": 0.1167,
+     "尺寸稳定性": 0.1167,
+     "成本": 0.3
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      2,
+      "锅具短时受热，耐温 150 °C 以上即可"
+     ],
+     [
+      "硬度",
+      "min",
+      3,
+      "锅具要能刮、不能一磕就碎"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "脆断无预警",
+     "脱锌腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "铝合金 6061",
+   "b": "芳纶/环氧",
+   "scores": {
+    "a": 3.242,
+    "b": 2.642
+   },
+   "winner": "铝合金 6061",
+   "winner_rank": 5,
+   "expect_names": [
+    "不锈钢 304",
+    "不锈钢 316L",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 3.533
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.533
+    },
+    {
+     "short": "C/C 复合材料",
+     "score": 3.292
+    },
+    {
+     "short": "聚酯 PET",
+     "score": 3.258
+    },
+    {
+     "short": "铝合金 6061",
+     "score": 3.242
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "cookware-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "家用锅具，明火与热油，要耐蚀、导热别太差、能大规模做",
+   "scene": {
+    "key": "cookware",
+    "name": "家用锅具，明火与热油，要耐蚀、导热别太差、能大规模做",
+    "weights": {
+     "高温性能": 0.2916,
+     "韧性": 0.175,
+     "导热": 0.1167,
+     "尺寸稳定性": 0.1167,
+     "成本": 0.3
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      2,
+      "锅具短时受热，耐温 150 °C 以上即可"
+     ],
+     [
+      "硬度",
+      "min",
+      3,
+      "锅具要能刮、不能一磕就碎"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "脆断无预警",
+     "脱锌腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "铝合金 6061",
+   "b": "钛合金 TC4",
+   "scores": {
+    "a": 3.242,
+    "b": 2.683
+   },
+   "winner": "铝合金 6061",
+   "winner_rank": 5,
+   "expect_names": [
+    "不锈钢 304",
+    "不锈钢 316L",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 3.533
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.533
+    },
+    {
+     "short": "C/C 复合材料",
+     "score": 3.292
+    },
+    {
+     "short": "聚酯 PET",
+     "score": 3.258
+    },
+    {
+     "short": "铝合金 6061",
+     "score": 3.242
+    }
+   ],
+   "gap": 0.559,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "cookware-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "家用锅具，明火与热油，要耐蚀、导热别太差、能大规模做",
+   "scene": {
+    "key": "cookware",
+    "name": "家用锅具，明火与热油，要耐蚀、导热别太差、能大规模做",
+    "weights": {
+     "高温性能": 0.2916,
+     "韧性": 0.175,
+     "导热": 0.1167,
+     "尺寸稳定性": 0.1167,
+     "成本": 0.3
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      2,
+      "锅具短时受热，耐温 150 °C 以上即可"
+     ],
+     [
+      "硬度",
+      "min",
+      3,
+      "锅具要能刮、不能一磕就碎"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "脆断无预警",
+     "脱锌腐蚀"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "不锈钢 304",
+   "b": "聚丙烯 PP",
+   "scores": {
+    "a": 3.533,
+    "b": 3.175
+   },
+   "winner": "不锈钢 304",
+   "winner_rank": 1,
+   "expect_names": [
+    "不锈钢 304",
+    "不锈钢 316L",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 3.533
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.533
+    },
+    {
+     "short": "C/C 复合材料",
+     "score": 3.292
+    },
+    {
+     "short": "聚酯 PET",
+     "score": 3.258
+    },
+    {
+     "short": "铝合金 6061",
+     "score": 3.242
+    }
+   ],
+   "gap": 0.358,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "marine_bracket-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "海边盐雾环境里的承力支架，要耐蚀、抗疲劳、能焊接",
+   "scene": {
+    "key": "marine_bracket",
+    "name": "海边盐雾环境里的承力支架，要耐蚀、抗疲劳、能焊接",
+    "weights": {
+     "比强度/比刚度": 0.3,
+     "韧性": 0.2,
+     "疲劳寿命": 0.2,
+     "成本": 0.15,
+     "尺寸稳定性": 0.15
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "承力支架不能脆断"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "撕裂",
+     "压缩永久变形",
+     "热老化",
+     "外观受限"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "双相钢 2205",
+   "b": "玻纤/乙烯基酯",
+   "scores": {
+    "a": 3.675,
+    "b": 3.037
+   },
+   "winner": "双相钢 2205",
+   "winner_rank": 7,
+   "expect_names": [
+    "GFRP 玻纤/环氧",
+    "不锈钢 316L",
+    "双相钢 2205",
+    "工业纯钛 TA2",
+    "钛合金 TC4"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.15
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.813
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.788
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.787
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.725
+    }
+   ],
+   "gap": 0.638,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "marine_bracket-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "海边盐雾环境里的承力支架，要耐蚀、抗疲劳、能焊接",
+   "scene": {
+    "key": "marine_bracket",
+    "name": "海边盐雾环境里的承力支架，要耐蚀、抗疲劳、能焊接",
+    "weights": {
+     "比强度/比刚度": 0.3,
+     "韧性": 0.2,
+     "疲劳寿命": 0.2,
+     "成本": 0.15,
+     "尺寸稳定性": 0.15
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "承力支架不能脆断"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "撕裂",
+     "压缩永久变形",
+     "热老化",
+     "外观受限"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "双相钢 2205",
+   "b": "SiC/Al 金属基",
+   "scores": {
+    "a": 3.675,
+    "b": 3.025
+   },
+   "winner": "双相钢 2205",
+   "winner_rank": 7,
+   "expect_names": [
+    "GFRP 玻纤/环氧",
+    "不锈钢 316L",
+    "双相钢 2205",
+    "工业纯钛 TA2",
+    "钛合金 TC4"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.15
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.813
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.788
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.787
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.725
+    }
+   ],
+   "gap": 0.65,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "marine_bracket-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "海边盐雾环境里的承力支架，要耐蚀、抗疲劳、能焊接",
+   "scene": {
+    "key": "marine_bracket",
+    "name": "海边盐雾环境里的承力支架，要耐蚀、抗疲劳、能焊接",
+    "weights": {
+     "比强度/比刚度": 0.3,
+     "韧性": 0.2,
+     "疲劳寿命": 0.2,
+     "成本": 0.15,
+     "尺寸稳定性": 0.15
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "承力支架不能脆断"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "撕裂",
+     "压缩永久变形",
+     "热老化",
+     "外观受限"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "工业纯钛 TA2",
+   "b": "SiC/SiC 陶瓷基",
+   "scores": {
+    "a": 3.563,
+    "b": 3.25
+   },
+   "winner": "工业纯钛 TA2",
+   "winner_rank": 8,
+   "expect_names": [
+    "GFRP 玻纤/环氧",
+    "不锈钢 316L",
+    "双相钢 2205",
+    "工业纯钛 TA2",
+    "钛合金 TC4"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.15
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.813
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.788
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.787
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.725
+    }
+   ],
+   "gap": 0.313,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "seawater_pump-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "海水泵叶轮，长期泡海水、高速旋转，要耐磨蚀、抗疲劳",
+   "scene": {
+    "key": "seawater_pump",
+    "name": "海水泵叶轮，长期泡海水、高速旋转，要耐磨蚀、抗疲劳",
+    "weights": {
+     "比强度/比刚度": 0.2,
+     "韧性": 0.2,
+     "疲劳寿命": 0.25,
+     "硬度": 0.2,
+     "成本": 0.15
+    },
+    "primary": "疲劳寿命",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "叶轮高速旋转不能脆断"
+     ],
+     [
+      "硬度",
+      "min",
+      3,
+      "叶轮要耐磨蚀，硬度不能太低"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "水解",
+     "蠕变"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "双相钢 2205",
+   "b": "GF-PA6",
+   "scores": {
+    "a": 3.975,
+    "b": 3.475
+   },
+   "winner": "双相钢 2205",
+   "winner_rank": 2,
+   "expect_names": [
+    "不锈钢 316L",
+    "双相钢 2205",
+    "工业纯钛 TA2"
+   ],
+   "top5": [
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.988
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.975
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.863
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.838
+    },
+    {
+     "short": "工业纯钛 TA2",
+     "score": 3.813
+    }
+   ],
+   "gap": 0.5,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "seawater_pump-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "海水泵叶轮，长期泡海水、高速旋转，要耐磨蚀、抗疲劳",
+   "scene": {
+    "key": "seawater_pump",
+    "name": "海水泵叶轮，长期泡海水、高速旋转，要耐磨蚀、抗疲劳",
+    "weights": {
+     "比强度/比刚度": 0.2,
+     "韧性": 0.2,
+     "疲劳寿命": 0.25,
+     "硬度": 0.2,
+     "成本": 0.15
+    },
+    "primary": "疲劳寿命",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "叶轮高速旋转不能脆断"
+     ],
+     [
+      "硬度",
+      "min",
+      3,
+      "叶轮要耐磨蚀，硬度不能太低"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "水解",
+     "蠕变"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "双相钢 2205",
+   "b": "黄铜 H62",
+   "scores": {
+    "a": 3.975,
+    "b": 3.275
+   },
+   "winner": "双相钢 2205",
+   "winner_rank": 2,
+   "expect_names": [
+    "不锈钢 316L",
+    "双相钢 2205",
+    "工业纯钛 TA2"
+   ],
+   "top5": [
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.988
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.975
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.863
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.838
+    },
+    {
+     "short": "工业纯钛 TA2",
+     "score": 3.813
+    }
+   ],
+   "gap": 0.7,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "seawater_pump-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "海水泵叶轮，长期泡海水、高速旋转，要耐磨蚀、抗疲劳",
+   "scene": {
+    "key": "seawater_pump",
+    "name": "海水泵叶轮，长期泡海水、高速旋转，要耐磨蚀、抗疲劳",
+    "weights": {
+     "比强度/比刚度": 0.2,
+     "韧性": 0.2,
+     "疲劳寿命": 0.25,
+     "硬度": 0.2,
+     "成本": 0.15
+    },
+    "primary": "疲劳寿命",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "叶轮高速旋转不能脆断"
+     ],
+     [
+      "硬度",
+      "min",
+      3,
+      "叶轮要耐磨蚀，硬度不能太低"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "水解",
+     "蠕变"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "工业纯钛 TA2",
+   "b": "聚酯 PET",
+   "scores": {
+    "a": 3.813,
+    "b": 3.438
+   },
+   "winner": "工业纯钛 TA2",
+   "winner_rank": 5,
+   "expect_names": [
+    "不锈钢 316L",
+    "双相钢 2205",
+    "工业纯钛 TA2"
+   ],
+   "top5": [
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.988
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.975
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.863
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.838
+    },
+    {
+     "short": "工业纯钛 TA2",
+     "score": 3.813
+    }
+   ],
+   "gap": 0.375,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "wind_blade-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "风电机组叶片，要轻、耐百万次交变载荷、能大批量成型",
+   "scene": {
+    "key": "wind_blade",
+    "name": "风电机组叶片，要轻、耐百万次交变载荷、能大批量成型",
+    "weights": {
+     "比强度/比刚度": 0.25,
+     "疲劳寿命": 0.3,
+     "成本": 0.25,
+     "尺寸稳定性": 0.1,
+     "密度优势": 0.1
+    },
+    "primary": "疲劳寿命",
+    "veto": [
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "叶片要扛 20 年交变载荷"
+     ],
+     [
+      "密度优势",
+      "min",
+      5,
+      "风电叶片必须非常轻"
+     ],
+     [
+      "比强度/比刚度",
+      "min",
+      4,
+      "叶片要又轻又刚"
+     ],
+     [
+      "成本",
+      "min",
+      1.5,
+      "风电叶片要控制成本"
+     ]
+    ],
+    "forbid": [
+     "热老化",
+     "外观受限",
+     "撕裂",
+     "压缩永久变形"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "CFRP T300/环氧",
+   "b": "GF-PA6",
+   "scores": {
+    "a": 4.25,
+    "b": 3.575
+   },
+   "winner": "CFRP T300/环氧",
+   "winner_rank": 1,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "GFRP 玻纤/环氧",
+    "碳/玻混杂"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.25
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.725
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 3.663
+    },
+    {
+     "short": "GFRP 玻纤/环氧",
+     "score": 3.638
+    },
+    {
+     "short": "GF-PA6",
+     "score": 3.575
+    }
+   ],
+   "gap": 0.675,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "wind_blade-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "风电机组叶片，要轻、耐百万次交变载荷、能大批量成型",
+   "scene": {
+    "key": "wind_blade",
+    "name": "风电机组叶片，要轻、耐百万次交变载荷、能大批量成型",
+    "weights": {
+     "比强度/比刚度": 0.25,
+     "疲劳寿命": 0.3,
+     "成本": 0.25,
+     "尺寸稳定性": 0.1,
+     "密度优势": 0.1
+    },
+    "primary": "疲劳寿命",
+    "veto": [
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "叶片要扛 20 年交变载荷"
+     ],
+     [
+      "密度优势",
+      "min",
+      5,
+      "风电叶片必须非常轻"
+     ],
+     [
+      "比强度/比刚度",
+      "min",
+      4,
+      "叶片要又轻又刚"
+     ],
+     [
+      "成本",
+      "min",
+      1.5,
+      "风电叶片要控制成本"
+     ]
+    ],
+    "forbid": [
+     "热老化",
+     "外观受限",
+     "撕裂",
+     "压缩永久变形"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "CFRP T300/环氧",
+   "b": "CF/PEEK",
+   "scores": {
+    "a": 4.25,
+    "b": 3.725
+   },
+   "winner": "CFRP T300/环氧",
+   "winner_rank": 1,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "GFRP 玻纤/环氧",
+    "碳/玻混杂"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.25
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.725
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 3.663
+    },
+    {
+     "short": "GFRP 玻纤/环氧",
+     "score": 3.638
+    },
+    {
+     "short": "GF-PA6",
+     "score": 3.575
+    }
+   ],
+   "gap": 0.525,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "wind_blade-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "风电机组叶片，要轻、耐百万次交变载荷、能大批量成型",
+   "scene": {
+    "key": "wind_blade",
+    "name": "风电机组叶片，要轻、耐百万次交变载荷、能大批量成型",
+    "weights": {
+     "比强度/比刚度": 0.25,
+     "疲劳寿命": 0.3,
+     "成本": 0.25,
+     "尺寸稳定性": 0.1,
+     "密度优势": 0.1
+    },
+    "primary": "疲劳寿命",
+    "veto": [
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "叶片要扛 20 年交变载荷"
+     ],
+     [
+      "密度优势",
+      "min",
+      5,
+      "风电叶片必须非常轻"
+     ],
+     [
+      "比强度/比刚度",
+      "min",
+      4,
+      "叶片要又轻又刚"
+     ],
+     [
+      "成本",
+      "min",
+      1.5,
+      "风电叶片要控制成本"
+     ]
+    ],
+    "forbid": [
+     "热老化",
+     "外观受限",
+     "撕裂",
+     "压缩永久变形"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "碳/玻混杂",
+   "b": "铝合金 6061",
+   "scores": {
+    "a": 3.663,
+    "b": 3.35
+   },
+   "winner": "碳/玻混杂",
+   "winner_rank": 3,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "GFRP 玻纤/环氧",
+    "碳/玻混杂"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.25
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.725
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 3.663
+    },
+    {
+     "short": "GFRP 玻纤/环氧",
+     "score": 3.638
+    },
+    {
+     "short": "GF-PA6",
+     "score": 3.575
+    }
+   ],
+   "gap": 0.313,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "airframe_skin-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "飞机机身蒙皮，要轻、要刚、抗疲劳、能长期服役",
+   "scene": {
+    "key": "airframe_skin",
+    "name": "飞机机身蒙皮，要轻、要刚、抗疲劳、能长期服役",
+    "weights": {
+     "比强度/比刚度": 0.35,
+     "疲劳寿命": 0.25,
+     "尺寸稳定性": 0.15,
+     "密度优势": 0.1,
+     "成本": 0.15
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "比强度/比刚度",
+      "min",
+      4,
+      "飞行器蒙皮必须轻且刚"
+     ],
+     [
+      "疲劳寿命",
+      "min",
+      2,
+      "机身要抗交变载荷"
+     ],
+     [
+      "硬度",
+      "max",
+      4,
+      "蒙皮要能成形，过硬过脆的陶瓷不行"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "刀具磨损",
+     "低温老化",
+     "热震开裂"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "碳/玻混杂",
+   "b": "钢/铝复合板",
+   "scores": {
+    "a": 3.838,
+    "b": 3.275
+   },
+   "winner": "碳/玻混杂",
+   "winner_rank": 2,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "碳/玻混杂",
+    "芳纶/环氧",
+    "铝合金 7075"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.55
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 3.838
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.763
+    },
+    {
+     "short": "铝合金 7075",
+     "score": 3.687
+    },
+    {
+     "short": "GFRP 玻纤/环氧",
+     "score": 3.662
+    }
+   ],
+   "gap": 0.563,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "airframe_skin-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "飞机机身蒙皮，要轻、要刚、抗疲劳、能长期服役",
+   "scene": {
+    "key": "airframe_skin",
+    "name": "飞机机身蒙皮，要轻、要刚、抗疲劳、能长期服役",
+    "weights": {
+     "比强度/比刚度": 0.35,
+     "疲劳寿命": 0.25,
+     "尺寸稳定性": 0.15,
+     "密度优势": 0.1,
+     "成本": 0.15
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "比强度/比刚度",
+      "min",
+      4,
+      "飞行器蒙皮必须轻且刚"
+     ],
+     [
+      "疲劳寿命",
+      "min",
+      2,
+      "机身要抗交变载荷"
+     ],
+     [
+      "硬度",
+      "max",
+      4,
+      "蒙皮要能成形，过硬过脆的陶瓷不行"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "刀具磨损",
+     "低温老化",
+     "热震开裂"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "CFRP T300/环氧",
+   "b": "钛合金 TC4",
+   "scores": {
+    "a": 4.55,
+    "b": 3.763
+   },
+   "winner": "CFRP T300/环氧",
+   "winner_rank": 1,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "碳/玻混杂",
+    "芳纶/环氧",
+    "铝合金 7075"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.55
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 3.838
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.763
+    },
+    {
+     "short": "铝合金 7075",
+     "score": 3.687
+    },
+    {
+     "short": "GFRP 玻纤/环氧",
+     "score": 3.662
+    }
+   ],
+   "gap": 0.787,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "airframe_skin-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "飞机机身蒙皮，要轻、要刚、抗疲劳、能长期服役",
+   "scene": {
+    "key": "airframe_skin",
+    "name": "飞机机身蒙皮，要轻、要刚、抗疲劳、能长期服役",
+    "weights": {
+     "比强度/比刚度": 0.35,
+     "疲劳寿命": 0.25,
+     "尺寸稳定性": 0.15,
+     "密度优势": 0.1,
+     "成本": 0.15
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "比强度/比刚度",
+      "min",
+      4,
+      "飞行器蒙皮必须轻且刚"
+     ],
+     [
+      "疲劳寿命",
+      "min",
+      2,
+      "机身要抗交变载荷"
+     ],
+     [
+      "硬度",
+      "max",
+      4,
+      "蒙皮要能成形，过硬过脆的陶瓷不行"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "刀具磨损",
+     "低温老化",
+     "热震开裂"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "铝合金 7075",
+   "b": "聚丙烯 PP",
+   "scores": {
+    "a": 3.687,
+    "b": 3.363
+   },
+   "winner": "铝合金 7075",
+   "winner_rank": 4,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "碳/玻混杂",
+    "芳纶/环氧",
+    "铝合金 7075"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.55
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 3.838
+    },
+    {
+     "short": "钛合金 TC4",
+     "score": 3.763
+    },
+    {
+     "short": "铝合金 7075",
+     "score": 3.687
+    },
+    {
+     "short": "GFRP 玻纤/环氧",
+     "score": 3.662
+    }
+   ],
+   "gap": 0.324,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "satellite_panel-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "卫星承力板，要极轻、高刚度、尺寸稳定、耐空间环境",
+   "scene": {
+    "key": "satellite_panel",
+    "name": "卫星承力板，要极轻、高刚度、尺寸稳定、耐空间环境",
+    "weights": {
+     "比强度/比刚度": 0.3,
+     "密度优势": 0.3,
+     "尺寸稳定性": 0.15,
+     "成本": 0.15,
+     "疲劳寿命": 0.1
+    },
+    "primary": "密度优势",
+    "veto": [
+     [
+      "密度优势",
+      "min",
+      3,
+      "卫星每公斤发射成本都很高"
+     ],
+     [
+      "比强度/比刚度",
+      "min",
+      4,
+      "卫星结构必须轻且刚"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "热老化",
+     "外观受限",
+     "刀具磨损"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "铝蜂窝夹层",
+   "b": "氧化铝陶瓷 99%",
+   "scores": {
+    "a": 3.95,
+    "b": 3.238
+   },
+   "winner": "铝蜂窝夹层",
+   "winner_rank": 6,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "钛合金 TC4",
+    "铝合金 7075",
+    "铝蜂窝夹层"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.55
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 4.038
+    },
+    {
+     "short": "GFRP 玻纤/环氧",
+     "score": 4.013
+    },
+    {
+     "short": "GF-PA6",
+     "score": 3.975
+    },
+    {
+     "short": "芳纶/环氧",
+     "score": 3.95
+    }
+   ],
+   "gap": 0.712,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "satellite_panel-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "卫星承力板，要极轻、高刚度、尺寸稳定、耐空间环境",
+   "scene": {
+    "key": "satellite_panel",
+    "name": "卫星承力板，要极轻、高刚度、尺寸稳定、耐空间环境",
+    "weights": {
+     "比强度/比刚度": 0.3,
+     "密度优势": 0.3,
+     "尺寸稳定性": 0.15,
+     "成本": 0.15,
+     "疲劳寿命": 0.1
+    },
+    "primary": "密度优势",
+    "veto": [
+     [
+      "密度优势",
+      "min",
+      3,
+      "卫星每公斤发射成本都很高"
+     ],
+     [
+      "比强度/比刚度",
+      "min",
+      4,
+      "卫星结构必须轻且刚"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "热老化",
+     "外观受限",
+     "刀具磨损"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "铝蜂窝夹层",
+   "b": "钢/铝复合板",
+   "scores": {
+    "a": 3.95,
+    "b": 3.225
+   },
+   "winner": "铝蜂窝夹层",
+   "winner_rank": 6,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "钛合金 TC4",
+    "铝合金 7075",
+    "铝蜂窝夹层"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.55
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 4.038
+    },
+    {
+     "short": "GFRP 玻纤/环氧",
+     "score": 4.013
+    },
+    {
+     "short": "GF-PA6",
+     "score": 3.975
+    },
+    {
+     "short": "芳纶/环氧",
+     "score": 3.95
+    }
+   ],
+   "gap": 0.725,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "satellite_panel-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "卫星承力板，要极轻、高刚度、尺寸稳定、耐空间环境",
+   "scene": {
+    "key": "satellite_panel",
+    "name": "卫星承力板，要极轻、高刚度、尺寸稳定、耐空间环境",
+    "weights": {
+     "比强度/比刚度": 0.3,
+     "密度优势": 0.3,
+     "尺寸稳定性": 0.15,
+     "成本": 0.15,
+     "疲劳寿命": 0.1
+    },
+    "primary": "密度优势",
+    "veto": [
+     [
+      "密度优势",
+      "min",
+      3,
+      "卫星每公斤发射成本都很高"
+     ],
+     [
+      "比强度/比刚度",
+      "min",
+      4,
+      "卫星结构必须轻且刚"
+     ]
+    ],
+    "forbid": [
+     "腐蚀",
+     "热老化",
+     "外观受限",
+     "刀具磨损"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "铝合金 7075",
+   "b": "铝合金 6061",
+   "scores": {
+    "a": 3.787,
+    "b": 3.45
+   },
+   "winner": "铝合金 7075",
+   "winner_rank": 7,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "钛合金 TC4",
+    "铝合金 7075",
+    "铝蜂窝夹层"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.55
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 4.038
+    },
+    {
+     "short": "GFRP 玻纤/环氧",
+     "score": 4.013
+    },
+    {
+     "short": "GF-PA6",
+     "score": 3.975
+    },
+    {
+     "short": "芳纶/环氧",
+     "score": 3.95
+    }
+   ],
+   "gap": 0.337,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "rocket_nozzle-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "火箭发动机喷管高温段，要扛 1500–2000 °C 燃气、抗热震、抗冲刷",
+   "scene": {
+    "key": "rocket_nozzle",
+    "name": "火箭发动机喷管高温段，要扛 1500–2000 °C 燃气、抗热震、抗冲刷",
+    "weights": {
+     "高温性能": 0.35,
+     "比强度/比刚度": 0.2,
+     "尺寸稳定性": 0.15,
+     "韧性": 0.15,
+     "成本": 0.15
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      4,
+      "喷管长期 2000 °C，高温性能不到 4 档不能用"
+     ]
+    ],
+    "forbid": [
+     "高温氧化"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "SiC/SiC 陶瓷基",
+   "b": "碳化硼陶瓷 B₄C",
+   "scores": {
+    "a": 3.45,
+    "b": 2.938
+   },
+   "winner": "SiC/SiC 陶瓷基",
+   "winner_rank": 6,
+   "expect_names": [
+    "C/C 复合材料",
+    "SiC/SiC 陶瓷基",
+    "石墨"
+   ],
+   "top5": [
+    {
+     "short": "C/C 复合材料",
+     "score": 3.938
+    },
+    {
+     "short": "氮化硅陶瓷 Si₃N₄",
+     "score": 3.675
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.675
+    },
+    {
+     "short": "氧化锆陶瓷 ZrO₂",
+     "score": 3.588
+    },
+    {
+     "short": "石墨",
+     "score": 3.575
+    }
+   ],
+   "gap": 0.512,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "rocket_nozzle-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "火箭发动机喷管高温段，要扛 1500–2000 °C 燃气、抗热震、抗冲刷",
+   "scene": {
+    "key": "rocket_nozzle",
+    "name": "火箭发动机喷管高温段，要扛 1500–2000 °C 燃气、抗热震、抗冲刷",
+    "weights": {
+     "高温性能": 0.35,
+     "比强度/比刚度": 0.2,
+     "尺寸稳定性": 0.15,
+     "韧性": 0.15,
+     "成本": 0.15
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      4,
+      "喷管长期 2000 °C，高温性能不到 4 档不能用"
+     ]
+    ],
+    "forbid": [
+     "高温氧化"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "C/C 复合材料",
+   "b": "酚醛树脂 PF",
+   "scores": {
+    "a": 3.938,
+    "b": 3.375
+   },
+   "winner": "C/C 复合材料",
+   "winner_rank": 1,
+   "expect_names": [
+    "C/C 复合材料",
+    "SiC/SiC 陶瓷基",
+    "石墨"
+   ],
+   "top5": [
+    {
+     "short": "C/C 复合材料",
+     "score": 3.938
+    },
+    {
+     "short": "氮化硅陶瓷 Si₃N₄",
+     "score": 3.675
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.675
+    },
+    {
+     "short": "氧化锆陶瓷 ZrO₂",
+     "score": 3.588
+    },
+    {
+     "short": "石墨",
+     "score": 3.575
+    }
+   ],
+   "gap": 0.563,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "rocket_nozzle-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "火箭发动机喷管高温段，要扛 1500–2000 °C 燃气、抗热震、抗冲刷",
+   "scene": {
+    "key": "rocket_nozzle",
+    "name": "火箭发动机喷管高温段，要扛 1500–2000 °C 燃气、抗热震、抗冲刷",
+    "weights": {
+     "高温性能": 0.35,
+     "比强度/比刚度": 0.2,
+     "尺寸稳定性": 0.15,
+     "韧性": 0.15,
+     "成本": 0.15
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      4,
+      "喷管长期 2000 °C，高温性能不到 4 档不能用"
+     ]
+    ],
+    "forbid": [
+     "高温氧化"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "石墨",
+   "b": "GF-PA6",
+   "scores": {
+    "a": 3.575,
+    "b": 3.275
+   },
+   "winner": "石墨",
+   "winner_rank": 5,
+   "expect_names": [
+    "C/C 复合材料",
+    "SiC/SiC 陶瓷基",
+    "石墨"
+   ],
+   "top5": [
+    {
+     "short": "C/C 复合材料",
+     "score": 3.938
+    },
+    {
+     "short": "氮化硅陶瓷 Si₃N₄",
+     "score": 3.675
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.675
+    },
+    {
+     "short": "氧化锆陶瓷 ZrO₂",
+     "score": 3.588
+    },
+    {
+     "short": "石墨",
+     "score": 3.575
+    }
+   ],
+   "gap": 0.3,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "electrical_busbar-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "配电柜导电排，要导电、易加工、成本可控、发热小",
+   "scene": {
+    "key": "electrical_busbar",
+    "name": "配电柜导电排，要导电、易加工、成本可控、发热小",
+    "weights": {
+     "导热": 0.45,
+     "成本": 0.25,
+     "韧性": 0.1,
+     "密度优势": 0.1,
+     "疲劳寿命": 0.1
+    },
+    "primary": "导热",
+    "veto": [
+     [
+      "导热",
+      "min",
+      2,
+      "导电排要能及时散热"
+     ],
+     [
+      "韧性",
+      "min",
+      2,
+      "导电排要能弯折安装"
+     ],
+     [
+      "成本",
+      "min",
+      2,
+      "导电排要控制成本"
+     ]
+    ],
+    "forbid": [
+     "属性:绝缘",
+     "属性:半导体",
+     "属性:铁磁"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "黄铜 H62",
+   "b": "双相钢 2205",
+   "scores": {
+    "a": 3.475,
+    "b": 2.875
+   },
+   "winner": "黄铜 H62",
+   "winner_rank": 3,
+   "expect_names": [
+    "铍铜 QBe2",
+    "铝合金 6061",
+    "黄铜 H62"
+   ],
+   "top5": [
+    {
+     "short": "铝合金 6061",
+     "score": 4.25
+    },
+    {
+     "short": "铝合金 7075",
+     "score": 3.963
+    },
+    {
+     "short": "黄铜 H62",
+     "score": 3.475
+    },
+    {
+     "short": "石墨",
+     "score": 3.475
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.363
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "electrical_busbar-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "配电柜导电排，要导电、易加工、成本可控、发热小",
+   "scene": {
+    "key": "electrical_busbar",
+    "name": "配电柜导电排，要导电、易加工、成本可控、发热小",
+    "weights": {
+     "导热": 0.45,
+     "成本": 0.25,
+     "韧性": 0.1,
+     "密度优势": 0.1,
+     "疲劳寿命": 0.1
+    },
+    "primary": "导热",
+    "veto": [
+     [
+      "导热",
+      "min",
+      2,
+      "导电排要能及时散热"
+     ],
+     [
+      "韧性",
+      "min",
+      2,
+      "导电排要能弯折安装"
+     ],
+     [
+      "成本",
+      "min",
+      2,
+      "导电排要控制成本"
+     ]
+    ],
+    "forbid": [
+     "属性:绝缘",
+     "属性:半导体",
+     "属性:铁磁"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "黄铜 H62",
+   "b": "不锈钢 316L",
+   "scores": {
+    "a": 3.475,
+    "b": 2.9
+   },
+   "winner": "黄铜 H62",
+   "winner_rank": 3,
+   "expect_names": [
+    "铍铜 QBe2",
+    "铝合金 6061",
+    "黄铜 H62"
+   ],
+   "top5": [
+    {
+     "short": "铝合金 6061",
+     "score": 4.25
+    },
+    {
+     "short": "铝合金 7075",
+     "score": 3.963
+    },
+    {
+     "short": "黄铜 H62",
+     "score": 3.475
+    },
+    {
+     "short": "石墨",
+     "score": 3.475
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.363
+    }
+   ],
+   "gap": 0.575,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "electrical_busbar-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "配电柜导电排，要导电、易加工、成本可控、发热小",
+   "scene": {
+    "key": "electrical_busbar",
+    "name": "配电柜导电排，要导电、易加工、成本可控、发热小",
+    "weights": {
+     "导热": 0.45,
+     "成本": 0.25,
+     "韧性": 0.1,
+     "密度优势": 0.1,
+     "疲劳寿命": 0.1
+    },
+    "primary": "导热",
+    "veto": [
+     [
+      "导热",
+      "min",
+      2,
+      "导电排要能及时散热"
+     ],
+     [
+      "韧性",
+      "min",
+      2,
+      "导电排要能弯折安装"
+     ],
+     [
+      "成本",
+      "min",
+      2,
+      "导电排要控制成本"
+     ]
+    ],
+    "forbid": [
+     "属性:绝缘",
+     "属性:半导体",
+     "属性:铁磁"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "铍铜 QBe2",
+   "b": "单晶硅",
+   "scores": {
+    "a": 3.363,
+    "b": 3.025
+   },
+   "winner": "铍铜 QBe2",
+   "winner_rank": 5,
+   "expect_names": [
+    "铍铜 QBe2",
+    "铝合金 6061",
+    "黄铜 H62"
+   ],
+   "top5": [
+    {
+     "short": "铝合金 6061",
+     "score": 4.25
+    },
+    {
+     "short": "铝合金 7075",
+     "score": 3.963
+    },
+    {
+     "short": "黄铜 H62",
+     "score": 3.475
+    },
+    {
+     "short": "石墨",
+     "score": 3.475
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.363
+    }
+   ],
+   "gap": 0.338,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "connector_spring-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "高可靠电连接器弹片，要导电、百万次插拔、抗疲劳",
+   "scene": {
+    "key": "connector_spring",
+    "name": "高可靠电连接器弹片，要导电、百万次插拔、抗疲劳",
+    "weights": {
+     "疲劳寿命": 0.35,
+     "韧性": 0.25,
+     "比强度/比刚度": 0.15,
+     "成本": 0.15,
+     "导热": 0.1
+    },
+    "primary": "疲劳寿命",
+    "veto": [
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "弹片要扛百万次插拔"
+     ]
+    ],
+    "forbid": [
+     "属性:绝缘",
+     "属性:半导体",
+     "属性:铁磁",
+     "基体热解"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "铍铜 QBe2",
+   "b": "钛合金 TC4",
+   "scores": {
+    "a": 4.088,
+    "b": 3.613
+   },
+   "winner": "铍铜 QBe2",
+   "winner_rank": 1,
+   "expect_names": [
+    "不锈钢 304",
+    "铍铜 QBe2",
+    "黄铜 H62"
+   ],
+   "top5": [
+    {
+     "short": "铍铜 QBe2",
+     "score": 4.088
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.925
+    },
+    {
+     "short": "不锈钢 304",
+     "score": 3.75
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.75
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.738
+    }
+   ],
+   "gap": 0.475,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "connector_spring-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "高可靠电连接器弹片，要导电、百万次插拔、抗疲劳",
+   "scene": {
+    "key": "connector_spring",
+    "name": "高可靠电连接器弹片，要导电、百万次插拔、抗疲劳",
+    "weights": {
+     "疲劳寿命": 0.35,
+     "韧性": 0.25,
+     "比强度/比刚度": 0.15,
+     "成本": 0.15,
+     "导热": 0.1
+    },
+    "primary": "疲劳寿命",
+    "veto": [
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "弹片要扛百万次插拔"
+     ]
+    ],
+    "forbid": [
+     "属性:绝缘",
+     "属性:半导体",
+     "属性:铁磁",
+     "基体热解"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "铍铜 QBe2",
+   "b": "铝合金 6061",
+   "scores": {
+    "a": 4.088,
+    "b": 3.35
+   },
+   "winner": "铍铜 QBe2",
+   "winner_rank": 1,
+   "expect_names": [
+    "不锈钢 304",
+    "铍铜 QBe2",
+    "黄铜 H62"
+   ],
+   "top5": [
+    {
+     "short": "铍铜 QBe2",
+     "score": 4.088
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.925
+    },
+    {
+     "short": "不锈钢 304",
+     "score": 3.75
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.75
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.738
+    }
+   ],
+   "gap": 0.738,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "connector_spring-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "高可靠电连接器弹片，要导电、百万次插拔、抗疲劳",
+   "scene": {
+    "key": "connector_spring",
+    "name": "高可靠电连接器弹片，要导电、百万次插拔、抗疲劳",
+    "weights": {
+     "疲劳寿命": 0.35,
+     "韧性": 0.25,
+     "比强度/比刚度": 0.15,
+     "成本": 0.15,
+     "导热": 0.1
+    },
+    "primary": "疲劳寿命",
+    "veto": [
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "弹片要扛百万次插拔"
+     ]
+    ],
+    "forbid": [
+     "属性:绝缘",
+     "属性:半导体",
+     "属性:铁磁",
+     "基体热解"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "黄铜 H62",
+   "b": "氧化锆陶瓷 ZrO₂",
+   "scores": {
+    "a": 3.425,
+    "b": 3.088
+   },
+   "winner": "黄铜 H62",
+   "winner_rank": 8,
+   "expect_names": [
+    "不锈钢 304",
+    "铍铜 QBe2",
+    "黄铜 H62"
+   ],
+   "top5": [
+    {
+     "short": "铍铜 QBe2",
+     "score": 4.088
+    },
+    {
+     "short": "双相钢 2205",
+     "score": 3.925
+    },
+    {
+     "short": "不锈钢 304",
+     "score": 3.75
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.75
+    },
+    {
+     "short": "镍基 Inconel 718",
+     "score": 3.738
+    }
+   ],
+   "gap": 0.337,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "thermal_spreader-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "大功率激光器热沉，要导热极好、易加工、成本可控",
+   "scene": {
+    "key": "thermal_spreader",
+    "name": "大功率激光器热沉，要导热极好、易加工、成本可控",
+    "weights": {
+     "导热": 0.45,
+     "成本": 0.2,
+     "尺寸稳定性": 0.15,
+     "韧性": 0.1,
+     "密度优势": 0.1
+    },
+    "primary": "导热",
+    "veto": [
+     [
+      "导热",
+      "min",
+      3,
+      "热沉要能快速把热导走"
+     ]
+    ],
+    "forbid": [],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "金刚石 CVD",
+   "b": "氧化铝陶瓷 99%",
+   "scores": {
+    "a": 3.45,
+    "b": 2.85
+   },
+   "winner": "金刚石 CVD",
+   "winner_rank": 6,
+   "expect_names": [
+    "石墨",
+    "金刚石 CVD",
+    "铍铜 QBe2",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "铝合金 6061",
+     "score": 4.2
+    },
+    {
+     "short": "SiC/Al 金属基",
+     "score": 3.85
+    },
+    {
+     "short": "铝合金 7075",
+     "score": 3.8
+    },
+    {
+     "short": "石墨",
+     "score": 3.7
+    },
+    {
+     "short": "氮化铝陶瓷 AlN",
+     "score": 3.65
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "thermal_spreader-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "大功率激光器热沉，要导热极好、易加工、成本可控",
+   "scene": {
+    "key": "thermal_spreader",
+    "name": "大功率激光器热沉，要导热极好、易加工、成本可控",
+    "weights": {
+     "导热": 0.45,
+     "成本": 0.2,
+     "尺寸稳定性": 0.15,
+     "韧性": 0.1,
+     "密度优势": 0.1
+    },
+    "primary": "导热",
+    "veto": [
+     [
+      "导热",
+      "min",
+      3,
+      "热沉要能快速把热导走"
+     ]
+    ],
+    "forbid": [],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "金刚石 CVD",
+   "b": "氮化硅陶瓷 Si₃N₄",
+   "scores": {
+    "a": 3.45,
+    "b": 2.85
+   },
+   "winner": "金刚石 CVD",
+   "winner_rank": 6,
+   "expect_names": [
+    "石墨",
+    "金刚石 CVD",
+    "铍铜 QBe2",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "铝合金 6061",
+     "score": 4.2
+    },
+    {
+     "short": "SiC/Al 金属基",
+     "score": 3.85
+    },
+    {
+     "short": "铝合金 7075",
+     "score": 3.8
+    },
+    {
+     "short": "石墨",
+     "score": 3.7
+    },
+    {
+     "short": "氮化铝陶瓷 AlN",
+     "score": 3.65
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "thermal_spreader-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "大功率激光器热沉，要导热极好、易加工、成本可控",
+   "scene": {
+    "key": "thermal_spreader",
+    "name": "大功率激光器热沉，要导热极好、易加工、成本可控",
+    "weights": {
+     "导热": 0.45,
+     "成本": 0.2,
+     "尺寸稳定性": 0.15,
+     "韧性": 0.1,
+     "密度优势": 0.1
+    },
+    "primary": "导热",
+    "veto": [
+     [
+      "导热",
+      "min",
+      3,
+      "热沉要能快速把热导走"
+     ]
+    ],
+    "forbid": [],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "石墨",
+   "b": "不锈钢 304",
+   "scores": {
+    "a": 3.7,
+    "b": 2.85
+   },
+   "winner": "石墨",
+   "winner_rank": 4,
+   "expect_names": [
+    "石墨",
+    "金刚石 CVD",
+    "铍铜 QBe2",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "铝合金 6061",
+     "score": 4.2
+    },
+    {
+     "short": "SiC/Al 金属基",
+     "score": 3.85
+    },
+    {
+     "short": "铝合金 7075",
+     "score": 3.8
+    },
+    {
+     "short": "石墨",
+     "score": 3.7
+    },
+    {
+     "short": "氮化铝陶瓷 AlN",
+     "score": 3.65
+    }
+   ],
+   "gap": 0.85,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "bumper-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "汽车保险杠外皮，要抗冲击、轻、便宜、能大批量注塑",
+   "scene": {
+    "key": "bumper",
+    "name": "汽车保险杠外皮，要抗冲击、轻、便宜、能大批量注塑",
+    "weights": {
+     "韧性": 0.3,
+     "密度优势": 0.2,
+     "成本": 0.3,
+     "尺寸稳定性": 0.15,
+     "疲劳寿命": 0.05
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "保险杠不能一撞就裂"
+     ],
+     [
+      "成本",
+      "min",
+      3,
+      "保险杠要控制成本"
+     ]
+    ],
+    "forbid": [
+     "属性:导电",
+     "属性:半导体",
+     "基体热解"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "ABS",
+   "b": "GF-PA6",
+   "scores": {
+    "a": 4.075,
+    "b": 3.55
+   },
+   "winner": "ABS",
+   "winner_rank": 5,
+   "expect_names": [
+    "ABS",
+    "聚丙烯 PP",
+    "聚碳酸酯 PC"
+   ],
+   "top5": [
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.275
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 4.15
+    },
+    {
+     "short": "天然橡胶 NR",
+     "score": 4.125
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 4.075
+    },
+    {
+     "short": "ABS",
+     "score": 4.075
+    }
+   ],
+   "gap": 0.525,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "bumper-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "汽车保险杠外皮，要抗冲击、轻、便宜、能大批量注塑",
+   "scene": {
+    "key": "bumper",
+    "name": "汽车保险杠外皮，要抗冲击、轻、便宜、能大批量注塑",
+    "weights": {
+     "韧性": 0.3,
+     "密度优势": 0.2,
+     "成本": 0.3,
+     "尺寸稳定性": 0.15,
+     "疲劳寿命": 0.05
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "保险杠不能一撞就裂"
+     ],
+     [
+      "成本",
+      "min",
+      3,
+      "保险杠要控制成本"
+     ]
+    ],
+    "forbid": [
+     "属性:导电",
+     "属性:半导体",
+     "基体热解"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "聚碳酸酯 PC",
+   "b": "GF-PA6",
+   "scores": {
+    "a": 4.15,
+    "b": 3.55
+   },
+   "winner": "聚碳酸酯 PC",
+   "winner_rank": 2,
+   "expect_names": [
+    "ABS",
+    "聚丙烯 PP",
+    "聚碳酸酯 PC"
+   ],
+   "top5": [
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.275
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 4.15
+    },
+    {
+     "short": "天然橡胶 NR",
+     "score": 4.125
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 4.075
+    },
+    {
+     "short": "ABS",
+     "score": 4.075
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "bumper-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "汽车保险杠外皮，要抗冲击、轻、便宜、能大批量注塑",
+   "scene": {
+    "key": "bumper",
+    "name": "汽车保险杠外皮，要抗冲击、轻、便宜、能大批量注塑",
+    "weights": {
+     "韧性": 0.3,
+     "密度优势": 0.2,
+     "成本": 0.3,
+     "尺寸稳定性": 0.15,
+     "疲劳寿命": 0.05
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "保险杠不能一撞就裂"
+     ],
+     [
+      "成本",
+      "min",
+      3,
+      "保险杠要控制成本"
+     ]
+    ],
+    "forbid": [
+     "属性:导电",
+     "属性:半导体",
+     "基体热解"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "聚丙烯 PP",
+   "b": "不锈钢 304",
+   "scores": {
+    "a": 4.275,
+    "b": 3.75
+   },
+   "winner": "聚丙烯 PP",
+   "winner_rank": 1,
+   "expect_names": [
+    "ABS",
+    "聚丙烯 PP",
+    "聚碳酸酯 PC"
+   ],
+   "top5": [
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.275
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 4.15
+    },
+    {
+     "short": "天然橡胶 NR",
+     "score": 4.125
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 4.075
+    },
+    {
+     "short": "ABS",
+     "score": 4.075
+    }
+   ],
+   "gap": 0.525,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "intake_manifold-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "发动机进气歧管，要耐 150 度高温、轻、便宜、能批量成型",
+   "scene": {
+    "key": "intake_manifold",
+    "name": "发动机进气歧管，要耐 150 度高温、轻、便宜、能批量成型",
+    "weights": {
+     "高温性能": 0.3,
+     "成本": 0.25,
+     "密度优势": 0.15,
+     "尺寸稳定性": 0.1,
+     "疲劳寿命": 0.1,
+     "比强度/比刚度": 0.1
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      2,
+      "发动机舱长期 150 °C，低温塑料不合适"
+     ]
+    ],
+    "forbid": [
+     "脆断无预警"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "GF-PA6",
+   "b": "中碳钢 45",
+   "scores": {
+    "a": 3.525,
+    "b": 2.925
+   },
+   "winner": "GF-PA6",
+   "winner_rank": 8,
+   "expect_names": [
+    "GF-PA6",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.85
+    },
+    {
+     "short": "聚酯 PET",
+     "score": 3.813
+    },
+    {
+     "short": "石墨",
+     "score": 3.775
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 3.713
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.625
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "intake_manifold-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "发动机进气歧管，要耐 150 度高温、轻、便宜、能批量成型",
+   "scene": {
+    "key": "intake_manifold",
+    "name": "发动机进气歧管，要耐 150 度高温、轻、便宜、能批量成型",
+    "weights": {
+     "高温性能": 0.3,
+     "成本": 0.25,
+     "密度优势": 0.15,
+     "尺寸稳定性": 0.1,
+     "疲劳寿命": 0.1,
+     "比强度/比刚度": 0.1
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      2,
+      "发动机舱长期 150 °C，低温塑料不合适"
+     ]
+    ],
+    "forbid": [
+     "脆断无预警"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "GF-PA6",
+   "b": "不锈钢 316L",
+   "scores": {
+    "a": 3.525,
+    "b": 2.95
+   },
+   "winner": "GF-PA6",
+   "winner_rank": 8,
+   "expect_names": [
+    "GF-PA6",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.85
+    },
+    {
+     "short": "聚酯 PET",
+     "score": 3.813
+    },
+    {
+     "short": "石墨",
+     "score": 3.775
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 3.713
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.625
+    }
+   ],
+   "gap": 0.575,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "intake_manifold-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "发动机进气歧管，要耐 150 度高温、轻、便宜、能批量成型",
+   "scene": {
+    "key": "intake_manifold",
+    "name": "发动机进气歧管，要耐 150 度高温、轻、便宜、能批量成型",
+    "weights": {
+     "高温性能": 0.3,
+     "成本": 0.25,
+     "密度优势": 0.15,
+     "尺寸稳定性": 0.1,
+     "疲劳寿命": 0.1,
+     "比强度/比刚度": 0.1
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      2,
+      "发动机舱长期 150 °C，低温塑料不合适"
+     ]
+    ],
+    "forbid": [
+     "脆断无预警"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "GF-PA6",
+   "b": "氧化铝陶瓷 99%",
+   "scores": {
+    "a": 3.525,
+    "b": 3.062
+   },
+   "winner": "GF-PA6",
+   "winner_rank": 8,
+   "expect_names": [
+    "GF-PA6",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.85
+    },
+    {
+     "short": "聚酯 PET",
+     "score": 3.813
+    },
+    {
+     "short": "石墨",
+     "score": 3.775
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 3.713
+    },
+    {
+     "short": "CF/PEEK",
+     "score": 3.625
+    }
+   ],
+   "gap": 0.463,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "hydrogen_liner-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "Ⅳ 型储氢瓶塑料内胆，要轻、抗氢渗透相关的氢脆、抗疲劳",
+   "scene": {
+    "key": "hydrogen_liner",
+    "name": "Ⅳ 型储氢瓶塑料内胆，要轻、抗氢渗透相关的氢脆、抗疲劳",
+    "weights": {
+     "韧性": 0.3,
+     "密度优势": 0.25,
+     "成本": 0.25,
+     "疲劳寿命": 0.1,
+     "尺寸稳定性": 0.1
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      4,
+      "内胆反复充放不能开裂"
+     ],
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "内胆要抗充放疲劳"
+     ],
+     [
+      "成本",
+      "min",
+      2,
+      "内胆要控制成本"
+     ]
+    ],
+    "forbid": [
+     "属性:导电",
+     "属性:半导体",
+     "氢脆"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "尼龙 PA6",
+   "b": "聚四氟乙烯 PTFE",
+   "scores": {
+    "a": 4.025,
+    "b": 3.3
+   },
+   "winner": "尼龙 PA6",
+   "winner_rank": 6,
+   "expect_names": [
+    "尼龙 PA6",
+    "聚乙烯 HDPE"
+   ],
+   "top5": [
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.338
+    },
+    {
+     "short": "天然橡胶 NR",
+     "score": 4.313
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 4.25
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 4.138
+    },
+    {
+     "short": "ABS",
+     "score": 4.113
+    }
+   ],
+   "gap": 0.725,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "hydrogen_liner-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "Ⅳ 型储氢瓶塑料内胆，要轻、抗氢渗透相关的氢脆、抗疲劳",
+   "scene": {
+    "key": "hydrogen_liner",
+    "name": "Ⅳ 型储氢瓶塑料内胆，要轻、抗氢渗透相关的氢脆、抗疲劳",
+    "weights": {
+     "韧性": 0.3,
+     "密度优势": 0.25,
+     "成本": 0.25,
+     "疲劳寿命": 0.1,
+     "尺寸稳定性": 0.1
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      4,
+      "内胆反复充放不能开裂"
+     ],
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "内胆要抗充放疲劳"
+     ],
+     [
+      "成本",
+      "min",
+      2,
+      "内胆要控制成本"
+     ]
+    ],
+    "forbid": [
+     "属性:导电",
+     "属性:半导体",
+     "氢脆"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "聚乙烯 HDPE",
+   "b": "聚四氟乙烯 PTFE",
+   "scores": {
+    "a": 4.138,
+    "b": 3.3
+   },
+   "winner": "聚乙烯 HDPE",
+   "winner_rank": 4,
+   "expect_names": [
+    "尼龙 PA6",
+    "聚乙烯 HDPE"
+   ],
+   "top5": [
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.338
+    },
+    {
+     "short": "天然橡胶 NR",
+     "score": 4.313
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 4.25
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 4.138
+    },
+    {
+     "short": "ABS",
+     "score": 4.113
+    }
+   ],
+   "gap": 0.838,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "hydrogen_liner-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "Ⅳ 型储氢瓶塑料内胆，要轻、抗氢渗透相关的氢脆、抗疲劳",
+   "scene": {
+    "key": "hydrogen_liner",
+    "name": "Ⅳ 型储氢瓶塑料内胆，要轻、抗氢渗透相关的氢脆、抗疲劳",
+    "weights": {
+     "韧性": 0.3,
+     "密度优势": 0.25,
+     "成本": 0.25,
+     "疲劳寿命": 0.1,
+     "尺寸稳定性": 0.1
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      4,
+      "内胆反复充放不能开裂"
+     ],
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "内胆要抗充放疲劳"
+     ],
+     [
+      "成本",
+      "min",
+      2,
+      "内胆要控制成本"
+     ]
+    ],
+    "forbid": [
+     "属性:导电",
+     "属性:半导体",
+     "氢脆"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "尼龙 PA6",
+   "b": "不锈钢 304",
+   "scores": {
+    "a": 4.025,
+    "b": 3.7
+   },
+   "winner": "尼龙 PA6",
+   "winner_rank": 6,
+   "expect_names": [
+    "尼龙 PA6",
+    "聚乙烯 HDPE"
+   ],
+   "top5": [
+    {
+     "short": "聚丙烯 PP",
+     "score": 4.338
+    },
+    {
+     "short": "天然橡胶 NR",
+     "score": 4.313
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 4.25
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 4.138
+    },
+    {
+     "short": "ABS",
+     "score": 4.113
+    }
+   ],
+   "gap": 0.325,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "monocoque-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "赛车单体壳，要极轻、高刚、抗冲击、能胶接成型",
+   "scene": {
+    "key": "monocoque",
+    "name": "赛车单体壳，要极轻、高刚、抗冲击、能胶接成型",
+    "weights": {
+     "比强度/比刚度": 0.2,
+     "密度优势": 0.4,
+     "尺寸稳定性": 0.2,
+     "疲劳寿命": 0.1,
+     "成本": 0.1
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "比强度/比刚度",
+      "min",
+      4,
+      "单体壳要极轻且高刚"
+     ],
+     [
+      "密度优势",
+      "min",
+      4,
+      "单体壳要轻，不能用密度高的金属"
+     ],
+     [
+      "成本",
+      "min",
+      2,
+      "赛车单体壳要控制成本"
+     ]
+    ],
+    "forbid": [
+     "刀具磨损",
+     "长期氧化"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "碳/玻混杂",
+   "b": "铝合金 7075",
+   "scores": {
+    "a": 4.225,
+    "b": 3.625
+   },
+   "winner": "碳/玻混杂",
+   "winner_rank": 2,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "碳/玻混杂",
+    "芳纶/环氧",
+    "铝蜂窝夹层"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.7
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 4.225
+    },
+    {
+     "short": "GFRP 玻纤/环氧",
+     "score": 4.075
+    },
+    {
+     "short": "芳纶/环氧",
+     "score": 4.0
+    },
+    {
+     "short": "铝蜂窝夹层",
+     "score": 4.0
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "monocoque-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "赛车单体壳，要极轻、高刚、抗冲击、能胶接成型",
+   "scene": {
+    "key": "monocoque",
+    "name": "赛车单体壳，要极轻、高刚、抗冲击、能胶接成型",
+    "weights": {
+     "比强度/比刚度": 0.2,
+     "密度优势": 0.4,
+     "尺寸稳定性": 0.2,
+     "疲劳寿命": 0.1,
+     "成本": 0.1
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "比强度/比刚度",
+      "min",
+      4,
+      "单体壳要极轻且高刚"
+     ],
+     [
+      "密度优势",
+      "min",
+      4,
+      "单体壳要轻，不能用密度高的金属"
+     ],
+     [
+      "成本",
+      "min",
+      2,
+      "赛车单体壳要控制成本"
+     ]
+    ],
+    "forbid": [
+     "刀具磨损",
+     "长期氧化"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "CFRP T300/环氧",
+   "b": "GFRP 玻纤/环氧",
+   "scores": {
+    "a": 4.7,
+    "b": 4.075
+   },
+   "winner": "CFRP T300/环氧",
+   "winner_rank": 1,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "碳/玻混杂",
+    "芳纶/环氧",
+    "铝蜂窝夹层"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.7
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 4.225
+    },
+    {
+     "short": "GFRP 玻纤/环氧",
+     "score": 4.075
+    },
+    {
+     "short": "芳纶/环氧",
+     "score": 4.0
+    },
+    {
+     "short": "铝蜂窝夹层",
+     "score": 4.0
+    }
+   ],
+   "gap": 0.625,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "monocoque-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "赛车单体壳，要极轻、高刚、抗冲击、能胶接成型",
+   "scene": {
+    "key": "monocoque",
+    "name": "赛车单体壳，要极轻、高刚、抗冲击、能胶接成型",
+    "weights": {
+     "比强度/比刚度": 0.2,
+     "密度优势": 0.4,
+     "尺寸稳定性": 0.2,
+     "疲劳寿命": 0.1,
+     "成本": 0.1
+    },
+    "primary": "比强度/比刚度",
+    "veto": [
+     [
+      "比强度/比刚度",
+      "min",
+      4,
+      "单体壳要极轻且高刚"
+     ],
+     [
+      "密度优势",
+      "min",
+      4,
+      "单体壳要轻，不能用密度高的金属"
+     ],
+     [
+      "成本",
+      "min",
+      2,
+      "赛车单体壳要控制成本"
+     ]
+    ],
+    "forbid": [
+     "刀具磨损",
+     "长期氧化"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "芳纶/环氧",
+   "b": "丁腈橡胶 NBR",
+   "scores": {
+    "a": 4.0,
+    "b": 3.65
+   },
+   "winner": "芳纶/环氧",
+   "winner_rank": 4,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "碳/玻混杂",
+    "芳纶/环氧",
+    "铝蜂窝夹层"
+   ],
+   "top5": [
+    {
+     "short": "CFRP T300/环氧",
+     "score": 4.7
+    },
+    {
+     "short": "碳/玻混杂",
+     "score": 4.225
+    },
+    {
+     "short": "GFRP 玻纤/环氧",
+     "score": 4.075
+    },
+    {
+     "short": "芳纶/环氧",
+     "score": 4.0
+    },
+    {
+     "short": "铝蜂窝夹层",
+     "score": 4.0
+    }
+   ],
+   "gap": 0.35,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "fan_blade-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "电子设备散热风扇叶片，要轻、便宜、抗疲劳、能批量注塑",
+   "scene": {
+    "key": "fan_blade",
+    "name": "电子设备散热风扇叶片，要轻、便宜、抗疲劳、能批量注塑",
+    "weights": {
+     "比强度/比刚度": 0.35,
+     "密度优势": 0.2,
+     "成本": 0.2,
+     "尺寸稳定性": 0.2,
+     "疲劳寿命": 0.05
+    },
+    "primary": "密度优势",
+    "veto": [
+     [
+      "密度优势",
+      "min",
+      4,
+      "风扇叶片要轻，金属不合适"
+     ],
+     [
+      "韧性",
+      "min",
+      3,
+      "高速叶片不能脆断"
+     ],
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "风扇叶片要扛长期交变载荷"
+     ]
+    ],
+    "forbid": [
+     "基体热解",
+     "属性:导电",
+     "属性:半导体",
+     "属性:铁磁",
+     "蠕变",
+     "热分解",
+     "热老化",
+     "臭氧老化",
+     "撕裂",
+     "压缩永久变形"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "GF-PA6",
+   "b": "聚碳酸酯 PC",
+   "scores": {
+    "a": 3.85,
+    "b": 3.4
+   },
+   "winner": "GF-PA6",
+   "winner_rank": 1,
+   "expect_names": [
+    "GF-PA6",
+    "聚丙烯 PP"
+   ],
+   "top5": [
+    {
+     "short": "GF-PA6",
+     "score": 3.85
+    },
+    {
+     "short": "ABS",
+     "score": 3.65
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 3.45
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 3.4
+    },
+    {
+     "short": "尼龙 PA6",
+     "score": 3.4
+    }
+   ],
+   "gap": 0.45,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "fan_blade-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "电子设备散热风扇叶片，要轻、便宜、抗疲劳、能批量注塑",
+   "scene": {
+    "key": "fan_blade",
+    "name": "电子设备散热风扇叶片，要轻、便宜、抗疲劳、能批量注塑",
+    "weights": {
+     "比强度/比刚度": 0.35,
+     "密度优势": 0.2,
+     "成本": 0.2,
+     "尺寸稳定性": 0.2,
+     "疲劳寿命": 0.05
+    },
+    "primary": "密度优势",
+    "veto": [
+     [
+      "密度优势",
+      "min",
+      4,
+      "风扇叶片要轻，金属不合适"
+     ],
+     [
+      "韧性",
+      "min",
+      3,
+      "高速叶片不能脆断"
+     ],
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "风扇叶片要扛长期交变载荷"
+     ]
+    ],
+    "forbid": [
+     "基体热解",
+     "属性:导电",
+     "属性:半导体",
+     "属性:铁磁",
+     "蠕变",
+     "热分解",
+     "热老化",
+     "臭氧老化",
+     "撕裂",
+     "压缩永久变形"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "GF-PA6",
+   "b": "尼龙 PA6",
+   "scores": {
+    "a": 3.85,
+    "b": 3.4
+   },
+   "winner": "GF-PA6",
+   "winner_rank": 1,
+   "expect_names": [
+    "GF-PA6",
+    "聚丙烯 PP"
+   ],
+   "top5": [
+    {
+     "short": "GF-PA6",
+     "score": 3.85
+    },
+    {
+     "short": "ABS",
+     "score": 3.65
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 3.45
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 3.4
+    },
+    {
+     "short": "尼龙 PA6",
+     "score": 3.4
+    }
+   ],
+   "gap": 0.45,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "fan_blade-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "电子设备散热风扇叶片，要轻、便宜、抗疲劳、能批量注塑",
+   "scene": {
+    "key": "fan_blade",
+    "name": "电子设备散热风扇叶片，要轻、便宜、抗疲劳、能批量注塑",
+    "weights": {
+     "比强度/比刚度": 0.35,
+     "密度优势": 0.2,
+     "成本": 0.2,
+     "尺寸稳定性": 0.2,
+     "疲劳寿命": 0.05
+    },
+    "primary": "密度优势",
+    "veto": [
+     [
+      "密度优势",
+      "min",
+      4,
+      "风扇叶片要轻，金属不合适"
+     ],
+     [
+      "韧性",
+      "min",
+      3,
+      "高速叶片不能脆断"
+     ],
+     [
+      "疲劳寿命",
+      "min",
+      3,
+      "风扇叶片要扛长期交变载荷"
+     ]
+    ],
+    "forbid": [
+     "基体热解",
+     "属性:导电",
+     "属性:半导体",
+     "属性:铁磁",
+     "蠕变",
+     "热分解",
+     "热老化",
+     "臭氧老化",
+     "撕裂",
+     "压缩永久变形"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "聚丙烯 PP",
+   "b": "金刚石 CVD",
+   "scores": {
+    "a": 3.45,
+    "b": 3.15
+   },
+   "winner": "聚丙烯 PP",
+   "winner_rank": 3,
+   "expect_names": [
+    "GF-PA6",
+    "聚丙烯 PP"
+   ],
+   "top5": [
+    {
+     "short": "GF-PA6",
+     "score": 3.85
+    },
+    {
+     "short": "ABS",
+     "score": 3.65
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 3.45
+    },
+    {
+     "short": "聚碳酸酯 PC",
+     "score": 3.4
+    },
+    {
+     "short": "尼龙 PA6",
+     "score": 3.4
+    }
+   ],
+   "gap": 0.3,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "instrument_case-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "便携式仪器机箱，要轻、便宜、尺寸稳定、好加工",
+   "scene": {
+    "key": "instrument_case",
+    "name": "便携式仪器机箱，要轻、便宜、尺寸稳定、好加工",
+    "weights": {
+     "成本": 0.3,
+     "导热": 0.2,
+     "韧性": 0.2,
+     "密度优势": 0.15,
+     "疲劳寿命": 0.15
+    },
+    "primary": "成本",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      2,
+      "机箱不能一碰就碎"
+     ]
+    ],
+    "forbid": [
+     "热老化",
+     "外观受限"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "铝合金 6061",
+   "b": "黄铜 H62",
+   "scores": {
+    "a": 3.85,
+    "b": 3.25
+   },
+   "winner": "铝合金 6061",
+   "winner_rank": 1,
+   "expect_names": [
+    "GFRP 玻纤/环氧",
+    "不锈钢 304",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "铝合金 6061",
+     "score": 3.85
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 3.775
+    },
+    {
+     "short": "低碳钢 Q235",
+     "score": 3.65
+    },
+    {
+     "short": "中碳钢 45",
+     "score": 3.65
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 3.625
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "instrument_case-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "便携式仪器机箱，要轻、便宜、尺寸稳定、好加工",
+   "scene": {
+    "key": "instrument_case",
+    "name": "便携式仪器机箱，要轻、便宜、尺寸稳定、好加工",
+    "weights": {
+     "成本": 0.3,
+     "导热": 0.2,
+     "韧性": 0.2,
+     "密度优势": 0.15,
+     "疲劳寿命": 0.15
+    },
+    "primary": "成本",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      2,
+      "机箱不能一碰就碎"
+     ]
+    ],
+    "forbid": [
+     "热老化",
+     "外观受限"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "铝合金 6061",
+   "b": "工业纯钛 TA2",
+   "scores": {
+    "a": 3.85,
+    "b": 3.275
+   },
+   "winner": "铝合金 6061",
+   "winner_rank": 1,
+   "expect_names": [
+    "GFRP 玻纤/环氧",
+    "不锈钢 304",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "铝合金 6061",
+     "score": 3.85
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 3.775
+    },
+    {
+     "short": "低碳钢 Q235",
+     "score": 3.65
+    },
+    {
+     "short": "中碳钢 45",
+     "score": 3.65
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 3.625
+    }
+   ],
+   "gap": 0.575,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "instrument_case-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "便携式仪器机箱，要轻、便宜、尺寸稳定、好加工",
+   "scene": {
+    "key": "instrument_case",
+    "name": "便携式仪器机箱，要轻、便宜、尺寸稳定、好加工",
+    "weights": {
+     "成本": 0.3,
+     "导热": 0.2,
+     "韧性": 0.2,
+     "密度优势": 0.15,
+     "疲劳寿命": 0.15
+    },
+    "primary": "成本",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      2,
+      "机箱不能一碰就碎"
+     ]
+    ],
+    "forbid": [
+     "热老化",
+     "外观受限"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "不锈钢 304",
+   "b": "石墨",
+   "scores": {
+    "a": 3.5,
+    "b": 3.15
+   },
+   "winner": "不锈钢 304",
+   "winner_rank": 8,
+   "expect_names": [
+    "GFRP 玻纤/环氧",
+    "不锈钢 304",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "铝合金 6061",
+     "score": 3.85
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 3.775
+    },
+    {
+     "short": "低碳钢 Q235",
+     "score": 3.65
+    },
+    {
+     "short": "中碳钢 45",
+     "score": 3.65
+    },
+    {
+     "short": "聚乙烯 HDPE",
+     "score": 3.625
+    }
+   ],
+   "gap": 0.35,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "fuel_cell_plate-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "燃料电池双极板，要导电、耐蚀、导热、便宜",
+   "scene": {
+    "key": "fuel_cell_plate",
+    "name": "燃料电池双极板，要导电、耐蚀、导热、便宜",
+    "weights": {
+     "高温性能": 0.25,
+     "导热": 0.25,
+     "成本": 0.3,
+     "尺寸稳定性": 0.1,
+     "韧性": 0.1
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "导热",
+      "min",
+      2,
+      "双极板要导热"
+     ],
+     [
+      "成本",
+      "min",
+      2,
+      "双极板要控制成本"
+     ]
+    ],
+    "forbid": [
+     "属性:绝缘",
+     "属性:半导体",
+     "腐蚀",
+     "铍毒"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "石墨",
+   "b": "不锈钢 304",
+   "scores": {
+    "a": 3.9,
+    "b": 3.25
+   },
+   "winner": "石墨",
+   "winner_rank": 1,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "不锈钢 316L",
+    "工业纯钛 TA2",
+    "石墨",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "石墨",
+     "score": 3.9
+    },
+    {
+     "short": "铝合金 6061",
+     "score": 3.55
+    },
+    {
+     "short": "黄铜 H62",
+     "score": 3.5
+    },
+    {
+     "short": "不锈钢 304",
+     "score": 3.25
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.25
+    }
+   ],
+   "gap": 0.65,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "fuel_cell_plate-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "燃料电池双极板，要导电、耐蚀、导热、便宜",
+   "scene": {
+    "key": "fuel_cell_plate",
+    "name": "燃料电池双极板，要导电、耐蚀、导热、便宜",
+    "weights": {
+     "高温性能": 0.25,
+     "导热": 0.25,
+     "成本": 0.3,
+     "尺寸稳定性": 0.1,
+     "韧性": 0.1
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "导热",
+      "min",
+      2,
+      "双极板要导热"
+     ],
+     [
+      "成本",
+      "min",
+      2,
+      "双极板要控制成本"
+     ]
+    ],
+    "forbid": [
+     "属性:绝缘",
+     "属性:半导体",
+     "腐蚀",
+     "铍毒"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "石墨",
+   "b": "铝合金 7075",
+   "scores": {
+    "a": 3.9,
+    "b": 3.125
+   },
+   "winner": "石墨",
+   "winner_rank": 1,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "不锈钢 316L",
+    "工业纯钛 TA2",
+    "石墨",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "石墨",
+     "score": 3.9
+    },
+    {
+     "short": "铝合金 6061",
+     "score": 3.55
+    },
+    {
+     "short": "黄铜 H62",
+     "score": 3.5
+    },
+    {
+     "short": "不锈钢 304",
+     "score": 3.25
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.25
+    }
+   ],
+   "gap": 0.775,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "fuel_cell_plate-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "燃料电池双极板，要导电、耐蚀、导热、便宜",
+   "scene": {
+    "key": "fuel_cell_plate",
+    "name": "燃料电池双极板，要导电、耐蚀、导热、便宜",
+    "weights": {
+     "高温性能": 0.25,
+     "导热": 0.25,
+     "成本": 0.3,
+     "尺寸稳定性": 0.1,
+     "韧性": 0.1
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "导热",
+      "min",
+      2,
+      "双极板要导热"
+     ],
+     [
+      "成本",
+      "min",
+      2,
+      "双极板要控制成本"
+     ]
+    ],
+    "forbid": [
+     "属性:绝缘",
+     "属性:半导体",
+     "腐蚀",
+     "铍毒"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "不锈钢 316L",
+   "b": "镍基 Inconel 718",
+   "scores": {
+    "a": 3.25,
+    "b": 2.925
+   },
+   "winner": "不锈钢 316L",
+   "winner_rank": 5,
+   "expect_names": [
+    "CFRP T300/环氧",
+    "不锈钢 316L",
+    "工业纯钛 TA2",
+    "石墨",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "石墨",
+     "score": 3.9
+    },
+    {
+     "short": "铝合金 6061",
+     "score": 3.55
+    },
+    {
+     "short": "黄铜 H62",
+     "score": 3.5
+    },
+    {
+     "short": "不锈钢 304",
+     "score": 3.25
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.25
+    }
+   ],
+   "gap": 0.325,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "motor_slot_insulation-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "电机槽绝缘，要耐温、绝缘、尺寸稳定、能薄膜成型",
+   "scene": {
+    "key": "motor_slot_insulation",
+    "name": "电机槽绝缘，要耐温、绝缘、尺寸稳定、能薄膜成型",
+    "weights": {
+     "高温性能": 0.35,
+     "尺寸稳定性": 0.2,
+     "韧性": 0.2,
+     "成本": 0.15,
+     "硬度": 0.1
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      3,
+      "电机槽内温度高，普通塑料会软化"
+     ],
+     [
+      "韧性",
+      "min",
+      2,
+      "薄膜要能绕包，不能一碰就碎"
+     ],
+     [
+      "硬度",
+      "max",
+      4,
+      "槽绝缘是柔性薄膜，不能用过硬脆的陶瓷"
+     ]
+    ],
+    "forbid": [
+     "属性:导电",
+     "属性:半导体",
+     "属性:铁磁",
+     "热老化",
+     "臭氧老化",
+     "撕裂",
+     "压缩永久变形"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "酚醛树脂 PF",
+   "b": "亚克力 PMMA",
+   "scores": {
+    "a": 3.625,
+    "b": 3.075
+   },
+   "winner": "酚醛树脂 PF",
+   "winner_rank": 1,
+   "expect_names": [
+    "聚酯 PET",
+    "聚酰亚胺 PI",
+    "芳纶/环氧",
+    "酚醛树脂 PF"
+   ],
+   "top5": [
+    {
+     "short": "酚醛树脂 PF",
+     "score": 3.625
+    },
+    {
+     "short": "氧化锆陶瓷 ZrO₂",
+     "score": 3.537
+    },
+    {
+     "short": "聚酯 PET",
+     "score": 3.388
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.35
+    },
+    {
+     "short": "环氧树脂 EP",
+     "score": 3.238
+    }
+   ],
+   "gap": 0.55,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "motor_slot_insulation-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "电机槽绝缘，要耐温、绝缘、尺寸稳定、能薄膜成型",
+   "scene": {
+    "key": "motor_slot_insulation",
+    "name": "电机槽绝缘，要耐温、绝缘、尺寸稳定、能薄膜成型",
+    "weights": {
+     "高温性能": 0.35,
+     "尺寸稳定性": 0.2,
+     "韧性": 0.2,
+     "成本": 0.15,
+     "硬度": 0.1
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      3,
+      "电机槽内温度高，普通塑料会软化"
+     ],
+     [
+      "韧性",
+      "min",
+      2,
+      "薄膜要能绕包，不能一碰就碎"
+     ],
+     [
+      "硬度",
+      "max",
+      4,
+      "槽绝缘是柔性薄膜，不能用过硬脆的陶瓷"
+     ]
+    ],
+    "forbid": [
+     "属性:导电",
+     "属性:半导体",
+     "属性:铁磁",
+     "热老化",
+     "臭氧老化",
+     "撕裂",
+     "压缩永久变形"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "酚醛树脂 PF",
+   "b": "尼龙 PA6",
+   "scores": {
+    "a": 3.625,
+    "b": 3.075
+   },
+   "winner": "酚醛树脂 PF",
+   "winner_rank": 1,
+   "expect_names": [
+    "聚酯 PET",
+    "聚酰亚胺 PI",
+    "芳纶/环氧",
+    "酚醛树脂 PF"
+   ],
+   "top5": [
+    {
+     "short": "酚醛树脂 PF",
+     "score": 3.625
+    },
+    {
+     "short": "氧化锆陶瓷 ZrO₂",
+     "score": 3.537
+    },
+    {
+     "short": "聚酯 PET",
+     "score": 3.388
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.35
+    },
+    {
+     "short": "环氧树脂 EP",
+     "score": 3.238
+    }
+   ],
+   "gap": 0.55,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "motor_slot_insulation-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "电机槽绝缘，要耐温、绝缘、尺寸稳定、能薄膜成型",
+   "scene": {
+    "key": "motor_slot_insulation",
+    "name": "电机槽绝缘，要耐温、绝缘、尺寸稳定、能薄膜成型",
+    "weights": {
+     "高温性能": 0.35,
+     "尺寸稳定性": 0.2,
+     "韧性": 0.2,
+     "成本": 0.15,
+     "硬度": 0.1
+    },
+    "primary": "高温性能",
+    "veto": [
+     [
+      "高温性能",
+      "min",
+      3,
+      "电机槽内温度高，普通塑料会软化"
+     ],
+     [
+      "韧性",
+      "min",
+      2,
+      "薄膜要能绕包，不能一碰就碎"
+     ],
+     [
+      "硬度",
+      "max",
+      4,
+      "槽绝缘是柔性薄膜，不能用过硬脆的陶瓷"
+     ]
+    ],
+    "forbid": [
+     "属性:导电",
+     "属性:半导体",
+     "属性:铁磁",
+     "热老化",
+     "臭氧老化",
+     "撕裂",
+     "压缩永久变形"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "聚酯 PET",
+   "b": "丁腈橡胶 NBR",
+   "scores": {
+    "a": 3.388,
+    "b": 3.075
+   },
+   "winner": "聚酯 PET",
+   "winner_rank": 3,
+   "expect_names": [
+    "聚酯 PET",
+    "聚酰亚胺 PI",
+    "芳纶/环氧",
+    "酚醛树脂 PF"
+   ],
+   "top5": [
+    {
+     "short": "酚醛树脂 PF",
+     "score": 3.625
+    },
+    {
+     "short": "氧化锆陶瓷 ZrO₂",
+     "score": 3.537
+    },
+    {
+     "short": "聚酯 PET",
+     "score": 3.388
+    },
+    {
+     "short": "聚甲醛 POM",
+     "score": 3.35
+    },
+    {
+     "short": "环氧树脂 EP",
+     "score": 3.238
+    }
+   ],
+   "gap": 0.313,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "edm_electrode-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "电火花加工电极，要导电、耐高温、易加工、便宜",
+   "scene": {
+    "key": "edm_electrode",
+    "name": "电火花加工电极，要导电、耐高温、易加工、便宜",
+    "weights": {
+     "导热": 0.25,
+     "高温性能": 0.2,
+     "成本": 0.25,
+     "尺寸稳定性": 0.15,
+     "韧性": 0.15
+    },
+    "primary": "导热",
+    "veto": [
+     [
+      "导热",
+      "min",
+      3,
+      "电极放电时要快速导热"
+     ],
+     [
+      "高温性能",
+      "min",
+      3,
+      "放电高温下电极不能软化"
+     ]
+    ],
+    "forbid": [
+     "属性:绝缘",
+     "属性:半导体",
+     "属性:铁磁"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "石墨",
+   "b": "钢/铝复合板",
+   "scores": {
+    "a": 3.775,
+    "b": 3.125
+   },
+   "winner": "石墨",
+   "winner_rank": 1,
+   "expect_names": [
+    "石墨",
+    "铍铜 QBe2",
+    "黄铜 H62"
+   ],
+   "top5": [
+    {
+     "short": "石墨",
+     "score": 3.775
+    },
+    {
+     "short": "黄铜 H62",
+     "score": 3.525
+    },
+    {
+     "short": "SiC/Al 金属基",
+     "score": 3.275
+    },
+    {
+     "short": "C/C 复合材料",
+     "score": 3.263
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.213
+    }
+   ],
+   "gap": 0.65,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "edm_electrode-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "电火花加工电极，要导电、耐高温、易加工、便宜",
+   "scene": {
+    "key": "edm_electrode",
+    "name": "电火花加工电极，要导电、耐高温、易加工、便宜",
+    "weights": {
+     "导热": 0.25,
+     "高温性能": 0.2,
+     "成本": 0.25,
+     "尺寸稳定性": 0.15,
+     "韧性": 0.15
+    },
+    "primary": "导热",
+    "veto": [
+     [
+      "导热",
+      "min",
+      3,
+      "电极放电时要快速导热"
+     ],
+     [
+      "高温性能",
+      "min",
+      3,
+      "放电高温下电极不能软化"
+     ]
+    ],
+    "forbid": [
+     "属性:绝缘",
+     "属性:半导体",
+     "属性:铁磁"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "石墨",
+   "b": "C/C 复合材料",
+   "scores": {
+    "a": 3.775,
+    "b": 3.263
+   },
+   "winner": "石墨",
+   "winner_rank": 1,
+   "expect_names": [
+    "石墨",
+    "铍铜 QBe2",
+    "黄铜 H62"
+   ],
+   "top5": [
+    {
+     "short": "石墨",
+     "score": 3.775
+    },
+    {
+     "short": "黄铜 H62",
+     "score": 3.525
+    },
+    {
+     "short": "SiC/Al 金属基",
+     "score": 3.275
+    },
+    {
+     "short": "C/C 复合材料",
+     "score": 3.263
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.213
+    }
+   ],
+   "gap": 0.512,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "edm_electrode-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "电火花加工电极，要导电、耐高温、易加工、便宜",
+   "scene": {
+    "key": "edm_electrode",
+    "name": "电火花加工电极，要导电、耐高温、易加工、便宜",
+    "weights": {
+     "导热": 0.25,
+     "高温性能": 0.2,
+     "成本": 0.25,
+     "尺寸稳定性": 0.15,
+     "韧性": 0.15
+    },
+    "primary": "导热",
+    "veto": [
+     [
+      "导热",
+      "min",
+      3,
+      "电极放电时要快速导热"
+     ],
+     [
+      "高温性能",
+      "min",
+      3,
+      "放电高温下电极不能软化"
+     ]
+    ],
+    "forbid": [
+     "属性:绝缘",
+     "属性:半导体",
+     "属性:铁磁"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "黄铜 H62",
+   "b": "金刚石 CVD",
+   "scores": {
+    "a": 3.525,
+    "b": 3.138
+   },
+   "winner": "黄铜 H62",
+   "winner_rank": 2,
+   "expect_names": [
+    "石墨",
+    "铍铜 QBe2",
+    "黄铜 H62"
+   ],
+   "top5": [
+    {
+     "short": "石墨",
+     "score": 3.775
+    },
+    {
+     "short": "黄铜 H62",
+     "score": 3.525
+    },
+    {
+     "short": "SiC/Al 金属基",
+     "score": 3.275
+    },
+    {
+     "short": "C/C 复合材料",
+     "score": 3.263
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.213
+    }
+   ],
+   "gap": 0.387,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "motor_housing-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "工业电机壳体，要散热、抗振、耐油污，能铸造或机加工",
+   "scene": {
+    "key": "motor_housing",
+    "name": "工业电机壳体，要散热、抗振、耐油污，能铸造或机加工",
+    "weights": {
+     "导热": 0.25,
+     "成本": 0.25,
+     "密度优势": 0.15,
+     "韧性": 0.2,
+     "疲劳寿命": 0.15
+    },
+    "primary": "导热",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      2,
+      "电机壳体要抗振，不能脆断"
+     ]
+    ],
+    "forbid": [
+     "热老化",
+     "外观受限"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "中碳钢 45",
+   "b": "PVC-U 硬质",
+   "scores": {
+    "a": 3.575,
+    "b": 2.975
+   },
+   "winner": "中碳钢 45",
+   "winner_rank": 3,
+   "expect_names": [
+    "不锈钢 304",
+    "中碳钢 45",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "铝合金 6061",
+     "score": 3.9
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 3.588
+    },
+    {
+     "short": "中碳钢 45",
+     "score": 3.575
+    },
+    {
+     "short": "低碳钢 Q235",
+     "score": 3.55
+    },
+    {
+     "short": "铝合金 7075",
+     "score": 3.513
+    }
+   ],
+   "gap": 0.6,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "motor_housing-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "工业电机壳体，要散热、抗振、耐油污，能铸造或机加工",
+   "scene": {
+    "key": "motor_housing",
+    "name": "工业电机壳体，要散热、抗振、耐油污，能铸造或机加工",
+    "weights": {
+     "导热": 0.25,
+     "成本": 0.25,
+     "密度优势": 0.15,
+     "韧性": 0.2,
+     "疲劳寿命": 0.15
+    },
+    "primary": "导热",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      2,
+      "电机壳体要抗振，不能脆断"
+     ]
+    ],
+    "forbid": [
+     "热老化",
+     "外观受限"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "中碳钢 45",
+   "b": "GFRP 玻纤/环氧",
+   "scores": {
+    "a": 3.575,
+    "b": 2.988
+   },
+   "winner": "中碳钢 45",
+   "winner_rank": 3,
+   "expect_names": [
+    "不锈钢 304",
+    "中碳钢 45",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "铝合金 6061",
+     "score": 3.9
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 3.588
+    },
+    {
+     "short": "中碳钢 45",
+     "score": 3.575
+    },
+    {
+     "short": "低碳钢 Q235",
+     "score": 3.55
+    },
+    {
+     "short": "铝合金 7075",
+     "score": 3.513
+    }
+   ],
+   "gap": 0.587,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "motor_housing-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "工业电机壳体，要散热、抗振、耐油污，能铸造或机加工",
+   "scene": {
+    "key": "motor_housing",
+    "name": "工业电机壳体，要散热、抗振、耐油污，能铸造或机加工",
+    "weights": {
+     "导热": 0.25,
+     "成本": 0.25,
+     "密度优势": 0.15,
+     "韧性": 0.2,
+     "疲劳寿命": 0.15
+    },
+    "primary": "导热",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      2,
+      "电机壳体要抗振，不能脆断"
+     ]
+    ],
+    "forbid": [
+     "热老化",
+     "外观受限"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "中碳钢 45",
+   "b": "石墨",
+   "scores": {
+    "a": 3.575,
+    "b": 3.175
+   },
+   "winner": "中碳钢 45",
+   "winner_rank": 3,
+   "expect_names": [
+    "不锈钢 304",
+    "中碳钢 45",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "铝合金 6061",
+     "score": 3.9
+    },
+    {
+     "short": "聚丙烯 PP",
+     "score": 3.588
+    },
+    {
+     "short": "中碳钢 45",
+     "score": 3.575
+    },
+    {
+     "short": "低碳钢 Q235",
+     "score": 3.55
+    },
+    {
+     "short": "铝合金 7075",
+     "score": 3.513
+    }
+   ],
+   "gap": 0.4,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  },
+  {
+   "id": "cryo_tank-strong-1",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "液氢储罐内胆，-253 度工况，要抗低温脆断、耐氢、抗疲劳",
+   "scene": {
+    "key": "cryo_tank",
+    "name": "液氢储罐内胆，-253 度工况，要抗低温脆断、耐氢、抗疲劳",
+    "weights": {
+     "韧性": 0.3,
+     "疲劳寿命": 0.2,
+     "比强度/比刚度": 0.2,
+     "成本": 0.2,
+     "尺寸稳定性": 0.1
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "低温储罐不能脆断"
+     ]
+    ],
+    "forbid": [
+     "低温脆性",
+     "析出脆化",
+     "属性:绝缘",
+     "属性:半导体",
+     "相变漂移"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "钛合金 TC4",
+   "b": "钢/铝复合板",
+   "scores": {
+    "a": 3.65,
+    "b": 3.1
+   },
+   "winner": "钛合金 TC4",
+   "winner_rank": 6,
+   "expect_names": [
+    "不锈钢 304",
+    "不锈钢 316L",
+    "钛合金 TC4",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 3.8
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.8
+    },
+    {
+     "short": "CFRP T300/环氧",
+     "score": 3.8
+    },
+    {
+     "short": "工业纯钛 TA2",
+     "score": 3.75
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.75
+    }
+   ],
+   "gap": 0.55,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "cryo_tank-strong-2",
+   "source": "bank",
+   "kind": "strong",
+   "verified": true,
+   "text": "液氢储罐内胆，-253 度工况，要抗低温脆断、耐氢、抗疲劳",
+   "scene": {
+    "key": "cryo_tank",
+    "name": "液氢储罐内胆，-253 度工况，要抗低温脆断、耐氢、抗疲劳",
+    "weights": {
+     "韧性": 0.3,
+     "疲劳寿命": 0.2,
+     "比强度/比刚度": 0.2,
+     "成本": 0.2,
+     "尺寸稳定性": 0.1
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "低温储罐不能脆断"
+     ]
+    ],
+    "forbid": [
+     "低温脆性",
+     "析出脆化",
+     "属性:绝缘",
+     "属性:半导体",
+     "相变漂移"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "不锈钢 316L",
+   "b": "钢/铝复合板",
+   "scores": {
+    "a": 3.8,
+    "b": 3.1
+   },
+   "winner": "不锈钢 316L",
+   "winner_rank": 2,
+   "expect_names": [
+    "不锈钢 304",
+    "不锈钢 316L",
+    "钛合金 TC4",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 3.8
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.8
+    },
+    {
+     "short": "CFRP T300/环氧",
+     "score": 3.8
+    },
+    {
+     "short": "工业纯钛 TA2",
+     "score": 3.75
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.75
+    }
+   ],
+   "gap": 0.7,
+   "gap_floor": 0.45,
+   "dead": {
+    "a": false,
+    "b": false
+   }
+  },
+  {
+   "id": "cryo_tank-dead-1",
+   "source": "bank",
+   "kind": "dead",
+   "verified": true,
+   "text": "液氢储罐内胆，-253 度工况，要抗低温脆断、耐氢、抗疲劳",
+   "scene": {
+    "key": "cryo_tank",
+    "name": "液氢储罐内胆，-253 度工况，要抗低温脆断、耐氢、抗疲劳",
+    "weights": {
+     "韧性": 0.3,
+     "疲劳寿命": 0.2,
+     "比强度/比刚度": 0.2,
+     "成本": 0.2,
+     "尺寸稳定性": 0.1
+    },
+    "primary": "韧性",
+    "veto": [
+     [
+      "韧性",
+      "min",
+      3,
+      "低温储罐不能脆断"
+     ]
+    ],
+    "forbid": [
+     "低温脆性",
+     "析出脆化",
+     "属性:绝缘",
+     "属性:半导体",
+     "相变漂移"
+    ],
+    "dir": {},
+    "cost_split": {
+     "材料单价": 0.5,
+     "制造性": 0.5
+    }
+   },
+   "a": "不锈钢 304",
+   "b": "天然橡胶 NR",
+   "scores": {
+    "a": 3.8,
+    "b": 3.45
+   },
+   "winner": "不锈钢 304",
+   "winner_rank": 1,
+   "expect_names": [
+    "不锈钢 304",
+    "不锈钢 316L",
+    "钛合金 TC4",
+    "铝合金 6061"
+   ],
+   "top5": [
+    {
+     "short": "不锈钢 304",
+     "score": 3.8
+    },
+    {
+     "short": "不锈钢 316L",
+     "score": 3.8
+    },
+    {
+     "short": "CFRP T300/环氧",
+     "score": 3.8
+    },
+    {
+     "short": "工业纯钛 TA2",
+     "score": 3.75
+    },
+    {
+     "short": "铍铜 QBe2",
+     "score": 3.75
+    }
+   ],
+   "gap": 0.35,
+   "gap_floor": 0.3,
+   "dead": {
+    "a": false,
+    "b": true
+   }
+  }
+ ]
+}

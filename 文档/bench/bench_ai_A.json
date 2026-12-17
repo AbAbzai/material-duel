@@ -1,0 +1,267 @@
+{
+  "k": 21,
+  "cases": 21,
+  "top1": 4,
+  "top3": 11,
+  "bias_cards": 13,
+  "rows": [
+    {
+      "id": "thermos",
+      "top1": "top1 不锈钢 316L",
+      "detail": "1st=Y 3rd=Y | 不锈钢 316L、镍基 Inconel 718、硅橡胶 VMQ",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "不锈钢 316L": [
+          0.3,
+          "优点：食品接触 —— 内胆直接接触饮品，卫生合规"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "brake",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=Y | 低碳钢 Q235、不锈钢 304、不锈钢 316L",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 密度约 4.4 g/cm³，比钢轻约 40%，契合踏板轻量化"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "chem_pipe",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=Y | 低碳钢 Q235、聚丙烯 PP、不锈钢 304",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "聚丙烯 PP": [
+          0.2,
+          "优点：可焊 —— 热熔连接，弱酸介质常用"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "magnetic_core",
+      "top1": "top1 黄铜 H62",
+      "detail": "1st=n 3rd=n | 黄铜 H62、铝合金 6061、聚丙烯 PP",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 2
+    },
+    {
+      "id": "tool_die",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=n 3rd=n | 不锈钢 304、不锈钢 316L、中碳钢 45",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "冷作模具钢 Cr12MoV": [
+          0.3,
+          "优点：可修磨 —— 高铬冷作钢可反复刃磨复用"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "hot_spring",
+      "top1": "top1 CF/PEEK",
+      "detail": "1st=n 3rd=n | CF/PEEK、双相钢 2205、黄铜 H62",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 2
+    },
+    {
+      "id": "insulator",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=n 3rd=n | 不锈钢 304、聚甲醛 POM、不锈钢 316L",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "硅橡胶 VMQ": [
+          0.2,
+          "优点：绝缘 —— 体积电阻率高，是复合绝缘子伞裙主流材料"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "subsea_hull",
+      "top1": "top1 CF/PEEK",
+      "detail": "1st=n 3rd=Y | CF/PEEK、钛合金 TC4、镍基 Inconel 718",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 钛合金密度低、耐海水腐蚀，适合深潜壳体"
+        ],
+        "CF/PEEK": [
+          0.1,
+          "优点：免维护 —— PEEK 基体耐海水、抗水解，长期免维护"
+        ]
+      },
+      "dropped": 0
+    },
+    {
+      "id": "food_hose",
+      "top1": "top1 硅橡胶 VMQ",
+      "detail": "1st=Y 3rd=Y | 硅橡胶 VMQ、聚甲醛 POM、石墨",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "硅橡胶 VMQ": [
+          0.3,
+          "优点：食品接触 —— 惰性无味，可蒸汽消毒"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "ln2_support",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=Y 3rd=Y | 不锈钢 304、不锈钢 316L、双相钢 2205",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "不锈钢 304": [
+          0.2,
+          "优点：可焊 —— 支撑结构与罐体连接需焊接，低温焊缝可靠"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "wear_liner",
+      "top1": "top1 不锈钢 304",
+      "detail": "1st=n 3rd=n | 不锈钢 304、中碳钢 45、不锈钢 316L",
+      "hit1": false,
+      "hit3": false,
+      "bias": {
+        "冷作模具钢 Cr12MoV": [
+          0.3,
+          "优点：可修磨 —— 衬板可反复修磨复用"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "optic_lens",
+      "top1": "top1 C/C 复合材料",
+      "detail": "1st=n 3rd=n | C/C 复合材料、冷作模具钢 Cr12MoV、SiC/Al 金属基",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 2
+    },
+    {
+      "id": "bike_frame",
+      "top1": "top1 双相钢 2205",
+      "detail": "1st=n 3rd=Y | 双相钢 2205、钛合金 TC4、镍基 Inconel 718",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 密度低、比强度高，可做薄壁车架"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "gas_cylinder",
+      "top1": "top1 低碳钢 Q235",
+      "detail": "1st=n 3rd=Y | 低碳钢 Q235、双相钢 2205、镍基 Inconel 718",
+      "hit1": false,
+      "hit3": true,
+      "bias": {},
+      "dropped": 2
+    },
+    {
+      "id": "gear_mid",
+      "top1": "top1 聚甲醛 POM",
+      "detail": "1st=Y 3rd=Y | 聚甲醛 POM、不锈钢 304、不锈钢 316L",
+      "hit1": true,
+      "hit3": true,
+      "bias": {
+        "聚甲醛 POM": [
+          0.2,
+          "优点：自润滑 —— 摩擦系数低、耐磨，适合齿轮"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "spring_rt",
+      "top1": "无卡",
+      "detail": "",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 0
+    },
+    {
+      "id": "propeller",
+      "top1": "top1 镍基 Inconel 718",
+      "detail": "1st=n 3rd=Y | 镍基 Inconel 718、铍铜 QBe2、钛合金 TC4",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "钛合金 TC4": [
+          0.1,
+          "优点：轻量化集成 —— 密度低，同推力下惯量与轴载小"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "battery_case",
+      "top1": "top1 GFRP 玻纤/环氧",
+      "detail": "1st=n 3rd=Y | GFRP 玻纤/环氧、聚碳酸酯 PC、芳纶/环氧",
+      "hit1": false,
+      "hit3": true,
+      "bias": {
+        "铝合金 6061": [
+          0.1,
+          "优点：轻量化集成 —— 型材/板材成熟，电池包壳体主流路线"
+        ]
+      },
+      "dropped": 1
+    },
+    {
+      "id": "furnace_liner",
+      "top1": "无卡",
+      "detail": "",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 0
+    },
+    {
+      "id": "toy_shell",
+      "top1": "top1 工业纯钛 TA2",
+      "detail": "1st=n 3rd=n | 工业纯钛 TA2、尼龙 PA6",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 2
+    },
+    {
+      "id": "cookware",
+      "top1": "top1 黄铜 H62",
+      "detail": "1st=n 3rd=n | 黄铜 H62、氧化铝陶瓷 99%、氮化硅陶瓷 Si₃N₄",
+      "hit1": false,
+      "hit3": false,
+      "bias": {},
+      "dropped": 2
+    }
+  ]
+}

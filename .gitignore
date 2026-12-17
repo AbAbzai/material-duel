@@ -1,0 +1,21 @@
+# 本机密钥与配置（绝不入库）
+config.json
+
+# 运行日志与备份
+logs/
+_bak/
+*.log
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 构建临时文件与缓存
+build/.tmp_*
+build/.cache_*
+.cache_*
+
+# 系统临时文件
+.DS_Store
+Thumbs.db
