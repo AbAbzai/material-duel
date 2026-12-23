@@ -31,7 +31,7 @@ python build/bench.py --ai-k 8       # 用本机 8123 真跑 AI 卡
 启动/关闭网页也可用根目录 `启动网站.bat` / `关闭网站.bat`（GBK）。
 
 ## 密钥纪律（2026-12 起）
-- **唯一存放地**：项目根 `斗蛐蛐/config.json`。`web/`、`文档/`、代码、日志、截图里都不许出现明文 key。
+- **存放地**：本地项目根 `斗蛐蛐/config.json`；Render 用环境变量 `DEEPSEEK_API_KEY`（Secret）。`web/`、`文档/`、代码、日志、截图里都不许出现明文 key。
 - 脚本读 key 后要打印只能打掩码（前 6 位 + 长度）；调试时别 `print(config)`，也别把 key 贴进问答/文档。
 - `python build/check_secrets.py` 扫全仓（只放过项目根 `config.json`），`build_all.py --check` 已自动跑；报红就说明明文 key 落进了文件。
 - key 一旦进过聊天记录、截图或文件：去 DeepSeek 后台**作废重发**，删文件不算修好。
@@ -132,4 +132,11 @@ python build/bench.py --ai-k 8       # 用本机 8123 真跑 AI 卡
     - 工程复核：删掉 4 条会误杀本卡合格材料的禁项（satellite 去「脆断无预警」、thermal 禁项清空、intake 去「蠕变」、motor_housing 去「低温脆性」），复查 0 个 expected 被自己卡判死；`rocket_nozzle` 的 expected 改为 C/C、石墨、SiC/SiC（氮化硅做喷管无装机依据，删掉），场景写成「高温段 1500–2000 °C、抗热震、抗冲刷」；`wind_blade` 去掉「吸湿」让 GF-PA6 可作强题近失对手。
     - 试过「新场景优先挑更强对手」重排（`quality` 排序，cap 12），卫星/热沉题面变好，但海洋出现 TC4 vs PP、火箭 C/C vs 石英玻璃等更差的配对；已撤回该实验，保留原排序（先少用赢家、再分差靠近 0.6、最后对手更强），保证与已审过的 102 题一致。
     - 同步：`build/validate_web.py` 牌堆数量断言 42→102；`web/tests/test_bets.js` 改 34 场景 / 102 题 / 68 强 + 34 出局；`擂台说明.md` 计数与生成器说明改新数（去「AI 题只收 7 轮」的旧描述）；`对战说明.md` 场景来源、`代码地图.md` 行说明与 `HANDOFF.md` 当前状态同步。全量 `build_all.py` 与 `--check` 全绿，`index.html` 缓存版本 bump 到 v160，临时 `.tmp_*` 已清。
+
+32. **Render / GitHub 托管适配（2026-12-23）**：用户问「在 Render 通过我的 GitHub 仓库托管网站需要准备什么」后，批准完成环境变量 / PORT / 代理 IP 三处适配。
+    - `web/server.py`：`DEEPSEEK_API_KEY` / `DEEPSEEK_BASE_URL` / `DEEPSEEK_MODEL` 覆盖 `config.json`（有 env key 时缺 config 不写模板，读/写配置失败只打印）；`MATERIAL_DAILY_CARDS` / `MATERIAL_PER_IP_CARDS` / `MATERIAL_CONCURRENCY` 覆盖额度；`_default_port()` 读 `PORT`（非整数回退 8123），`--host` 默认读 `DD_HOST` 否则 `127.0.0.1`；`DEFAULTS` 补 `research: True`、`feedback: "auto"`，让无 config.json 的线上和本地一致。
+    - 代理 IP：新增 `_client_ip(headers, fallback, trust_proxy=None)`；`DD_TRUST_PROXY` 未设只认 socket，`cloudflare`/`cf` 认 `CF-Connecting-IP`，`render`/`1`/`true`/`yes`/`on`/`xff` 认 `X-Forwarded-For` 首段；`do_POST` 以及 `/api/research`（1.5s）/`/api/scene`（2s）限速统一用 `_TLS.ip`。**默认不信任任何代理头**，避免伪造 IP 绕过单 IP 额度；本机 `部署\启动.bat` 设 `DD_TRUST_PROXY=cloudflare`，Render 设 `DD_TRUST_PROXY=render`。
+    - `web/research.py`：`_post(url, body, timeout=60, api_key=None)` 改用传入 cfg 的 key（以前检索只读 config.json，环境变量 key 不生效）；`_cfg()` 也叠加同名环境变量。
+    - 部署材料：根目录 `requirements.txt`（仅注释，无第三方依赖，Render Build Command `pip install -r requirements.txt`）；`文档/部署与公网.md` 新增第 14 节 Render 流程、环境变量和 `DD_TRUST_PROXY` 说明；`web/test_server.py` 11j 覆盖环境变量覆盖配置、缺失 config 不写模板、`_client_ip` 三种模式、research key 透传、`_default_port`。
+    - 验证：`web/test_server.py` 输出 ALL SERVER CHECKS PASSED；`build/build_all.py --check` 全绿；用 `PORT=18123` + 假 `DEEPSEEK_API_KEY` + `DEEPSEEK_MODEL=smoke-model` 起真服务，`/api/health` 返回 `key_set: true`、`model: smoke-model`、`mode: auto`。未 bump 前端缓存版本（没改前端静态文件）。
 

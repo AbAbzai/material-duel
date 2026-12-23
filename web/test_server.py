@@ -432,6 +432,67 @@ def main():
         except server.ApiError as err:
             assert err.code == "QUOTA" and err.status == 429, (err.code, err.status)
         server._reset_quota()
+        # 11j. Render 部署适配：环境变量配置 / 端口 / 可信代理 IP / research key
+        old_cfg_path = server.CONFIG_PATH
+        old_env = {k: os.environ.get(k) for k in (
+            "DEEPSEEK_API_KEY", "DEEPSEEK_BASE_URL", "DEEPSEEK_MODEL",
+            "MATERIAL_DAILY_CARDS", "MATERIAL_PER_IP_CARDS", "MATERIAL_CONCURRENCY",
+            "DD_TRUST_PROXY", "PORT")}
+        try:
+            # 指向一个不存在的配置：有环境变量 key 时不应写模板
+            server.CONFIG_PATH = os.path.join(server.ROOT, "build", ".tmp_dd_env_missing_%d.json" % os.getpid())
+            os.environ["DEEPSEEK_API_KEY"] = "env-key"
+            os.environ["DEEPSEEK_BASE_URL"] = "https://example.test/v1"
+            os.environ["DEEPSEEK_MODEL"] = "env-model"
+            os.environ["MATERIAL_DAILY_CARDS"] = "7"
+            os.environ["MATERIAL_PER_IP_CARDS"] = "2"
+            os.environ["MATERIAL_CONCURRENCY"] = "3"
+            cfg_env = server.load_config()
+            assert cfg_env["api_key"] == "env-key", cfg_env.get("api_key")
+            assert cfg_env["base_url"] == "https://example.test/v1", cfg_env.get("base_url")
+            assert cfg_env["model"] == "env-model", cfg_env.get("model")
+            assert cfg_env["daily_cards"] == 7 and cfg_env["per_ip_cards"] == 2, cfg_env
+            assert cfg_env["concurrency"] == 3, cfg_env.get("concurrency")
+            assert cfg_env["feedback"] == "auto" and cfg_env["research"] is True, cfg_env
+            assert not os.path.exists(server.CONFIG_PATH), "有环境变量 key 时不应生成 config.json 模板"
+            # 环境变量也要覆盖真实 config.json 里的值
+            server.CONFIG_PATH = old_cfg_path
+            cfg_env2 = server.load_config()
+            assert cfg_env2["api_key"] == "env-key" and cfg_env2["model"] == "env-model", cfg_env2
+            hdrs = {"CF-Connecting-IP": "1.1.1.1", "X-Forwarded-For": "2.2.2.2, 10.0.0.1"}
+            os.environ.pop("DD_TRUST_PROXY", None)
+            assert server._client_ip(hdrs, "9.9.9.9") == "9.9.9.9"
+            os.environ["DD_TRUST_PROXY"] = "cloudflare"
+            assert server._client_ip(hdrs, "9.9.9.9") == "1.1.1.1"
+            os.environ["DD_TRUST_PROXY"] = "render"
+            assert server._client_ip(hdrs, "9.9.9.9") == "2.2.2.2"
+            os.environ.pop("DD_TRUST_PROXY", None)
+            orig_post = server.research._post
+            seen = {}
+            def fake_post(url, body, timeout=60, api_key=None):
+                seen["key"] = api_key
+                content = json.dumps({"names": [SHORTS[0]]}, ensure_ascii=False)
+                return ({"choices": [{"message": {"content": content}}]}, 200, None)
+            server.research._post = fake_post
+            try:
+                server.research._cache.clear()
+                rr = server.research.run("环境变量 key 测试", dict(server.DEFAULTS, api_key="env-key"))
+                assert seen.get("key") == "env-key", seen
+                assert rr.get("names"), rr
+            finally:
+                server.research._post = orig_post
+                server.research._cache.clear()
+            os.environ["PORT"] = "8124"
+            assert server._default_port() == 8124
+            os.environ["PORT"] = "not-a-port"
+            assert server._default_port() == 8123
+        finally:
+            server.CONFIG_PATH = old_cfg_path
+            for k, v in old_env.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
     finally:
         srv2.shutdown()
 

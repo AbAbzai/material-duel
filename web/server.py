@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """本地小后端：静态文件 + /api/scene（把一句话编译成规则卡）。
 
-用法：python web/server.py [--port 8123] [--host 127.0.0.1]
-配置：<项目根>/config.json（首次运行自动生成模板，key 只存在这里；不在静态目录里）
+用法：python web/server.py [--port 8123] [--host 127.0.0.1]（端口默认读 PORT）
+配置：本地 <项目根>/config.json；线上可用环境变量 DEEPSEEK_API_KEY / DEEPSEEK_BASE_URL / DEEPSEEK_MODEL
 测试：MATERIAL_LLM_MOCK=1 python web/test_server.py
 """
 import argparse
@@ -39,10 +39,22 @@ DEFAULTS = {
     "timeout": 30,
     "temperature": 0.3,
     "max_text": 300,
+    "research": True,
+    "feedback": "auto",
     "daily_cards": 300,
     "per_ip_cards": 30,
     "concurrency": 4,
 }
+ENV_CONFIG = (
+    ("api_key", "DEEPSEEK_API_KEY"),
+    ("base_url", "DEEPSEEK_BASE_URL"),
+    ("model", "DEEPSEEK_MODEL"),
+)
+ENV_INT_CONFIG = (
+    ("daily_cards", "MATERIAL_DAILY_CARDS"),
+    ("per_ip_cards", "MATERIAL_PER_IP_CARDS"),
+    ("concurrency", "MATERIAL_CONCURRENCY"),
+)
 SHORTS, TAGS, META = P.load_meta()
 
 # ---- 公网准备：静态白名单 / 成本额度 / 口令 -------------------------------
@@ -102,19 +114,46 @@ def _budget(cfg=None, ip=None):
     return sem
 
 
+def _env_int(name):
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return None
+    try:
+        v = int(raw)
+    except ValueError:
+        print("[config] 环境变量 %s 不是整数，忽略" % name)
+        return None
+    if v <= 0:
+        print("[config] 环境变量 %s 必须大于 0，忽略" % name)
+        return None
+    return v
+
+
 def load_config():
     cfg = dict(DEFAULTS)
+    env_any = any(os.environ.get(env, "").strip() for _key, env in ENV_CONFIG)
     if os.path.exists(CONFIG_PATH):
         try:
             with open(CONFIG_PATH, encoding="utf-8") as f:
                 cfg.update(json.load(f))
         except Exception as err:  # 配置坏了就退回默认，不让服务起不来
             print("[config] 读取失败，使用默认值：%s" % err)
-    else:
-        with open(CONFIG_PATH, "w", encoding="utf-8") as f:
-            json.dump(DEFAULTS, f, ensure_ascii=False, indent=2)
-            f.write("\n")
-        print("[config] 已生成模板：%s（把 api_key 填进去）" % CONFIG_PATH)
+    elif not env_any:
+        try:
+            with open(CONFIG_PATH, "w", encoding="utf-8") as f:
+                json.dump(DEFAULTS, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+            print("[config] 已生成模板：%s（把 api_key 填进去，或设 DEEPSEEK_API_KEY）" % CONFIG_PATH)
+        except OSError as err:
+            print("[config] 无法写模板，使用默认值：%s" % err)
+    for key, env in ENV_CONFIG:
+        v = os.environ.get(env, "").strip()
+        if v:
+            cfg[key] = v
+    for key, env in ENV_INT_CONFIG:
+        v = _env_int(env)
+        if v is not None:
+            cfg[key] = v
     return cfg
 
 
@@ -558,14 +597,14 @@ def generate(text, cfg, tier=None, nocache=False, mode=None):
         usage = {"mock": True}
     else:
         if not cfg.get("api_key"):
-            raise ApiError("NO_KEY", "后端还没配 key", "打开 web/config.json，把 api_key 填上即可（会自动热加载，不用重启）。")
+            raise ApiError("NO_KEY", "后端还没配 key", "本地填 config.json 的 api_key；线上设环境变量 DEEPSEEK_API_KEY。")
         hint, rinfo = research_hint(text, cfg, kind)
         try:
             content, usage = call_llm(cfg, text, hint=hint)
         except urllib.error.HTTPError as err:
             detail = err.read().decode("utf-8", "replace")[:200]
             if err.code in (401, 403):
-                raise ApiError("AUTH", "key 被拒绝（HTTP %d）" % err.code, "检查 config.json 里的 api_key。")
+                raise ApiError("AUTH", "key 被拒绝（HTTP %d）" % err.code, "检查 api_key（config.json 或 DEEPSEEK_API_KEY）。")
             if err.code == 429:
                 raise ApiError("RATE", "模型服务限流（429）", "等 30 秒再试，或换模型。")
             raise ApiError("HTTP", "模型服务返回 HTTP %d" % err.code, detail)
@@ -741,11 +780,27 @@ def research_lookup(text, cfg):
     except ValueError as err:
         raise ApiError("BAD_INPUT", str(err), "写一句工况再查。", 400)
     except RuntimeError as err:
-        raise ApiError("RESEARCH", str(err), "检查 config.json 的 api_key、网络和额度。", 502)
+        raise ApiError("RESEARCH", str(err), "检查 api_key（config.json 或 DEEPSEEK_API_KEY）、网络和额度。", 502)
     return {"ok": True, "text": text,
             "names": [str(n) for n in (r.get("names") or [])][:10],
             "unknown": [str(n) for n in (r.get("unknown") or [])][:10],
             "raw": str(r.get("raw") or "")[:1500], "source": "web"}
+
+
+def _client_ip(headers, fallback, trust_proxy=None):
+    """真实访客 IP：默认只认 socket；DD_TRUST_PROXY=cloudflare 认 CF-Connecting-IP，=render/1 认 X-Forwarded-For。"""
+    mode = (trust_proxy if trust_proxy is not None else os.environ.get("DD_TRUST_PROXY", "")).strip().lower()
+    if mode in ("cf", "cloudflare"):
+        ip = (headers.get("CF-Connecting-IP") or "").strip()
+        if ip:
+            return ip
+    elif mode in ("1", "true", "yes", "on", "render", "xff"):
+        xff = (headers.get("X-Forwarded-For") or "").strip()
+        if xff:
+            ip = xff.split(",")[0].strip()
+            if ip:
+                return ip
+    return fallback
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -895,7 +950,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         if not self._authorized():
             return
-        _TLS.ip = self.headers.get("CF-Connecting-IP") or self.client_address[0]
+        _TLS.ip = _client_ip(self.headers, self.client_address[0])
         path = urllib.parse.urlparse(self.path).path
         if path not in ("/api/scene", "/api/analyze", "/api/verdicts", "/api/research"):
             self.send_error(404, "not found")
@@ -926,7 +981,7 @@ class Handler(SimpleHTTPRequestHandler):
                 if len(text) > int(cfg.get("max_text", 300)):
                     raise ApiError("BAD_INPUT", "描述太长", "控制在 %d 字以内。" % int(cfg.get("max_text", 300)), 400)
                 if os.environ.get("MATERIAL_RESEARCH_MOCK") != "1":
-                    ip = self.client_address[0]
+                    ip = _TLS.ip
                     now = time.time()
                     with _rlock:
                         if now - _rlast.get(ip, 0) < 2.0:
@@ -975,7 +1030,7 @@ class Handler(SimpleHTTPRequestHandler):
             if len(text) > int(cfg.get("max_text", 300)):
                 raise ApiError("BAD_INPUT", "描述太长", "控制在 %d 字以内，先写最关键的两三个约束。" % int(cfg.get("max_text", 300)), 400)
 
-            ip = self.client_address[0]
+            ip = _TLS.ip
             now = time.time()
             with _lock:
                 last = _last.get(ip, 0)
@@ -1033,10 +1088,20 @@ def serve(host="127.0.0.1", port=8123, cfg=None):
     return srv
 
 
+def _default_port():
+    try:
+        return int(os.environ.get("PORT", "8123"))
+    except ValueError:
+        print("[server] 环境变量 PORT 不是整数，改用 8123")
+        return 8123
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--port", type=int, default=8123)
+    ap.add_argument("--host", default=os.environ.get("DD_HOST", "127.0.0.1"),
+                    help="监听地址；本地默认 127.0.0.1，Render 用 0.0.0.0")
+    ap.add_argument("--port", type=int, default=_default_port(),
+                    help="监听端口；默认读 PORT 环境变量，否则 8123")
     ap.add_argument("--auth", default=os.environ.get("DD_AUTH", ""),
                     help="共享口令 user:pass（默认关；放在 Cloudflare HTTPS 后面再用）")
     args = ap.parse_args()
@@ -1049,6 +1114,7 @@ def main():
         "on" if srv.auth else "off"))
     print("limits: daily_cards=%s per_ip_cards=%s concurrency=%s" % (
         cfg.get("daily_cards", 300), cfg.get("per_ip_cards", 30), cfg.get("concurrency", 4)))
+    print("trust_proxy: %s" % (os.environ.get("DD_TRUST_PROXY", "").strip() or "off"))
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

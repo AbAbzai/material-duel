@@ -21,16 +21,25 @@ _cache = {}
 
 def _cfg():
     p = os.path.join(ROOT, "config.json")
-    if not os.path.exists(p):
-        return {}
-    return json.load(io.open(p, encoding="utf-8"))
+    cfg = {}
+    if os.path.exists(p):
+        cfg = json.load(io.open(p, encoding="utf-8"))
+    for key, env in (("api_key", "DEEPSEEK_API_KEY"),
+                     ("base_url", "DEEPSEEK_BASE_URL"),
+                     ("model", "DEEPSEEK_MODEL")):
+        v = os.environ.get(env, "").strip()
+        if v:
+            cfg[key] = v
+    return cfg
 
 
-def _post(url, body, timeout=60):
+def _post(url, body, timeout=60, api_key=None):
     data = json.dumps(body, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(url, data=data, method="POST")
     req.add_header("Content-Type", "application/json")
-    req.add_header("Authorization", "Bearer " + str(_cfg().get("api_key", "")))
+    if api_key is None:
+        api_key = _cfg().get("api_key", "")
+    req.add_header("Authorization", "Bearer " + str(api_key))
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read().decode("utf-8")), r.status, None
@@ -205,7 +214,7 @@ def run(text, cfg=None):
         raise ValueError("工况不能为空")
     cfg = cfg or _cfg()
     if not cfg.get("api_key"):
-        raise RuntimeError("config.json 里 api_key 为空")
+        raise RuntimeError("没有 api_key（config.json 或 DEEPSEEK_API_KEY）")
     if text in _cache:
         return _cache[text]
     body = {
@@ -218,7 +227,7 @@ def run(text, cfg=None):
         "stream": False,
     }
     url = str(cfg.get("base_url", "https://api.deepseek.com/v1")).rstrip("/") + "/chat/completions"
-    data, status, err = _post(url, body, int(cfg.get("timeout", 30)) + 30)
+    data, status, err = _post(url, body, int(cfg.get("timeout", 30)) + 30, cfg.get("api_key", ""))
     if data is None:
         raise RuntimeError("网络错误：%s" % err)
     if status != 200:
