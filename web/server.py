@@ -788,7 +788,7 @@ def research_lookup(text, cfg):
 
 
 def _client_ip(headers, fallback, trust_proxy=None):
-    """真实访客 IP：默认只认 socket；DD_TRUST_PROXY=cloudflare 认 CF-Connecting-IP，=render/1 认 X-Forwarded-For。"""
+    """真实访客 IP：默认只认 socket；DD_TRUST_PROXY=cloudflare 认 CF-Connecting-IP，=render/1 认 X-Forwarded-For，=railway 认 X-Real-IP。"""
     mode = (trust_proxy if trust_proxy is not None else os.environ.get("DD_TRUST_PROXY", "")).strip().lower()
     if mode in ("cf", "cloudflare"):
         ip = (headers.get("CF-Connecting-IP") or "").strip()
@@ -800,6 +800,10 @@ def _client_ip(headers, fallback, trust_proxy=None):
             ip = xff.split(",")[0].strip()
             if ip:
                 return ip
+    elif mode in ("railway", "x-real-ip", "xrealip"):
+        ip = (headers.get("X-Real-IP") or "").strip()
+        if ip:
+            return ip
     return fallback
 
 

@@ -432,7 +432,7 @@ def main():
         except server.ApiError as err:
             assert err.code == "QUOTA" and err.status == 429, (err.code, err.status)
         server._reset_quota()
-        # 11j. Render 部署适配：环境变量配置 / 端口 / 可信代理 IP / research key
+        # 11j. 云端部署适配（Render / Railway）：环境变量配置 / 端口 / 可信代理 IP / research key
         old_cfg_path = server.CONFIG_PATH
         old_env = {k: os.environ.get(k) for k in (
             "DEEPSEEK_API_KEY", "DEEPSEEK_BASE_URL", "DEEPSEEK_MODEL",
@@ -459,13 +459,16 @@ def main():
             server.CONFIG_PATH = old_cfg_path
             cfg_env2 = server.load_config()
             assert cfg_env2["api_key"] == "env-key" and cfg_env2["model"] == "env-model", cfg_env2
-            hdrs = {"CF-Connecting-IP": "1.1.1.1", "X-Forwarded-For": "2.2.2.2, 10.0.0.1"}
+            hdrs = {"CF-Connecting-IP": "1.1.1.1", "X-Forwarded-For": "2.2.2.2, 10.0.0.1", "X-Real-IP": "3.3.3.3"}
             os.environ.pop("DD_TRUST_PROXY", None)
             assert server._client_ip(hdrs, "9.9.9.9") == "9.9.9.9"
             os.environ["DD_TRUST_PROXY"] = "cloudflare"
             assert server._client_ip(hdrs, "9.9.9.9") == "1.1.1.1"
             os.environ["DD_TRUST_PROXY"] = "render"
             assert server._client_ip(hdrs, "9.9.9.9") == "2.2.2.2"
+            os.environ["DD_TRUST_PROXY"] = "railway"
+            assert server._client_ip(hdrs, "9.9.9.9") == "3.3.3.3"
+            assert server._client_ip({"X-Forwarded-For": "2.2.2.2"}, "9.9.9.9") == "9.9.9.9"
             os.environ.pop("DD_TRUST_PROXY", None)
             orig_post = server.research._post
             seen = {}
