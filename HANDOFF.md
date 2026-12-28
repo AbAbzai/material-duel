@@ -45,7 +45,7 @@ python build/bench.py --ai-k 8       # 用本机 8123 真跑 AI 卡
 - 擂台：牌堆 102 轮（覆盖 34 场景，68 强 + 34 出局），赔率按连胜阶梯（2.0→8.8），连胜纪录本地存。
 - 课堂：18 个多选小课（原 20，热弹簧/气瓶两组随 bench 删除）；每课的「期望答案」来自 bench 并做过一致性校验（≥1 合理）。
 - AI 卡实测：bench 上 top1 约 35%、top3 50–60%（远低于手写卡）。
-- 手机适配：2026-12-28 完成（见第 35 条）。
+- 手机适配：2026-12-28 完成（见第 35 条）；同日擂台卡片改为并排紧凑（见第 36 条）。
 
 ## 已知问题（按优先级）
 1. ~~**P0 安全（未修）**~~（已完成，2026-12-12，见第 30 条）：静态服务已改扩展名白名单；响应头、可选口令、每日额度与并发上限、`/api/health` 已加；HTTPS 与访问控制在 `文档/部署与公网.md` 走 Cloudflare。
@@ -161,4 +161,9 @@ python build/bench.py --ai-k 8       # 用本机 8123 真跑 AI 卡
     - 编辑器：`.wrow` 改 flex 重排（label/wval/dirbtn 一行、range 独占一行、`.splitrow` 再一行），修掉原三列网格放 4–5 个子项会换行的现象；`.vrow` 的 label 独占一行、两个 select 并排；`#tagRows` 从 3 列改 2 列（480px 下 1 列）；`.ed-foot` 在 480px 下按钮两列。
     - 弹层与擂台：`.modal` 顶对齐、`dvh` 限高、关闭按钮 44px、canvas 自适应；`.duel-table` 改 fixed 布局；`.bet-head`/`.bet-chips`/`.bet-actions-line`/`.bet-dock` 可换行；`.cmp-row` 五列改 `minmax(0,…)` 防溢出；`.war-head` 在 480px 下单列。
     - 验证：`web/test_server.py` → ALL SERVER CHECKS PASSED；`build/build_all.py --check` 十项全绿。**没有浏览器截图验证**：Chrome/Edge 无头在本沙箱仍被拒（platform_channel.cc:112），视觉效果待真机或 DevTools 确认。未改 JS，也没有 bump 材料/牌堆数据。
+
+36. **手机擂台卡片改并排（2026-12-28）**：用户反馈手机端单张选项卡过大、且两张卡变成上下堆叠，一屏放不下。
+    - `web/style.css` 的 760px 媒体查询：`.bet-stage` 从 `1fr` 改回 `minmax(0,1fr) 26px minmax(0,1fr)` 两卡并排；`.bet-vs` 竖排、只保留 26px 圆形 VS/胜徽，`.bet-vs span` 隐藏（题号已在 `.bet-head`）。
+    - 卡片压缩：padding 6px（480px 下 5px）、名称 14px、类目/标签/角标 9.5px、材质标本 `clamp(46px,14vw,56px)`、材料全名两行截断、页脚可换行；桌面 >760px 样式不变。
+    - 验证：`build/build_all.py` → v0.17，`index.html` 缓存版本 v162（13 处）；`--check` 十项全绿；`web/test_server.py` → ALL SERVER CHECKS PASSED。仍无浏览器截图（本沙箱 Chrome 仍报 platform_channel.cc:112），需真机确认。
 

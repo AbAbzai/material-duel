@@ -657,12 +657,12 @@ details.prof b{color:#1F3864;margin-right:4px}
 .bet-dead{color:#b45309;font-size:12px}
 
 @media (max-width:760px){
-  .bet-stage{grid-template-columns:1fr}
-  .bet-vs{flex-direction:row;padding:10px 0}
-  .bet-vs::before,.bet-vs::after{width:auto;height:1px;background:#e3e7ee}
-  .bet-vs b{width:44px;height:44px;font-size:14px}
-  .bet-vs span{max-width:none}
-  .bet-card{min-height:0}
+  .bet-stage{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr)}
+  .bet-vs{flex-direction:column;padding:0;gap:4px}
+  .bet-vs::before,.bet-vs::after{width:1px;height:auto;background:#e3e7ee}
+  .bet-vs b{width:26px;height:26px;font-size:10px}
+  .bet-vs span{display:none}
+  .bet-card{min-height:0;min-width:0}
   .bet-dock{flex-wrap:wrap;justify-content:center}
   .bet-side-btn{padding:9px 14px;font-size:12px}
   .bet-dock-mid{order:3;flex-basis:100%}
@@ -1188,11 +1188,33 @@ html[data-theme="dark"] .bet-pot { background: #0c1420; color: #dbe6f7; }
   .bet-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
   .bet-sfx { margin-left: 0; }
   .bet-scene { font-size: 14px; }
-  .bet-stage { padding: 10px; border-radius: 12px; }
-  .bet-card { padding: 10px; }
-  .bet-fig svg { max-width: 100%; height: auto; }
-  .bet-vs { padding: 7px 0; gap: 6px; }
-  .bet-vs span { font-size: 11px; }
+  .bet-stage { padding: 7px; border-radius: 12px; }
+  .bet-card { padding: 6px; border-radius: 10px; }
+  .bet-card-top { gap: 4px; font-size: 10px; }
+  .bet-card-top .cat { padding: 1px 5px; font-size: 9.5px; white-space: nowrap; }
+  .bet-card-top .side { font-size: 9.5px; }
+  .bet-fig { margin: 2px 0 0; }
+  .bet-fig svg { width: clamp(46px, 14vw, 56px); max-width: 100%; height: auto; }
+  .bet-card .bet-name { margin: 3px 0 1px; }
+  .bet-card .bet-name h3, .bet-card h3 { margin: 3px 0 1px; font-size: 14px; line-height: 1.25; }
+  .bet-card .bet-name .cardname {
+    display: -webkit-box;
+    margin: 1px 0 0;
+    font-size: 10px;
+    line-height: 1.3;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .bet-card .dims-mini { margin: 4px 0 2px; gap: 2px 5px; }
+  .bet-card .bet-tags { margin: 4px 0 2px; gap: 2px; }
+  .bet-card .tg { font-size: 9.5px; line-height: 1.25; padding: 1px 4px; border-radius: 3px; }
+  .bet-card-foot { gap: 4px; padding-top: 4px; flex-wrap: wrap; }
+  .bet-odd { font-size: 10px; padding: 1px 4px; }
+  .bet-score { font-size: 11px; }
+  .bet-badge { font-size: 9.5px; padding: 2px 6px; border-radius: 0 11px 0 7px; }
+  .bet-vs { padding: 0; gap: 3px; }
+  .bet-vs span { display: none; }
   .bet-dock { gap: 8px; }
   .bet-side-btn { padding: 9px 12px; font-size: 12px; }
   .bet-stakes { gap: 6px; }
@@ -1237,7 +1259,8 @@ html[data-theme="dark"] .bet-pot { background: #0c1420; color: #dbe6f7; }
   .modal { padding: 6px; }
   .modal-card { padding: 16px 12px; max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); }
   #card .card-body { gap: 12px; }
-  .bet-stage { padding: 8px; }
+  .bet-stage { padding: 6px; }
+  .bet-card { padding: 5px; }
   .bet-reveal { padding: 10px; }
   .bet-head { font-size: 12px; }
   .war-head { grid-template-columns: 1fr; }
