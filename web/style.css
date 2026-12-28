@@ -1,3 +1,4 @@
+@charset "UTF-8";
 :root {
   --navy: #1f3864;
   --ink: #23262d;
@@ -1003,4 +1004,245 @@ html[data-theme="dark"] .bet-pot { background: #0c1420; color: #dbe6f7; }
   .bet-stage.battle .bet-badge, .bet-stage.battle .bet-score, .battle-fx .flash,
   .battle-fx .ring, .battle-fx .spark { animation: none !important; }
 }
+
+/* ---------- 手机适配 ---------- */
+@media (max-width: 760px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-wrap: anywhere; }
+  h1 { font-size: 22px; line-height: 1.3; }
+  main { padding: 12px 12px 40px; }
+  header { padding: 16px 14px 12px; }
+  header p { font-size: 12.5px; line-height: 1.6; }
+  #view-learn, #view-duel { padding: 4px 12px 32px; }
+  .duel-title { margin: 8px 0 6px; line-height: 1.3; }
+
+  .topnav {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    padding: 6px 12px;
+  }
+  .topnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 10px 6px;
+  }
+  .navbtn { min-height: 40px; padding: 6px 12px; }
+
+  .toggle, .ed-foot button, .import-box button, .duel-pick button,
+  #analyzeBtn, .ai-row button, .ai-actions button, .merit-edit button,
+  #betResetAll, .ghost, .bet-side-btn, .bet-stakes button, #betNext {
+    min-height: 40px;
+  }
+  .ed-foot button, .import-box button { padding: 8px 12px; }
+  .bet-side-btn { min-height: 44px; }
+  .bet-sfx { min-height: 32px; padding: 2px 8px; }
+
+  .scene { padding: 12px; }
+  .scene label { display: block; margin-bottom: 6px; }
+  .scene select { width: 100%; margin: 0; }
+  .scene #brief { margin: 8px 0; font-size: 13px; }
+  .chips { gap: 5px; }
+  .chip { font-size: 11.5px; padding: 2px 8px; }
+
+  select,
+  .scene select,
+  .duel-pick select,
+  .ai-tier select,
+  .merit-edit select,
+  .vrow select,
+  .searchbar input,
+  .ai-row textarea,
+  .import-box textarea,
+  #cardJson { font-size: 16px; }
+  select { margin-left: 0; width: 100%; max-width: 100%; min-width: 0; }
+  .vrow select, .merit-edit select { max-width: 100%; min-width: 0; }
+  .duel-pick select { min-width: 0; }
+  .vrow select { min-height: 40px; padding: 4px 6px; }
+  .merit-edit select { width: 100%; }
+  .searchbar { flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 10px 12px 4px; }
+  .searchbar input { flex: 1 1 100%; width: 100%; max-width: none; min-width: 0; padding: 10px 12px; }
+  .searchbar .muted { white-space: normal; }
+
+  .analyze-wrap { padding: 12px; }
+
+  .table-wrap { margin-top: 14px; }
+  #summary { padding: 8px 12px; }
+  .table-wrap table { display: block; }
+  .table-wrap thead {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0; border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .table-wrap tbody { display: block; }
+  .table-wrap tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "rank mat score"
+      "dims dims dims"
+      "bias status status";
+    gap: 2px 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .table-wrap tbody tr:last-child { border-bottom: 0; }
+  .table-wrap tbody td { display: block; padding: 0; border: 0; }
+  .table-wrap tbody td:not([colspan])::before { color: var(--gray); font-size: 11px; font-weight: 400; }
+  .table-wrap tbody td:nth-child(1):not([colspan]) { grid-area: rank; font-size: 12px; text-align: left; }
+  .table-wrap tbody td:nth-child(1):not([colspan])::before { content: "名次 "; }
+  .table-wrap tbody td:nth-child(2):not([colspan]) { grid-area: mat; min-width: 0; font-weight: 600; }
+  .table-wrap tbody td:nth-child(3):not([colspan]) { grid-area: score; font-size: 12.5px; text-align: right; }
+  .table-wrap tbody td:nth-child(3):not([colspan])::before { content: "得分 "; }
+  .table-wrap tbody td:nth-child(4):not([colspan]) { grid-area: dims; font-size: 12px; line-height: 1.5; }
+  .table-wrap tbody td:nth-child(4):not([colspan])::before { content: "关键维度："; }
+  .table-wrap tbody td:nth-child(5):not([colspan]) { grid-area: bias; font-size: 12px; text-align: left; }
+  .table-wrap tbody td:nth-child(5):not([colspan])::before { content: "修正 "; }
+  .table-wrap tbody td:nth-child(6):not([colspan]) { grid-area: status; white-space: normal; text-align: right; line-height: 1.4; }
+  .table-wrap tbody td:nth-child(6):not([colspan])::before { content: "状态："; }
+  .table-wrap tbody td[colspan] { grid-column: 1 / -1; padding: 14px 0; text-align: center; white-space: normal; }
+
+  .editor-wrap { margin-top: 12px; }
+  .toggle { width: 100%; }
+  #editor { padding: 12px; }
+  .ed-cols { gap: 14px; }
+  #tagRows { grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+  .trow { min-height: 28px; font-size: 12px; }
+  .trow .must { font-size: 11px; }
+  .tgroup { margin-left: 4px; }
+  .trow.tchild { margin-left: 12px; }
+  .wrow { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 4px 0; }
+  .wrow > label { order: 1; flex: 1 1 auto; min-width: 0; }
+  .wrow > .wval { order: 2; }
+  .wrow > .dirbtn { order: 3; width: 36px; height: 36px; }
+  .wrow > input[type="range"] { order: 4; flex: 0 0 100%; width: 100%; min-width: 0; min-height: 28px; }
+  .wrow > .splitrow { order: 5; flex: 0 0 100%; flex-wrap: wrap; gap: 4px 12px; margin: 2px 0 6px; }
+  .wrow > .splitrow label { flex: 1 1 45%; min-width: 0; }
+  .wrow > .splitrow input[type="range"] { flex: 1 1 48px; width: auto; min-width: 0; }
+  .vrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 8px; padding: 5px 0; }
+  .vrow > label { grid-column: 1 / -1; }
+  .vrow select { width: 100%; }
+  .merit-edit { align-items: stretch; }
+  .merit-edit button { width: 100%; }
+  #meritList { flex: 1 1 100%; }
+  .mchip { padding: 3px 8px; }
+  .mchip button { min-width: 24px; min-height: 24px; padding: 0 3px; }
+  .ed-foot { gap: 8px; }
+  .ed-foot > span { flex: 1 1 100%; }
+
+  .ai-wrap { margin: 16px 0 22px; }
+  .ai-wrap h2 { font-size: 18px; line-height: 1.4; }
+  .ai-row { flex-direction: column; align-items: stretch; gap: 8px; }
+  .ai-row textarea { width: 100%; min-height: 84px; }
+  .ai-row button { align-self: stretch; width: 100%; }
+  .ai-tier { gap: 6px; }
+  .ai-tier label { margin-bottom: 2px; }
+  .ai-tier select { width: 100%; }
+  .ai-actions { flex-wrap: wrap; }
+
+  .duel-wrap { padding: 12px; }
+  .duel-pick { flex-direction: column; align-items: stretch; gap: 8px; }
+  .duel-pick .vs { text-align: center; font-size: 12px; }
+  .duel-pick button { width: 100%; }
+  .duel-body { gap: 12px; margin-top: 10px; }
+  .duel-body > div { min-width: 0; }
+  .duel-body canvas { width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+  .duel-legend { flex-wrap: wrap; gap: 6px 12px; font-size: 12px; }
+  .duel-verdict { font-size: 13px; padding: 8px 10px; }
+  .duel-table { table-layout: fixed; font-size: 12px; }
+  .duel-table th, .duel-table td { padding: 4px; }
+  .duel-table th { overflow-wrap: anywhere; vertical-align: bottom; }
+  .duel-table th:nth-child(1) { width: 36%; }
+  .duel-table th:nth-child(2), .duel-table th:nth-child(3),
+  .duel-table th:nth-child(4), .duel-table th:nth-child(5) { width: 16%; }
+  .duel-extra { font-size: 12px; }
+
+  .modal { align-items: flex-start; padding: 8px; }
+  .modal-card {
+    width: 100%;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 18px 14px;
+    border-radius: 12px;
+  }
+  .modal-close { top: 4px; right: 4px; width: 44px; height: 44px; font-size: 30px; }
+  .detail-head { gap: 8px; padding-right: 48px; }
+  .detail-head > div { min-width: 0; }
+  #card h3 { font-size: 18px; line-height: 1.4; }
+  #card .card-body { gap: 14px; }
+  .card-body canvas { width: 100%; max-width: 340px; height: auto; }
+
+  #betRoot { padding: 8px 0 20px; }
+  .bet-src { font-size: 11.5px; }
+  .bet-actions-line { flex-wrap: wrap; gap: 6px 10px; }
+  .bet-head { flex-wrap: wrap; gap: 6px; font-size: 12.5px; }
+  .bet-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .bet-sfx { margin-left: 0; }
+  .bet-scene { font-size: 14px; }
+  .bet-stage { padding: 10px; border-radius: 12px; }
+  .bet-card { padding: 10px; }
+  .bet-fig svg { max-width: 100%; height: auto; }
+  .bet-vs { padding: 7px 0; gap: 6px; }
+  .bet-vs span { font-size: 11px; }
+  .bet-dock { gap: 8px; }
+  .bet-side-btn { padding: 9px 12px; font-size: 12px; }
+  .bet-stakes { gap: 6px; }
+  .bet-stakes button { padding: 6px 10px; font-size: 12px; }
+  .bet-potline { gap: 6px; }
+  .bet-pot { font-size: 11.5px; }
+  .bet-clock { font-size: 24px; }
+  .bet-reveal { padding: 10px 12px; }
+  .war-head { gap: 3px 8px; }
+  .war-head > * { min-width: 0; }
+  .war-score { font-size: 18px; justify-self: end; }
+  .war-cols { gap: 12px; }
+  .wchips { gap: 4px; }
+  .wchip { font-size: 11.5px; padding: 2px 8px; }
+  .cmp-row {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr) minmax(0, .8fr) minmax(0, .6fr) minmax(0, .7fr);
+    gap: 4px;
+    font-size: 11.5px;
+  }
+  .cmp-row > * { min-width: 0; }
+  .war-pros { gap: 12px; }
+
+  footer { padding: 14px 4px 26px; font-size: 11.5px; line-height: 1.6; }
+
+  button, .topnav a, select, summary, tbody tr, .bet-card, .opt { touch-action: manipulation; }
+  .import-box summary, .war-cmp summary, .war-top5 summary { padding: 6px 0; }
+}
+
+@media (max-width: 480px) {
+  .topnav { gap: 2px 4px; }
+  .topnav a { padding-left: 4px; padding-right: 4px; }
+  .scene { padding: 10px; }
+  .analyze-wrap, .duel-wrap { padding: 10px; }
+  .ai-wrap { margin: 14px 0 20px; }
+  #editor { padding: 10px; }
+  #tagRows { grid-template-columns: 1fr; }
+  .ed-foot { gap: 6px; }
+  .ed-foot > button { flex: 1 1 calc(50% - 3px); }
+  .table-wrap .searchbar { padding: 8px 10px 2px; }
+  #summary { padding: 8px 10px; }
+  .table-wrap tbody tr { padding: 9px 10px; }
+  .modal { padding: 6px; }
+  .modal-card { padding: 16px 12px; max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); }
+  #card .card-body { gap: 12px; }
+  .bet-stage { padding: 8px; }
+  .bet-reveal { padding: 10px; }
+  .bet-head { font-size: 12px; }
+  .war-head { grid-template-columns: 1fr; }
+  .war-score { text-align: left; justify-self: start; font-size: 17px; }
+  .cmp-row { font-size: 11px; gap: 3px; }
+}
+
 

@@ -771,16 +771,23 @@ _rlast = {}
 
 
 def research_lookup(text, cfg):
-    """工况 -> 常见材料短名（官方 deepseek_web_search）。只返回词表里的短名。"""
+    """工况 -> 常见材料短名（官方 deepseek_web_search）。只返回词表里的短名；真实检索计入额度与并发。"""
     if os.environ.get("MATERIAL_RESEARCH_MOCK") == "1":
         return {"ok": True, "text": text, "names": ["不锈钢 304", "铝合金 6061"],
                 "unknown": [], "source": "mock"}
-    try:
-        r = research.run(text, cfg)
-    except ValueError as err:
-        raise ApiError("BAD_INPUT", str(err), "写一句工况再查。", 400)
-    except RuntimeError as err:
-        raise ApiError("RESEARCH", str(err), "检查 api_key（config.json 或 DEEPSEEK_API_KEY）、网络和额度。", 502)
+    hit = research.cached(text)
+    if hit is None:
+        sem = _budget(cfg, getattr(_TLS, "ip", None))
+        try:
+            r = research.run(text, cfg)
+        except ValueError as err:
+            raise ApiError("BAD_INPUT", str(err), "写一句工况再查。", 400)
+        except RuntimeError as err:
+            raise ApiError("RESEARCH", str(err), "检查 api_key（config.json 或 DEEPSEEK_API_KEY）、网络和额度。", 502)
+        finally:
+            sem.release()
+    else:
+        r = hit
     return {"ok": True, "text": text,
             "names": [str(n) for n in (r.get("names") or [])][:10],
             "unknown": [str(n) for n in (r.get("unknown") or [])][:10],

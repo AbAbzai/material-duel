@@ -45,6 +45,7 @@ python build/bench.py --ai-k 8       # 用本机 8123 真跑 AI 卡
 - 擂台：牌堆 102 轮（覆盖 34 场景，68 强 + 34 出局），赔率按连胜阶梯（2.0→8.8），连胜纪录本地存。
 - 课堂：18 个多选小课（原 20，热弹簧/气瓶两组随 bench 删除）；每课的「期望答案」来自 bench 并做过一致性校验（≥1 合理）。
 - AI 卡实测：bench 上 top1 约 35%、top3 50–60%（远低于手写卡）。
+- 手机适配：2026-12-28 完成（见第 35 条）。
 
 ## 已知问题（按优先级）
 1. ~~**P0 安全（未修）**~~（已完成，2026-12-12，见第 30 条）：静态服务已改扩展名白名单；响应头、可选口令、每日额度与并发上限、`/api/health` 已加；HTTPS 与访问控制在 `文档/部署与公网.md` 走 Cloudflare。
@@ -121,7 +122,7 @@ python build/bench.py --ai-k 8       # 用本机 8123 真跑 AI 卡
 30. **公网准备（2026-12-12）**：目标「挂出去不漏源码、不被刷爆、能一眼看出问题」，不做账号系统。
     - 静态白名单（`web/server.py`）：`STATIC_EXT`（html/js/css/json/svg/png/jpg/webp/ico/woff2/woff/txt）+ `STATIC_DENY`（`dev`/`tests`/`__pycache__`）+ 以 `.` 开头的路径段一律拒；`send_head` 不过就 404、`list_directory` 恒 404，`server_version` 也改了名。实测 `/server.py`、`/prompt.py`、`/dev/…`、`/tests/…`、`/data/`、`/.git/config` 全 404；`/`、`/theme.js?v=1`、`/data/materials.json` 200。
     - 响应头统一在 `end_headers`：nosniff / Referrer-Policy / X-Frame-Options / Permissions-Policy / CSP（`script-src 'self' 'unsafe-inline'`，因为首屏有主题内联脚本）；`X-Forwarded-Proto: https` 时加 HSTS。缓存：`/`、`.html`、`.json` → `no-cache`；带 `?v=` 的 js/css → `immutable` 一年；其余 300 秒。
-    - 成本护栏：`_budget(cfg, ip)` 只在 `call_llm` 里调用（缓存命中与 mock 不扣），按本地日期滚动；`daily_cards` 300 / `per_ip_cards` 30 / `concurrency` 4（`config.json` 与 `DEFAULTS` 都有）放进信号量，超了给 `QUOTA`/`QUOTA_IP`（429）或 `BUSY`（503）。计数只在进程内存里，重启清零——是护栏不是计费。
+    - 成本护栏：`_budget(cfg, ip)` 在 `call_llm` 和联网检索 `research_lookup` 里调用（2026-12-24 补，见第 34 条；缓存命中与 mock 不扣），按本地日期滚动；`daily_cards` 300 / `per_ip_cards` 30 / `concurrency` 4（`config.json` 与 `DEFAULTS` 都有）放进信号量，超了给 `QUOTA`/`QUOTA_IP`（429）或 `BUSY`（503）。计数只在进程内存里，重启清零——是护栏不是计费。
     - 口令：`--auth user:pass` 或 `DD_AUTH`，Basic 认证 + `hmac.compare_digest`，除 `/api/health` 外全部要口令，默认关。`/api/health` 返回 `{ok, mock, key_set, model, uptime_s, limits, mode}`，不含 key。
     - 小件：`web/robots.txt`、`web/favicon.svg`（手绘材料块）、`web/404.html`（`send_error` 里 404 且非 `/api/` 时返回它）；`index.html` 头补 description/OG/theme-color/icon。
     - 部署：`文档/部署与公网.md`（拓扑 cloudflared → 127.0.0.1:8123、隧道三步、计划任务自启、Cloudflare Access 或口令、上线 curl 检查表、日志与回滚）+ `部署/启动.bat`。
@@ -145,4 +146,19 @@ python build/bench.py --ai-k 8       # 用本机 8123 真跑 AI 卡
     - 测试：`web/test_server.py` 11j 增加 `DD_TRUST_PROXY=railway` 返回 `3.3.3.3`，以及缺少 `X-Real-IP` 时回退 `9.9.9.9` 的断言。
     - 文档：`文档/部署与公网.md` 开头改三路线、第 13 节补代理头、新增第 15 节 Railway 流程；`代码地图.md` 同步。
     - 验证：`web/test_server.py` 输出 ALL SERVER CHECKS PASSED；`build/build_all.py --check` 十项全绿。未 bump 前端缓存版本（没改前端静态文件）。
+
+34. **联网检索并入成本护栏（2026-12-24）**：用户说“补上”，修复 `/api/research` 和出卡自动检索不计额度/并发的缺口。
+    - `web/server.py` 的 `research_lookup`：命中 `research.cached(text)` 直接复用；未命中则 `_budget(cfg, _TLS.ip)` 后调用 `research.run`，`finally` 释放并发槽；额度/并发用尽抛 `QUOTA`/`QUOTA_IP`/`BUSY`。mock 与缓存不扣额度。
+    - `web/research.py` 新增 `cached(text)`（按 strip 后的文本读 `_cache`）。
+    - 测试：`web/test_server.py` 新增 11k：两次真实检索后第三次 `QUOTA`、缓存命中不扣、并发槽（临时 1 槽）两次调用可连续通过。
+    - 文档：第 9 节额度说明改为出卡/分析判定/联网检索共用；`代码地图.md` 同步。
+    - 验证：`web/test_server.py` 输出 ALL SERVER CHECKS PASSED；`build/build_all.py --check` 十项全绿。未 bump 前端缓存版本（没改前端静态文件）。
+
+35. **手机网页适配（2026-12-28）**：用户「可以做一下手机网页适配吗」；只改 `web/style.css`，不动 JS/HTML/数据。
+    - 文件：`web/style.css` 首行加 `@charset "UTF-8";`，末尾加 `/* ---------- 手机适配 ---------- */` 两个媒体查询（760px / 480px）；沿用暗色变量，桌面样式不变。`build/build_all.py` → v0.17，`index.html` 缓存版本 v161。
+    - 760px：`.topnav` 顶部粘住；触控目标 ≥40px（`.ghost`/`.bet-sfx` 32px、`.bet-side-btn` 44px）；表单控件 `font-size:16px` 防 iOS 自动放大；场景 `select` 与搜索框全宽；`main`/`header`/两个 view 的内边距收紧。
+    - 排名表：`thead` 视觉隐藏；`tbody tr` 改成 CSS grid 卡片行（rank/mat/score、dims、bias/status 三行），`td::before` 补「名次/得分/关键维度/修正/状态」标签；空结果行 `td[colspan]` 跨列；行点击查看详情逻辑不变。
+    - 编辑器：`.wrow` 改 flex 重排（label/wval/dirbtn 一行、range 独占一行、`.splitrow` 再一行），修掉原三列网格放 4–5 个子项会换行的现象；`.vrow` 的 label 独占一行、两个 select 并排；`#tagRows` 从 3 列改 2 列（480px 下 1 列）；`.ed-foot` 在 480px 下按钮两列。
+    - 弹层与擂台：`.modal` 顶对齐、`dvh` 限高、关闭按钮 44px、canvas 自适应；`.duel-table` 改 fixed 布局；`.bet-head`/`.bet-chips`/`.bet-actions-line`/`.bet-dock` 可换行；`.cmp-row` 五列改 `minmax(0,…)` 防溢出；`.war-head` 在 480px 下单列。
+    - 验证：`web/test_server.py` → ALL SERVER CHECKS PASSED；`build/build_all.py --check` 十项全绿。**没有浏览器截图验证**：Chrome/Edge 无头在本沙箱仍被拒（platform_channel.cc:112），视觉效果待真机或 DevTools 确认。未改 JS，也没有 bump 材料/牌堆数据。
 

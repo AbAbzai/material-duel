@@ -19,6 +19,11 @@ SYSTEM = ("你是材料工程检索助手。用户给一个工况，你要找到
 _cache = {}
 
 
+def cached(text):
+    """返回已缓存的检索结果（不联网、不扣额度）；没有则 None。"""
+    return _cache.get((text or "").strip())
+
+
 def _cfg():
     p = os.path.join(ROOT, "config.json")
     cfg = {}

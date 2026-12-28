@@ -499,6 +499,49 @@ def main():
     finally:
         srv2.shutdown()
 
+    # 11k. 联网检索也走成本护栏：真实检索扣额度、缓存不扣、并发槽会释放
+    old_run = server.research.run
+    old_sem = server._BUDGET["sem"]
+    old_ip = getattr(server._TLS, "ip", None)
+    old_research_mock = os.environ.pop("MATERIAL_RESEARCH_MOCK", None)
+    server.research._cache.clear()
+    server._reset_quota()
+    server._BUDGET["sem"] = threading.BoundedSemaphore(1)
+    server._TLS.ip = "7.7.7.7"
+    cfg_r = dict(server.DEFAULTS, api_key="test-key", research=True,
+                 daily_cards=2, per_ip_cards=2, concurrency=1)
+    called = []
+
+    def fake_run(text, cfg):
+        called.append(text)
+        return {"names": [SHORTS[0]], "unknown": [], "raw": ""}
+
+    server.research.run = fake_run
+    try:
+        first = server.research_lookup("额度测试一", cfg_r)
+        second = server.research_lookup("额度测试二", cfg_r)
+        assert called == ["额度测试一", "额度测试二"], called
+        assert first["names"] == [SHORTS[0]] and second["names"] == [SHORTS[0]]
+        try:
+            server.research_lookup("额度测试三", cfg_r)
+            raise AssertionError("检索额度没拦住")
+        except server.ApiError as err:
+            assert err.code == "QUOTA", (err.code, err.status)
+        # 缓存命中不调用模型，也不扣额度
+        server._reset_quota()
+        server.research._cache["缓存测试"] = {"names": [SHORTS[1]], "unknown": [], "raw": ""}
+        got = server.research_lookup("缓存测试", cfg_r)
+        assert got["names"] == [SHORTS[1]], got
+        assert server._BUDGET["total"] == 0, server._BUDGET
+    finally:
+        server.research.run = old_run
+        server._BUDGET["sem"] = old_sem
+        server._TLS.ip = old_ip
+        server.research._cache.clear()
+        server._reset_quota()
+        if old_research_mock is not None:
+            os.environ["MATERIAL_RESEARCH_MOCK"] = old_research_mock
+
     print("ALL SERVER CHECKS PASSED")
 
 if __name__ == "__main__":
