@@ -484,7 +484,47 @@ def wiring_checks():
     print("cfrp/diagnose wiring OK")
 
 
+def docs_checks():
+    import re as _re
+    docs = os.path.join(WEB, "docs")
+    index_path = os.path.join(docs, "index.html")
+    assert os.path.exists(index_path), "web/docs/index.html 缺失，先跑 build_all 的网站文档步骤"
+    index = io.open(index_path, encoding="utf-8").read()
+    slugs = ("basic-attrs", "rules", "scenario", "sensitivity", "guide-battle", "guide-arena")
+    pages = {}
+    for slug in slugs:
+        assert f'href="./{slug}.html"' in index, (slug, "不在文档索引里")
+        path = os.path.join(docs, slug + ".html")
+        assert os.path.exists(path), path
+        assert os.path.getsize(path) > 1500, (path, os.path.getsize(path))
+        page = io.open(path, encoding="utf-8").read()
+        assert "../style.css?v=" in page and "../theme.js?v=" in page, slug
+        pages[slug] = page
+    assert pages["basic-attrs"].count('class="doc-material"') == len(ba.MATERIALS), "属性页材料卡数量不对"
+    assert pages["basic-attrs"].count("<img ") >= len(ba.MATERIALS), "属性页雷达图不足"
+    assert "判定五步" in pages["rules"] and "九维口径" in pages["rules"], "规则页内容缺失"
+    assert "2–3 个失效标签" not in pages["rules"], "规则页还在写 2–3 个失效标签"
+    assert "有效候选" in pages["scenario"] and f"/ {len(ba.MATERIALS)}，" in pages["scenario"], "场景页候选分母未更新"
+    assert f"{len(ba.MATERIALS)} 种材料的八维档位" in pages["sensitivity"], "敏感性页扰动对象未更新"
+    for slug in ("guide-battle", "guide-arena"):
+        assert "**" not in pages[slug], (slug, "Markdown 粗体没有解析干净")
+    assert "上下两张" not in pages["guide-arena"], "擂台说明还写着旧的手机布局"
+    main_html = io.open(os.path.join(WEB, "index.html"), encoding="utf-8").read()
+    assert '<a href="./docs/index.html">文档</a>' in main_html, "主站顶部缺少文档入口"
+    refs = set()
+    for page in pages.values():
+        refs.update(_re.findall(r'<img[^>]+src="([^"]+)"', page))
+    for ref in sorted(refs):
+        if ref.startswith("data:"):
+            continue
+        assert not ref.startswith("/") and ".." not in ref.split("/"), ref
+        assert os.path.exists(os.path.join(docs, ref)), ("文档图片缺失", ref)
+    assert len(refs) == len(ba.MATERIALS), (len(refs), len(ba.MATERIALS))
+    print(f"docs site OK（{len(slugs)} 页，{len(refs)} 张雷达图）")
+
+
 if __name__ == "__main__":
     main()
+    docs_checks()
     wiring_checks()
     print("ALL CHECKS PASSED")

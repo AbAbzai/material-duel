@@ -9,6 +9,7 @@
 ├─ build/          所有 Python：数据、算分、文档生成、校验、bench
 ├─ web/            前端 + AI 后端（静态根只有这一层）
 │  ├─ data/        由 export_data.py 生成，别手改
+│  ├─ docs/        站内文档（build/web_docs.py 生成：6 页 + 雷达 WebP）
 │  └─ *.py         server / prompt / preview（AI 相关）
 ├─ radar/          62 张九维雷达 PNG（文档与页面共用）
 ├─ 文档/           四份 docx + bench_report.json + tag_audit.md
@@ -40,29 +41,31 @@
 
 | 文件 | 产物 |
 |---|---|
-| `build/build_attrs.py` | `文档/斗蛐蛐 材料基础属性 v*.docx`（62 张卡 + 三张附录） |
+| `build/build_attrs.py` | `文档/斗蛐蛐 材料基础属性 v*.docx`（62 张卡 + 四张附录） |
 | `build/rules.py` | `文档/斗蛐蛐 判定规则.docx` |
 | `build/scenario.py` | `文档/斗蛐蛐 场景试跑.docx` |
 | `build/sensitivity.py` | `文档/斗蛐蛐 敏感性检验.docx` |
+| `build/web_docs.py` | `web/docs/*.html`（四份 docx + 两份玩法说明上站，62 张雷达 WebP） |
 
 ## 校验与流水线
 
 | 文件 | 检查什么 |
 |---|---|
-| `build/build_all.py` | 一条命令：雷达 → 四份 docx → 网页 → bench → 校验；`--check` 只跑校验（约 7 秒）。 |
+| `build/build_all.py` | 一条命令：雷达 → 四份 docx → 网页/网站文档 → bench → 校验；`--check` 只跑校验（约 8 秒）。 |
 | `build/validate_attrs.py` | 卡数、表结构、逐格数据、字体、页脚、九维措辞。 |
 | `build/validate_rules.py` | 规则文档的六节结构与逐格数值。 |
 | `build/validate_scenario.py` | 场景表行数、分数复算、排序单调。 |
 | `build/validate_sensitivity.py` | 稳定率区间与逐名次表。 |
-| `build/validate_web.py` | 跑 `web/test_*.js`、`test_*.py`，比对 Python/JS 排名、DOM id、数据键；并断言 `config.json` 不在 `web/` 里。 |
-| `build/validate_bench.py` | 24 个基准场景的 schema + 两次运行一致 + 阈值。 |
+| `build/validate_web.py` | 跑 `web/test_*.js`、`test_*.py`，比对 Python/JS 排名、DOM id、数据键；并断言 `config.json` 不在 `web/` 里，检查 `web/docs` 站内文档页与图片。 |
+| `build/validate_bench.py` | 21 个基准场景的 schema + 两次运行一致 + 阈值。 |
 | `build/bench.py` / `bench_cases.py` | 场景基准；`--ai` 会用本机 8123 真实生成卡做抽检。 |
 
 ## 网页
 
 | 文件 | 职责 |
 |---|---|
-| `web/index.html` | 页面骨架；资源 `?v=` 由 `build_all.bump_web_version` 自动加一。 |
+| `web/index.html` | 页面骨架；资源 `?v=` 由 `build_all.bump_web_version` 自动加一；顶部有「文档」入口。 |
+| `web/docs/index.html` | 站内文档索引 + 6 个文档页（四份 docx、对战说明、擂台说明），由 `build/web_docs.py` 生成。 |
 | `web/app.js` | 前端全部逻辑（约 1000 行，未拆分：表格 / 搜索 / 编辑器 / 自审预览 / 对战 / AI 面板）。 |
 | `web/card.js` | 规则卡校验与编解码（canonical JSON → base64url 链接）。 |
 | `web/server.py` | 静态（根＝`web/`）+ `POST /api/scene`；持 key，调模型，跑自审与闸门；配置读项目根 `config.json`，热加载。 |
@@ -74,7 +77,7 @@
 
 1. **加/改一种材料**：只改 `build/catalog.py` 一行 → `python build/build_all.py`（雷达、文档、网页、校验全自动）。
 2. **改判定规则**（比如否决语义）：改 `build/score.py` + `web/engine.js`，`scenario.py`/`preview.py` 只做适配 → `python build/build_all.py --check` 先看校验，再全量。
-3. **改网页交互**：改 `web/app.js` / `index.html` / `style.css` → `python build/build_all.py --only web`（顺带 bump `?v=`），再 `--check`。
+3. **改网页交互**：改 `web/app.js` / `index.html` / `style.css` → `python build/build_all.py --only web`（顺带 bump `?v=` 并重生成站内文档），再 `--check`。
 
 ## 已知技术债
 

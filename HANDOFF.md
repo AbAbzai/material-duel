@@ -1,9 +1,9 @@
 # 材料斗蛐蛐 · 交接说明（新会话先读这一份）
 
-> 最后更新：2026-12-17。版本号以 `python build/build_all.py` 的输出为准（当前约 v0.17 / 网页 ?v=90 左右，会自动 bump）。
+> 最后更新：2026-12-29。版本号以 `python build/build_all.py` 的输出为准（当前 v0.17 / 网页 ?v=164，会自动 bump）。
 
 ## 这是什么
-把材料当选手、场景当裁判的选材演示：约 64 种材料 × 九维档位 + 失效标签 + 优点标签，按场景权重加权、门槛/失效否决、近差修正后排名。网页里可让 AI 把一句话编译成规则卡，也能手动改权重/否决/禁项，另有课堂（题库）和对战（擂台/锦标赛）。
+把材料当选手、场景当裁判的选材演示：62 种材料 × 九维档位 + 失效标签 + 优点标签，按场景权重加权、门槛/失效否决、近差修正后排名。网页里可让 AI 把一句话编译成规则卡，也能手动改权重/否决/禁项，另有课堂（题库，页面暂屏蔽）和擂台（下注对战）。
 
 ## 目录与职责
 | 路径 | 职责 |
@@ -11,13 +11,14 @@
 | `build/catalog.py` | **唯一数据源**：材料行（含硬度和 2–3 条优点）、两级标签、`VERSION`、`OUT_*`、`ALIASES`/`canon`/`to_short` |
 | `build/score.py` | **唯一算分实现**：分档、方向、门槛、禁项展开、优点加分、排序 |
 | `web/engine.js` | 同一规范的 JS 版，被随机卡比对锁住 |
-| `build/build_all.py` | 一键：雷达→四份 docx→网页数据→校验；`--check` 只校验（约 7 秒） |
+| `build/build_all.py` | 一键：雷达→四份 docx→网页数据→网站文档→校验；`--check` 只校验 |
 | `build/gates.py` | 工程门槛阶梯（功能维按权重要求最低档） |
 | `build/new_scene_auto.py` | 一句话→AI 规则卡→归一→补门槛→排名→回灌重试 |
 | `build/audit_third_party.py` | 第三方独立模型盲测（bench/开放题），产出对照表 |
 | `web/server.py` / `prompt.py` / `research.py` | AI 后端：/api/scene、/api/analyze、/api/research（官方 deepseek_web_search → 只留词表短名） |
 | `web/app.js` + `ui.js`/`bracket.js`/`learn.js`/`bet.js` | 前端；测试在 `web/tests/` |
 | `文档/` | 产物：属性卡、判定规则、场景试跑、敏感性、bench/audit 报告、核对表 |
+| `build/web_docs.py` / `web/docs/` | 站内文档页：四份 docx + 两份玩法说明 → 6 个 HTML（含 62 张 WebP 雷达图） |
 
 ## 常用命令（在 `斗蛐蛐/` 下）
 ```
@@ -38,7 +39,7 @@ python build/bench.py --ai-k 8       # 用本机 8123 真跑 AI 卡
 - 以后网页静态根改白名单时，`config.json` 永不进静态目录。
 
 ## 当前状态
-- 材料约 64（金属 16 含同族钢、无机 12、有机 16、复合 13、功能 7）；标签约 132 个、52 模式、24 小类、8 大类；优点 17 个、三档 0.30/0.20/0.10。
+- 材料 62（金属 14、无机 12、有机 16、复合 13、功能 7）；失效标签 52 种模式、133 处挂载、24 小类、8 大类；优点 17 个、三档 0.30/0.20/0.10。
 - 九维 + 成本拆单价/制造性；材料单价 **10 档**（按参考料价 元/kg 定档，判定时 /2 折回 5 分制）、制造性 5 档；价格定位 5 档约束**成本合计**；反向维有上限否决。
 - 判定：总分降序 → 主维 → 成本（末位 tie-breaker，同分时才用）→ 序号；修正只认「相邻名次差 ≤0.25」且有类别与依据；优点加分按档、单材料 ≤0.80，材料个数不限。
 - bench 21 例（全部可判、缺口 0）：top1 17/21、top3 20/21、品类 21/21、mrr 0.88（biasable 3）。
@@ -46,6 +47,7 @@ python build/bench.py --ai-k 8       # 用本机 8123 真跑 AI 卡
 - 课堂：18 个多选小课（原 20，热弹簧/气瓶两组随 bench 删除）；每课的「期望答案」来自 bench 并做过一致性校验（≥1 合理）。
 - AI 卡实测：bench 上 top1 约 35%、top3 50–60%（远低于手写卡）。
 - 手机适配：2026-12-28 完成（见第 35 条）；同日擂台卡片改为并排紧凑（见第 36 条）。
+- 站内文档：2026-12-29 完成（见第 37 条）。
 
 ## 已知问题（按优先级）
 1. ~~**P0 安全（未修）**~~（已完成，2026-12-12，见第 30 条）：静态服务已改扩展名白名单；响应头、可选口令、每日额度与并发上限、`/api/health` 已加；HTTPS 与访问控制在 `文档/部署与公网.md` 走 Cloudflare。
@@ -166,4 +168,13 @@ python build/bench.py --ai-k 8       # 用本机 8123 真跑 AI 卡
     - `web/style.css` 的 760px 媒体查询：`.bet-stage` 从 `1fr` 改回 `minmax(0,1fr) 26px minmax(0,1fr)` 两卡并排；`.bet-vs` 竖排、只保留 26px 圆形 VS/胜徽，`.bet-vs span` 隐藏（题号已在 `.bet-head`）。
     - 卡片压缩：padding 6px（480px 下 5px）、名称 14px、类目/标签/角标 9.5px、材质标本 `clamp(46px,14vw,56px)`、材料全名两行截断、页脚可换行；桌面 >760px 样式不变。
     - 验证：`build/build_all.py` → v0.17，`index.html` 缓存版本 v162（13 处）；`--check` 十项全绿；`web/test_server.py` → ALL SERVER CHECKS PASSED。仍无浏览器截图（本沙箱 Chrome 仍报 platform_channel.cc:112），需真机确认。
+
+37. **站内文档页（2026-12-29）**：用户要求「把文件夹里有用的文档（如基础属性，算分规则）检查更新以后放上网站」。
+    - 范围：四份主文档（材料基础属性 v0.17、判定规则、场景试跑、敏感性检验）+ 两份玩法说明（对战说明、擂台说明）；没有上站的是 bench/audit 等内部报告、写卡纪律、部署与开发文档。
+    - 生成器：`build/web_docs.py` 把四份 docx 转成 `web/docs/*.html`（62 张雷达图压成 320px WebP，`web/docs/img/attrs-001..062.webp`），把两份 Markdown 转成 HTML；`build_all.py` 的 web 步骤在 bump 版本后运行它。索引是 `web/docs/index.html`，主站顶部和页脚新增「文档」链接。
+    - 样式：`web/style.css` 末尾加站内文档样式（亮/暗色、760/480 响应式；材料卡在窄屏单列、表格横向滚动）；`web/index.html` 缓存版本 v164，文档页引用 `../style.css?v=164`。
+    - 雷达图是 WebP：`web/server.py` 的 `guess_type` 显式返回 `image/webp`；`web/test_server.py` 增加 `/docs/index.html` 200 与 `/docs/img/attrs-001.webp` 的 HTTP 断言。
+    - 源文档检查修正：失效标签 2–3 个 → 1–4 个（rules.py、scenario.py、对战说明）；场景/敏感性里旧的「20 种材料」、场景的「八维五档」和有效候选分母改为当前 62/九维；对战说明 20→21 道工程题、挂载 135→133 处；擂台说明手机布局、「战绩」重复标题、测试路径修正。
+    - 校验：`build/validate_web.py` 末尾新增 `docs_checks`（6 页和图片存在、62 张图、关键正文、无旧文案、主站文档入口）；`build/build_all.py` 全量构建通过，`--check` 九项校验通过；`web/test_server.py` 通过。
+    - 没有浏览器截图：Chrome/Edge 无头在平台沙箱仍被拒（platform_channel.cc:112），文档页排版请真机确认。
 

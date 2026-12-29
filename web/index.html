@@ -25,13 +25,14 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=162" />
+  <link rel="stylesheet" href="./style.css?v=164" />
 </head>
 <body>
 <nav class="topnav">
   <a href="#/select" data-v="select">选材</a>
   <!-- 课堂暂不开放（用户要求先屏蔽）。恢复：把这一行放回，并在下面 route() 的两个数组里加回 "learn" -->
   <a href="#/duel" data-v="duel">对战</a>
+  <a href="./docs/index.html">文档</a>
   <button id="themeBtn" class="navbtn" type="button" aria-pressed="false">☾ 深色</button>
 </nav>
   <main>
@@ -168,7 +169,7 @@
   <div id="betRoot" data-ready="0"></div>
 </section>
 
-  <footer>材料斗蛐蛐 · 选材台 / 课堂 / 擂台 · 判定口径见「判定规则」文档 · AI 出题需本机 python web/server.py</footer>
+  <footer>材料斗蛐蛐 · 选材台 / 擂台 · <a href="./docs/index.html">文档</a> · 判定口径见 <a href="./docs/rules.html">判定规则</a> · AI 出题由后端提供</footer>
 
   <div class="modal" id="modal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-label="材料卡">
@@ -177,18 +178,18 @@
     </div>
   </div>
 
-  <script src="./theme.js?v=162"></script>
-  <script src="./card.js?v=162"></script>
-  <script src="./engine.js?v=162"></script>
-  <script src="./swatch.js?v=162"></script>
-  <script src="./sfx.js?v=162"></script>
-  <script src="./ui.js?v=162"></script>
-  <script src="./material_notes.js?v=162"></script>
-  <script src="./lessons.js?v=162"></script>
-  <script src="./learn.js?v=162"></script>
-<script src="./arena_core.js?v=162"></script>
-<script src="./bet.js?v=162"></script>
-<script src="./app.js?v=162"></script>
+  <script src="./theme.js?v=164"></script>
+  <script src="./card.js?v=164"></script>
+  <script src="./engine.js?v=164"></script>
+  <script src="./swatch.js?v=164"></script>
+  <script src="./sfx.js?v=164"></script>
+  <script src="./ui.js?v=164"></script>
+  <script src="./material_notes.js?v=164"></script>
+  <script src="./lessons.js?v=164"></script>
+  <script src="./learn.js?v=164"></script>
+<script src="./arena_core.js?v=164"></script>
+<script src="./bet.js?v=164"></script>
+<script src="./app.js?v=164"></script>
 
 </section>
 <script>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>文档 · 材料斗蛐蛐</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="材料斗蛐蛐的文档：基础属性、判定规则、场景试跑、敏感性检验、对战与擂台说明。" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <script>
+    /* 首屏前定主题，避免先白后黑：?theme= → localStorage → 系统 */
+    (function () {
+      var t = null;
+      try { t = new URLSearchParams(location.search).get("theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        try { t = localStorage.getItem("dd.theme"); } catch (e) {}
+      }
+      if (t !== "dark" && t !== "light") {
+        t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css?v=164" />
+</head>
+<body>
+<nav class="topnav">
+  <a href="../index.html#/select">选材</a>
+  <a href="../index.html#/duel">对战</a>
+  <a href="./index.html" class="on" aria-current="page">文档</a>
+  <button id="themeBtn" class="navbtn" type="button" aria-pressed="false">☾ 深色</button>
+</nav>
+<header class="docs-head"><div class="docs-head-inner">
+<p class="docs-kicker">材料斗蛐蛐</p>
+<h1>文档</h1>
+<p class="docs-sub">材料属性、判定口径与试跑分析，随构建数据一起更新；另有对战和擂台的玩法说明。</p>
+<p class="docs-meta"><span class="docs-badge">站内文档</span><span>6 份</span></p>
+</div></header>
+<main class="docs-main docs-index">
+<h2 class="docs-section-title">核心参考</h2>
+<div class="docs-grid">
+<a class="docs-card" href="./basic-attrs.html">
+<span class="docs-badge">v0.17</span>
+<h3>材料基础属性</h3>
+<p>62 种材料的九维档位、九轴雷达图、判定数据与标签索引。</p>
+<span class="docs-more">阅读 →</span>
+</a>
+<a class="docs-card" href="./rules.html">
+<span class="docs-badge">v0.17</span>
+<h3>判定规则</h3>
+<p>判定五步、九维口径、标签规则、现行场景参数与这套规则的边界。</p>
+<span class="docs-more">阅读 →</span>
+</a>
+</div>
+<h2 class="docs-section-title">试跑与分析</h2>
+<div class="docs-grid">
+<a class="docs-card" href="./scenario.html">
+<span class="docs-badge">v0.17</span>
+<h3>场景试跑</h3>
+<p>三个场景的权重、逐名结果、问题清单与下一步（覆盖当前全部材料）。</p>
+<span class="docs-more">阅读 →</span>
+</a>
+<a class="docs-card" href="./sensitivity.html">
+<span class="docs-badge">v0.17</span>
+<h3>敏感性检验</h3>
+<p>权重 ±20%、档位 ±1、每场景 200 次扰动，检验前三名稳不稳。</p>
+<span class="docs-more">阅读 →</span>
+</a>
+</div>
+<h2 class="docs-section-title">玩法说明</h2>
+<div class="docs-grid">
+<a class="docs-card" href="./guide-battle.html">
+<span class="docs-badge">说明</span>
+<h3>对战说明</h3>
+<p>数据来源、场景来源、判定规则、擂台机制和当前局限。</p>
+<span class="docs-more">阅读 →</span>
+</a>
+<a class="docs-card" href="./guide-arena.html">
+<span class="docs-badge">说明</span>
+<h3>擂台说明</h3>
+<p>牌堆怎么来、一局怎么玩、评级、赔率与已知局限。</p>
+<span class="docs-more">阅读 →</span>
+</a>
+</div>
+<p class="docs-note">四份主文档由构建脚本生成；玩法说明来自仓库根目录的 Markdown。AI 出题、联网检索和擂台仍然在「选材 / 对战」页里。</p>
+</main>
+<footer>材料斗蛐蛐 · <a href="../index.html#/select">选材台</a> / <a href="../index.html#/duel">擂台</a> · <a href="./index.html">文档</a></footer>
+<script src="../theme.js?v=164"></script>
+</body>
+</html>

@@ -821,6 +821,12 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=HERE, **kwargs)
 
+    def guess_type(self, path):
+        # 本机 Python 的 mimetypes 未必认识 .webp；站内文档雷达图用的就是它
+        if str(path).lower().endswith(".webp"):
+            return "image/webp"
+        return super().guess_type(path)
+
     # ---- 安全：静态白名单 / 口令 / 响应头 ---------------------------------
     def _static_ok(self, path):
         """只放行公开资产；源码、配置、测试、开发页一律 404。"""

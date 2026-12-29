@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""一键重建：数据 → 雷达 → 四份 docx → 网页数据 → 缓存版本 → bench → 六套校验。
+"""一键重建：数据 → 雷达 → 四份 docx → 网页数据/站内文档 → 缓存版本 → bench → 校验。
 
 用法：
     python build_all.py                 # 全量
@@ -121,6 +121,7 @@ def main():
             run("AI 出题擂台", [PY, os.path.join(BUILD, "gen_bets_ai.py")])
         run("合并牌堆", [PY, os.path.join(BUILD, "gen_deck.py")])
         bump_web_version(catalog.VERSION)
+        run("网站文档", [PY, os.path.join(BUILD, "web_docs.py")])
     if want("bench"):
         run("场景基准", [PY, os.path.join(BUILD, "bench.py")])
 
@@ -136,7 +137,7 @@ def main():
     if args.prune:
         prune_docs()
 
-    say(f"\n完成：v{catalog.VERSION}，产物在 文档/ 与 web/data/")
+    say(f"\n完成：v{catalog.VERSION}，产物在 文档/、web/data/ 与 web/docs/")
 
 
 if __name__ == "__main__":

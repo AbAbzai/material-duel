@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>对战说明 · 材料斗蛐蛐文档</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="数据来源、场景来源、判定规则、擂台机制和当前局限。" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <script>
+    /* 首屏前定主题，避免先白后黑：?theme= → localStorage → 系统 */
+    (function () {
+      var t = null;
+      try { t = new URLSearchParams(location.search).get("theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        try { t = localStorage.getItem("dd.theme"); } catch (e) {}
+      }
+      if (t !== "dark" && t !== "light") {
+        t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css?v=164" />
+</head>
+<body>
+<nav class="topnav">
+  <a href="../index.html#/select">选材</a>
+  <a href="../index.html#/duel">对战</a>
+  <a href="./index.html" class="on" aria-current="page">文档</a>
+  <button id="themeBtn" class="navbtn" type="button" aria-pressed="false">☾ 深色</button>
+</nav>
+<header class="docs-head"><div class="docs-head-inner">
+<p class="docs-kicker"><a href="./index.html">文档</a> / 玩法说明</p>
+<h1>材料斗蛐蛐 · 对战说明（当前版本）</h1>
+<p class="docs-sub">数据来源、场景来源、判定规则、擂台机制和当前局限。</p>
+<p class="docs-meta"><span class="docs-badge">说明</span><span>玩法说明</span></p>
+</div></header>
+<main class="docs-main docs-page">
+<p class="docs-back"><a href="./index.html">← 全部文档</a></p>
+<nav class="docs-toc" aria-label="本页目录"><h2>本页目录</h2><ul><li><a href="#sec-1">这是什么</a></li><li><a href="#sec-2">数据来源</a></li><li><a href="#sec-3">场景来源</a></li><li><a href="#sec-4">判定规则</a></li><li><a href="#sec-5">对战（下注擂台）</a></li><li><a href="#sec-6">一致性与校验</a></li><li><a href="#sec-7">当前局限（实话）</a></li></ul></nav>
+<article class="doc-content">
+<h2 id="sec-1">这是什么</h2>
+<p>把材料当选手、场景当裁判的选材演示。给一个场景（可以是三张内置卡、21 道工程题，或一句话让 AI 编译成规则卡），系统按九个维度打分、按场景权重加权、先过否决门槛，再排名；「对战」是把这件事做成两两比较：只给场景描述和左右两个材料，押谁赢，揭晓后看完整排名与分差。</p>
+<h2 id="sec-2">数据来源</h2>
+<ul><li><strong>材料库</strong>：<code>build/catalog.py</code>，62 种常见材料（金属 14、无机 12、有机 16、复合 13、功能 7），每种有九个维度的 1–5 档位、成本两项（材料单价、制造性）、硬度、2–3 条优点、1–4 条失效标签与对策。</li><li><strong>单一数据源</strong>：网页、四份 docx、场景、下注题都由 <code>catalog.py</code> 生成；改一种材料只需改一行再跑 <code>build/build_all.py</code>。</li><li><strong>数据性质</strong>：人工按工程常识整理，不是从数据库搬运；每个档位对应一句可核对的锚点（例如密度 &lt;2 记「很高」、&gt;8 记「很低」），并用 21 个工程场景做回归校验（全部可判：第一名 17/21、前三 20/21、品类 21/21）。</li><li><strong>标签体系</strong>：52 种失效模式，挂载 133 处；分 8 个大类（只做导航）、24 个小类（可作为禁项）；带「（对策）」的标签在场景里可放行。</li></ul>
+<h2 id="sec-3">场景来源</h2>
+<ol><li><strong>内置场景</strong>：<code>web/data/scenes.json</code>，三张（折叠屏铰链、聚变/航发热端、消费电子外壳），带权重、否决线、禁项与修正。</li><li><strong>工程题</strong>：<code>build/bench_cases.py</code> 的 21 条，属性标签补齐了磁芯、绝缘子、镜片三个缺口，现在全部可判；其中 14 个场景进了擂台牌堆。另有 <code>build/deck_cases.py</code> 手写 20 个扩充场景（海洋、风电、航空、卫星、火箭、电池、储能等），共 60 题也进了牌堆。</li><li><strong>AI 生成</strong>：网页里一句话 → 本机后端调模型，产出一张规则卡（权重 9 个、否决、禁项、成本拆分、价格档位），算分仍由本地确定性引擎做；模型不改分数。</li></ol>
+<h2 id="sec-4">判定规则</h2>
+<ol><li><strong>取分</strong>：九维各 1–5（很高 5 … 很低 1）；<code>dir=-1</code> 的维度反向（保温看导热、贴身看硬度）。</li><li><strong>成本一栏</strong>：权重里只有一个「成本」，栏内按 <code>cost_split</code> 分给「材料单价 / 制造性」，比例由场景决定（默认 5:5）。</li><li><strong>加权</strong>：总分 = Σ(维度分 × 权重)，权重归一到 1。</li><li><strong>否决</strong>：<code>min</code>（低于某档出局）或 <code>max</code>（高于某档出局），如热端「高温 &lt; 高」出局、贴身衣物「硬度 &gt; 软」出局。</li><li><strong>禁项</strong>：命中失效标签或小类即出局，带对策的放行。</li><li><strong>修正</strong>：只对个别材料 ±0.10/0.20/0.30（优点档位），单材料合计 ≤0.80，材料个数不限；服务端按「优点：标签 —— 依据」重算并丢弃无据条目。</li><li><strong>排序</strong>：总分降序 → 本场主维度分降序 → 材料序号；出局者单列，不参与名次。</li></ol>
+<h2 id="sec-5">对战（下注擂台）</h2>
+<ul><li>牌堆 102 题、覆盖 34 个场景（68 道强题 + 34 道出局题）；每轮抽 10 题，尽量避开最近两轮见过的题。</li><li>每题一句场景描述 + 左右两个材料，赢家与分数由 <code>web/data/deck.json</code> 里的固定成绩给出，判据就是该场景的规则卡。</li><li>押注档位为当前筹码的 10% / 25% / 50% / 100%（全押），选中材料后才可落注。</li><li>赔率只看连胜场数：2.00 → 2.03 → 2.22 → 2.33 → 3.14 → 5.55 → 6.18 → 8.88，封顶 8.88；期望返还约 92%（8% 抽水）。</li><li>每题 15 秒倒计时，覆盖「选边 + 押注」全程；时间到仍未落注则自动跳过（本题弃权、不输筹码）。</li><li>底部实时显示「押多少 → 赢多少」，悬停筹码按钮可预览该档的返还；回合总结按实际作答数计算。</li><li>音效由浏览器现场合成（选边、落注、最后 5 秒、输赢各一种），右上「音效 开/关」可关，开关记在本地。</li><li>BGM 也是现场合成的 A 小调四和弦循环（132 BPM，四拍底鼓 + 十六分琶音 + 贝斯跳八度），无版权、无音频文件；默认开，进擂台第一次点击就起，右上「音乐 关/开」可关。</li><li>揭晓有一小段战斗动画：两张卡向中间对撞、整块舞台震屏 + 火花，胜卡前压、败卡被击退，结果面板约 0.8 秒后升起；系统开了「减弱动态效果」时自动跳过动画、只播音效。</li><li>初始筹码 500，筹码、连胜、最近题号存浏览器本地。</li></ul>
+<h2 id="sec-6">一致性与校验</h2>
+<ul><li>Python 侧 <code>build/score.py</code> 是唯一算分规范；浏览器 <code>web/engine.js</code> 是它的 JS 版，两边由多张随机卡（权重/方向/否决/禁项/修正随机）逐名逐分比对锁住。</li><li><code>python build/build_all.py --check</code> 一次跑九套校验（密钥、出卡链、属性卡、规则、场景、敏感性、属性标签、网页、牌堆），约 8 秒；完整构建还会跑 bench。</li><li>擂台每道题都过 <code>build/deck_spec.py</code> 的契约：赢家在该场景人工合格清单里、输家不在清单里（两个选项都算对＝歧义题，禁进）、强题输家存活且分差 0.45–0.90、出局题输家被否决且分差 ≥0.30、分数能用当前规则重算。<code>build/check_deck.py</code> 每次 <code>--check</code> 复验，坏题进不来。</li></ul>
+<h2 id="sec-7">当前局限（实话）</h2>
+<ul><li><strong>题库是公开的</strong>：<code>deck.json</code> 里直接有赢家与分数，玩家能读到结果——作为演示可以，当真赌不行，判题必须搬到服务端。</li><li>AI 生成的卡目前只有约 1/5 能把工程常见答案排到第一，主要靠人工调卡。</li><li>没有账号、存档、排行榜与服务端裁决；筹码只存在浏览器里。</li></ul>
+</article></main>
+<footer>材料斗蛐蛐 · <a href="../index.html#/select">选材台</a> / <a href="../index.html#/duel">擂台</a> · <a href="./index.html">文档</a></footer>
+<script src="../theme.js?v=164"></script>
+</body>
+</html>

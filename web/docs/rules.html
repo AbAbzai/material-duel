@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>判定规则 · 材料斗蛐蛐文档</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="判定五步、九维口径、标签规则、现行场景参数与这套规则的边界。" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <script>
+    /* 首屏前定主题，避免先白后黑：?theme= → localStorage → 系统 */
+    (function () {
+      var t = null;
+      try { t = new URLSearchParams(location.search).get("theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        try { t = localStorage.getItem("dd.theme"); } catch (e) {}
+      }
+      if (t !== "dark" && t !== "light") {
+        t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css?v=164" />
+</head>
+<body>
+<nav class="topnav">
+  <a href="../index.html#/select">选材</a>
+  <a href="../index.html#/duel">对战</a>
+  <a href="./index.html" class="on" aria-current="page">文档</a>
+  <button id="themeBtn" class="navbtn" type="button" aria-pressed="false">☾ 深色</button>
+</nav>
+<header class="docs-head"><div class="docs-head-inner">
+<p class="docs-kicker"><a href="./index.html">文档</a> / 核心参考</p>
+<h1>材料斗蛐蛐 · 判定规则</h1>
+<p class="docs-sub">试行 v0.1 · 一个场景一张卡：先过门槛，再比加权，同分看主维度</p>
+<p class="docs-meta"><span class="docs-badge">v0.17</span><span>构建文档</span></p>
+</div></header>
+<main class="docs-main docs-page">
+<p class="docs-back"><a href="./index.html">← 全部文档</a></p>
+<nav class="docs-toc" aria-label="本页目录"><h2>本页目录</h2><ul><li><a href="#sec-1">一、判定五步</a></li><li><a href="#sec-2">二、九维口径</a></li><li><a href="#sec-3">三、标签怎么用</a></li><li><a href="#sec-4">四、现行场景参数</a></li><li><a href="#sec-5">五、这套规则的边界</a></li><li><a href="#sec-6">六、复算与出处</a></li></ul></nav>
+<article class="doc-content">
+<p><strong>一句话：</strong>某个场景里，材料先要过「硬门槛」——温度不够、会裂、会腐蚀，直接出局；过门槛的再按场景权重加权打分；同分的才比该场景的主维度。</p>
+<h2 id="sec-1">一、判定五步</h2>
+<p><strong>1. 取分：</strong>九维档位：很高 5 / 高 4 / 中 3 / 低 2 / 很低 1。成本只占一栏：料费（10 档，10＝最便宜，按 /2 折回 5 分制）与工艺（5＝最好造）按 cost_split 合成一个成本分，分越高越有利。</p>
+<p><strong>2. 加权：</strong>总分 = Σ（维度分 × 权重）。每个场景权重单独给、和为 1，写在场景卡上。</p>
+<p><strong>3. 否决：</strong>两条，命中任一即出局，且先查阈值：①阈值否决——某维低于场景线（如热端 高温 &lt; 高）或高于上限（如贴身衣物 硬度 &gt; 软，写法 [&#x27;硬度&#x27;, &#x27;max&#x27;, 2, 理由]）；②失效否决——材料标签命中场景禁项，且没有「（有对策）」；带具名工艺的（如 腐蚀（化学转化膜））同样放行。</p>
+<p><strong>4. 修正：</strong>优点加分（按标签档位累加，单材料 ≤0.80），是软偏好，不改门槛与否决。AI 生成的修正必须带类别（工艺成熟度 / 供应与价格 / 规范强制 / 装配与维护 / 服役经验）和具体事实依据，服务端会丢弃无据或超差的修正。</p>
+<p><strong>5. 排序：</strong>总分降序 → 同分比该场景主维度分 → 再同分按材料序号。第三名起只算备选，不凑前三。</p>
+<p><strong>价位：</strong>AI 生成场景卡时会判一个价格定位（入门 / 大众 / 中端 / 高端 / 奢侈），把「成本」这一栏的权重夹进区间（0.24–0.30 / 0.18–0.24 / 0.12–0.18 / 0.06–0.12 / ≤0.06；上限 0.30 是 bench 量出来的，超过 0.30 的成本权重压回 0.30，其余维按比例放大）；栏内单价与制造性的比例由模型按场景给（cost_split），迁移旧卡时按旧两栏比例还原。只约束生成起点，不改算分。</p>
+<h2 id="sec-2">二、九维口径</h2>
+<p>所有维度都按「分越高越有利」记账：密度维已经翻成「密度优势」，成本是一栏、栏内分料费与工艺。</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th scope="col"><strong>维度</strong></th><th scope="col"><strong>看什么</strong></th></tr></thead><tbody><tr><td><strong>密度优势</strong></td><td>密度 ρ</td></tr><tr><td><strong>高温性能</strong></td><td>长期服役温度上限 T，不是熔点</td></tr><tr><td><strong>比强度/比刚度</strong></td><td>σ/ρ 与 E/ρ</td></tr><tr><td><strong>尺寸稳定性</strong></td><td>线膨胀系数 α 与模量 E</td></tr><tr><td><strong>导热</strong></td><td>导热系数 λ</td></tr><tr><td><strong>韧性</strong></td><td>断裂韧性 K_IC 与伸长率</td></tr><tr><td><strong>疲劳寿命</strong></td><td>疲劳极限与 S-N 曲线</td></tr><tr><td><strong>成本与可制造</strong></td><td>展示维度；判定层拆成单价（10 档，10＝最便宜）/ 制造性（5＝最好造）两栏，本身不可选权重</td></tr><tr><td><strong>硬度</strong></td><td>1 橡胶/石墨/PTFE，2 软塑料，3 硬塑料与软金属，4 钢/钛/玻璃，5 陶瓷/金刚石；1 软、5 硬</td></tr></tbody></table></div>
+<h2 id="sec-3">三、标签怎么用</h2>
+<p>每种材料带 1–4 个失效标签，现共 133 个、52 种模式。标签落在场景「禁项」里且没有对策 → 否决；带对策（旧写「+」，现在写「@工艺」如 腐蚀@化学转化膜）→ 放行。标签分两级：8 大类只导航，禁项写 24 个小类之一或具体标签，写大类视为非法。清单见《材料基础属性 v0.17》附录三。</p>
+<p>优点（用于加分修正）：每个材料另有 2–3 个优点标签，三档——3 档 0.30（食品接触/生物相容/阻燃/可修磨）、2 档 0.20（可焊/可粘复合/绝缘/导热界面/透明/自润滑/低磁）、1 档 0.10（可回收/低挥发/供应稳定/牌号齐全/轻量化集成/免维护）。优点不进九维与雷达、不当否决；修正只认该材料真实拥有的优点、加分须等于档位之和（≤0.80），材料个数不限。</p>
+<h2 id="sec-4">四、现行场景参数</h2>
+<p>权重和为 1，按分数从高到低写；否决越靠前越早生效，命中即出局，不参与排名。</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th scope="col"><strong>场景</strong></th><th scope="col"><strong>权重</strong></th><th scope="col"><strong>阈值否决</strong></th><th scope="col"><strong>禁项（标签）</strong></th><th scope="col"><strong>修正 ±1</strong></th></tr></thead><tbody><tr><td><strong>折叠屏铰链结构件</strong></td><td>比强度 .30 · 疲劳 .30 · 韧性 .20 · 尺寸 .10 · 可制造 .05 · 单价 .05</td><td>无</td><td>热震开裂<br>脆断无预警</td><td>钛合金 +1<br>CFRP −1</td></tr><tr><td><strong>聚变堆 / 航发热端</strong></td><td>高温 .40 · 导热 .20 · 韧性 .20 · 尺寸 .10 · 单价 .05 · 可制造 .05</td><td>高温 &lt; 高</td><td>热震开裂<br>蠕变<br>高温氧化</td><td>SiC/SiC +1<br>石墨 −1</td></tr><tr><td><strong>消费电子外壳（大批量、百元级）</strong></td><td>单价 .20 · 密度 .20 · 韧性 .20 · 可制造 .15 · 尺寸 .15 · 导热 .10</td><td>无</td><td>外观受限<br>应力开裂<br>紫外老化<br>腐蚀</td><td>铝合金 +1<br>聚碳酸酯 +1</td></tr></tbody></table></div>
+<p>当前第一：折叠屏铰链结构件 钛合金 TC4 4.97；聚变堆 / 航发热端 SiC/SiC 陶瓷基 3.90；消费电子外壳 聚碳酸酯 PC 4.80。</p>
+<h2 id="sec-5">五、这套规则的边界</h2>
+<ul><li>五档是 62 种材料内的相对位置，「中」和「高」之间分不开，稠密区只能靠标签和修正区分。</li><li>候选池薄：热端只有十来个候选，第三名常落在并列带；想再往上凑得补 C/C、难熔金属。</li><li>外观、手感、工艺窗口不在九维里，只能用「外观受限」这类标签兜底。</li><li>标签目前是二元的「有/无对策」，没有对策成本和残余失效率；工艺名已入库，尚未参与扣分。</li><li>±1 修正应只占少数；一旦多数名次要靠它，说明权重或标签该改，而不是继续加修正。</li><li>否决过严（存活过少或整类被灭）与单维权重独占会被体检要求修正；服务端只会把杀得最多的那条否决自动放宽一档，不会替你改判据。</li></ul>
+<h2 id="sec-6">六、复算与出处</h2>
+<p>python scenario.py 重生成《场景试跑》；python sensitivity.py 重跑权重 ±20%、档位 ±1 的扰动检验；数据源＝《材料基础属性 v0.17》+ materials_extra.py，本页数字（权重、否决线、禁项、标签数）都从脚本现算，不手抄。</p>
+<p>算分只有一份规范（score.py），文档、基准、自审都调它；engine.js 是它的 JS 版，由 12 张随机卡逐名逐分比对锁住。</p>
+<p>排序细则：总分降序 → 该场景主维度分数降序 → 材料序号；出局按总分降序另列，不参与名次。修正只认材料真实拥有的优点与档位加分，服务端会把无据或超额的删掉并写明原因。反向权重（dir = −1）≥0.2 必须有上限否决：没有就补上限 3，≥0.3 补上限 2，模型给的更松上限会被收紧，避免「越软越好」的场景被硬材料钻空子。</p>
+</article></main>
+<footer>材料斗蛐蛐 · <a href="../index.html#/select">选材台</a> / <a href="../index.html#/duel">擂台</a> · <a href="./index.html">文档</a></footer>
+<script src="../theme.js?v=164"></script>
+</body>
+</html>

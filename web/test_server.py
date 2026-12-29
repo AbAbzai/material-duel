@@ -407,6 +407,12 @@ def main():
         assert st == 200 and hd.get("Cache-Control") == "no-cache", hd.get("Cache-Control")
         st, _, _ = get("/robots.txt")
         assert st == 200, st
+        st, hd, body = get("/docs/index.html")
+        assert st == 200 and "材料斗蛐蛐" in body.decode("utf-8"), (st, body[:80])
+        assert (hd.get("Content-Type") or hd.get("Content-type") or "").startswith("text/html"), hd
+        st, hd, _ = get("/docs/img/attrs-001.webp")
+        ctype = hd.get("Content-Type") or hd.get("Content-type")
+        assert st == 200 and ctype == "image/webp", (st, ctype)
         st, _, body = get("/api/health")
         assert st == 200 and json.loads(body)["ok"] is True, body
         assert b"api_key" not in body, body
